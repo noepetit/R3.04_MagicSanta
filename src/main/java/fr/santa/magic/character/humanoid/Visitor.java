@@ -2,7 +2,9 @@ package fr.santa.magic.character.humanoid;
 
 
 import fr.santa.magic.ability.Playful;
+import fr.santa.magic.character.Humanoid;
 import fr.santa.magic.character.Sex;
+import fr.santa.magic.config.GameConfig;
 
 public class Visitor extends Humanoid implements Playful {
     public Visitor(String name, Sex sex, int age) {
@@ -10,8 +12,8 @@ public class Visitor extends Humanoid implements Playful {
     }
 
     @Override
-    public void increaseOrDecreaseChristmasMagic(float amount) {
-        super.increaseOrDecreaseChristmasMagic(amount);
+    public void increaseChristmasMagic(int amount) {
+        super.increaseChristmasMagic(amount * 2);
     }
 
     @Override
@@ -19,17 +21,13 @@ public class Visitor extends Humanoid implements Playful {
 
     }
 
-    @Override
-    public void move() {
-
-    }
 
     @Override
     public boolean haveFun() {
         if (!isActive()) {
             return false;
         }else {
-            increaseOrDecreaseChristmasMagic(3);
+            increaseChristmasMagic(GameConfig.FANTASTIC_MAGIC_GAIN);
             return true;
         }
     }

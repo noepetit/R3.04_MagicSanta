@@ -2,7 +2,9 @@ package fr.santa.magic.character.humanoid;
  import fr.santa.magic.ability.Fantastic;
  import fr.santa.magic.ability.Playful;
  import fr.santa.magic.ability.Worker;
+ import fr.santa.magic.character.Humanoid;
  import fr.santa.magic.character.Sex;
+ import fr.santa.magic.config.GameConfig;
 
 public class Sprite extends Humanoid implements Playful, Fantastic, Worker {
     public Sprite(String name, Sex sex, int age) {
@@ -15,16 +17,11 @@ public class Sprite extends Humanoid implements Playful, Fantastic, Worker {
     }
 
     @Override
-    public void move() {
-
-    }
-
-    @Override
     public boolean beFantastic() {
         if (!isActive()) {
             return false;
         }else {
-            increaseOrDecreaseChristmasMagic(3);
+            increaseChristmasMagic(GameConfig.FANTASTIC_MAGIC_GAIN);
             return true;
         }
     }
@@ -34,7 +31,7 @@ public class Sprite extends Humanoid implements Playful, Fantastic, Worker {
         if (!isActive()) {
             return false;
         }else {
-            increaseOrDecreaseChristmasMagic(3);
+            increaseChristmasMagic(GameConfig.FANTASTIC_MAGIC_GAIN);
             return true;
         }
     }
@@ -44,7 +41,7 @@ public class Sprite extends Humanoid implements Playful, Fantastic, Worker {
         if (!isActive()) {
             return false;
         }else {
-            increaseOrDecreaseChristmasMagic(3);
+            increaseChristmasMagic(GameConfig.FANTASTIC_MAGIC_GAIN);
             return true;
         }
     }
