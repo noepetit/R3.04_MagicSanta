@@ -1,10 +1,10 @@
-package fr.santa.magic.character.humanoide;
+package fr.santa.magic.character.humanoid;
 
 
-import fr.santa.magic.ability.HaveFun;
+import fr.santa.magic.ability.Playful;
 import fr.santa.magic.character.Sex;
 
-public class Visitor extends Humanoid implements HaveFun {
+public class Visitor extends Humanoid implements Playful {
     public Visitor(String name, Sex sex, int age) {
         super(name, sex, age);
     }
@@ -15,7 +15,7 @@ public class Visitor extends Humanoid implements HaveFun {
     }
 
     @Override
-    public void emitSound() {
+    public void makeSound() {
 
     }
 

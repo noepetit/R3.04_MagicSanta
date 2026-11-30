@@ -10,7 +10,7 @@ public class Werewolf extends Creature implements Fantastic {
     }
 
     @Override
-    public void emitSound() {
+    public void makeSound() {
 
     }
 

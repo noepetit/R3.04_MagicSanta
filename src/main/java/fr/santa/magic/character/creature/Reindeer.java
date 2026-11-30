@@ -9,7 +9,7 @@ public class Reindeer extends Creature {
     }
 
     @Override
-    public void emitSound() {
+    public void makeSound() {
 
     }
 

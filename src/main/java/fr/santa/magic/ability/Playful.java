@@ -1,6 +1,6 @@
 package fr.santa.magic.ability;
 
-public interface HaveFun {
+public interface Playful {
     boolean haveFun();
 
 }

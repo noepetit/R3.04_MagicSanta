@@ -33,7 +33,7 @@ public abstract class Character {
         this.christmasMagic = MAGIC_DEFAULT;
     }
 
-    public abstract void emitSound();
+    public abstract void makeSound();
     public abstract void move();
 
     public String getName() {

@@ -1,4 +1,4 @@
-package fr.santa.magic.character.humanoide;
+package fr.santa.magic.character.humanoid;
 
 import fr.santa.magic.character.Character;
 import fr.santa.magic.character.Sex;

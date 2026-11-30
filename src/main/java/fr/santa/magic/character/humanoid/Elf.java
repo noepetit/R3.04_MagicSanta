@@ -1,8 +1,7 @@
-package fr.santa.magic.character.humanoide;
+package fr.santa.magic.character.humanoid;
 
 import fr.santa.magic.ability.Worker;
 import fr.santa.magic.character.Sex;
-import fr.santa.magic.food.Food;
 
 public class Elf extends Humanoid implements Worker {
     public Elf(String name, Sex sex, int age) {
@@ -10,7 +9,7 @@ public class Elf extends Humanoid implements Worker {
     }
 
     @Override
-    public void emitSound() {
+    public void makeSound() {
 
     }
 
