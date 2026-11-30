@@ -3,17 +3,6 @@ package fr.santa.magic.character;
 import fr.santa.magic.food.Food;
 
 public abstract class Character {
-    private static final int MAGIC_MIN = 0;
-    private static final int MAGIC_DEFAULT = 100;
-    private static final int MAGIC_MAX = 100;
-
-    private static final int FOOD_MIN = 0;
-    private static final int FOOD_DEFAULT = 80;
-    private static final int FOOD_MAX = 100;
-
-    private static final int ENERGY_MIN = 0;
-    private static final int ENERGY_DEFAULT = 80;
-    private static final int ENERGY_MAX = 100;
 
     private String name;
     private Sex sex;

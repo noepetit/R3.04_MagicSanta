@@ -1,0 +1,71 @@
+package fr.santa.magic.config;
+
+public final class GameConfig {
+
+    private GameConfig() {
+    }
+
+    public static final int MIN_STAT = 0;
+    public static final int MAX_STAT = 100;
+
+    public static final int START_HUNGER = 80;
+    public static final int START_FATIGUE = 20;
+    public static final int START_MAGIC = 20;
+    public static final int NEWBORN_MAGIC = 5;
+
+    public static final int REST_THRESHOLD = 90;
+    public static final int WAKE_THRESHOLD = 20;
+
+    public static final int HOURS_PER_TURN = 6;
+    public static final int HOURS_PER_DAY = 24;
+    public static final int DAYS_PER_YEAR = 8;
+    public static final int MATING_DAYS = 2;
+
+    public static final int ADULT_AGE = 18;
+    public static final int OLD_AGE = 65;
+
+    public static final int START_DOMINATION_FACTOR = 0;
+    public static final int RANK_LOSS_THRESHOLD = -3;
+    public static final int MIN_STRENGTH = 1;
+    public static final int MAX_STRENGTH = 100;
+    public static final double MIN_IMPETUOSITY = 0.0;
+    public static final double MAX_IMPETUOSITY = 1.0;
+    public static final int MIN_LITTER = 1;
+    public static final int MAX_LITTER = 7;
+    public static final int PACK_CHECK_INTERVAL = 2;
+
+    public static final int SNOWMAN_MAX_TURNS_INDOORS = 3;
+
+    public static final int SANTA_ACTIONS = 3;
+    public static final int SANTA_TURN_SECONDS = 60;
+
+    public static final int NIGHT_START_HOUR = 18;
+    public static final int NIGHT_END_HOUR = 6;
+
+    public static final int WORK_MAGIC_GAIN = 3;
+    public static final int FANTASTIC_MAGIC_GAIN = 3;
+    public static final int FUN_MAGIC_GAIN = 2;
+    public static final int WEREWOLF_MAGIC_GAIN = 1;
+
+    public static final int WORK_FATIGUE_COST = 8;
+    public static final int FANTASTIC_FATIGUE_COST = 5;
+    public static final int FUN_FATIGUE_COST = 4;
+    public static final int REST_RECOVERY = 10;
+
+    public static final int PRANKSTER_CHANCE = 10;
+    public static final int PRANK_DURATION_TURNS = 3;
+    public static final int PRANK_MAGIC_EFFECT = 2;
+
+    public static final int DEVOUR_CHANCE_RESTING = 30;
+    public static final int DEVOUR_CHANCE_NOISY = 10;
+    public static final int DEVOUR_CHANCE_OTHER = 2;
+    public static final int WEREWOLF_DEVOUR_BONUS = 10;
+    public static final int WITNESS_MAGIC_LOSS = 25;
+    public static final int NIGHT_PASS_MIN_LEVEL = 60;
+
+    public static final int AGING_CHANCE = 50;
+    public static final int OLD_DEAFNESS_CHANCE = 50;
+
+    public static final int WIN_PERCENT = 150;
+    public static final int LOSE_PERCENT = 40;
+}
