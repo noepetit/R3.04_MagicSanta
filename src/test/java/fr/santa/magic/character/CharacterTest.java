@@ -133,7 +133,7 @@ public class CharacterTest {
 
         assertEquals(GameConfig.START_MAGIC - 5, visitor.getChristmasMagic());
     }
-
+    // test GAIN visitor :
     @Test
     public void visitorGainsDoubleWhenHavingFun() {
         Visitor visitor = newVisitor();
@@ -142,4 +142,24 @@ public class CharacterTest {
 
         assertEquals(GameConfig.START_MAGIC + 2 * GameConfig.FUN_MAGIC_GAIN, visitor.getChristmasMagic());
     }
+
+    // test GAIN sprite :
+    @Test
+    public void spriteGainsWhenHavingFun() {
+        Sprite sprite = newSprite();
+
+        sprite.haveFun();
+
+        assertEquals(GameConfig.START_MAGIC + GameConfig.FUN_MAGIC_GAIN, sprite.getChristmasMagic());
+    }
+
+    @Test
+    public void spriteGainsWhenWork() {
+        Sprite sprite = newSprite();
+
+        sprite.work();
+
+        assertEquals(GameConfig.START_MAGIC + GameConfig.WORK_MAGIC_GAIN, sprite.getChristmasMagic());
+    }
+
 }

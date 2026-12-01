@@ -20,7 +20,7 @@ public class Elf extends Humanoid implements Worker {
         if (!isActive()) {
             return false;
         }else {
-            increaseChristmasMagic(GameConfig.FANTASTIC_MAGIC_GAIN);
+            increaseChristmasMagic(GameConfig.WORK_MAGIC_GAIN);
             return true;
         }
     }
