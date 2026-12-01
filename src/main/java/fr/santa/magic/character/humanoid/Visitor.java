@@ -21,13 +21,12 @@ public class Visitor extends Humanoid implements Playful {
 
     }
 
-
     @Override
     public boolean haveFun() {
         if (!isActive()) {
             return false;
         }else {
-            increaseChristmasMagic(GameConfig.FANTASTIC_MAGIC_GAIN);
+            increaseChristmasMagic(GameConfig.FUN_MAGIC_GAIN);
             return true;
         }
     }

@@ -1,5 +1,8 @@
 package fr.santa.magic.character;
 
+import fr.santa.magic.character.creature.Werewolf;
+import fr.santa.magic.character.humanoid.Elf;
+import fr.santa.magic.character.humanoid.Fairy;
 import fr.santa.magic.food.Food;
 import fr.santa.magic.food.FoodType;
 import fr.santa.magic.character.humanoid.Sprite;
@@ -22,6 +25,12 @@ public class CharacterTest {
     private Visitor newVisitor() {
         return new Visitor("Tom", Sex.MALE, 9);
     }
+
+    private Fairy newFairy(){return new Fairy("Noemi", Sex.FEMALE, 34);}
+
+    private Werewolf newWerewolf(){return new Werewolf("Alan", Sex.MALE, 24);}
+
+    private Elf newElf(){return  new Elf("Jacques", Sex.MALE, 57); }
 
     @Test
     public void testFoodCreation() {
@@ -134,12 +143,102 @@ public class CharacterTest {
         assertEquals(GameConfig.START_MAGIC - 5, visitor.getChristmasMagic());
     }
 
+    // test GAIN visitor :
     @Test
     public void visitorGainsDoubleWhenHavingFun() {
         Visitor visitor = newVisitor();
 
-        visitor.haveFun();
+        boolean performed = visitor.haveFun();
 
         assertEquals(GameConfig.START_MAGIC + 2 * GameConfig.FUN_MAGIC_GAIN, visitor.getChristmasMagic());
+        assertTrue(performed);
     }
+
+    // test GAIN sprite :
+    @Test
+    public void spriteGainsWhenHavingFun() {
+        Sprite sprite = newSprite();
+
+        boolean performed = sprite.haveFun();
+
+        assertEquals(GameConfig.START_MAGIC + GameConfig.FUN_MAGIC_GAIN, sprite.getChristmasMagic());
+        assertTrue(performed);
+    }
+
+    @Test
+    public void spriteGainsWhenWork() {
+        Sprite sprite = newSprite();
+
+        boolean performed = sprite.work();
+
+        assertEquals(GameConfig.START_MAGIC + GameConfig.WORK_MAGIC_GAIN, sprite.getChristmasMagic());
+        assertTrue(performed);
+    }
+
+    @Test
+    public void spriteGainsWhenFantastic() {
+        Sprite sprite = newSprite();
+
+        boolean performed = sprite.beFantastic();
+
+        assertEquals(GameConfig.START_MAGIC + GameConfig.FANTASTIC_MAGIC_GAIN, sprite.getChristmasMagic());
+        assertTrue(performed);
+    }
+
+    // Test Gain Elf :
+    @Test
+    public void elfGainsWhenWork() {
+        Elf elf = newElf();
+
+        boolean performed = elf.work();
+
+        assertEquals(GameConfig.START_MAGIC + GameConfig.WORK_MAGIC_GAIN, elf.getChristmasMagic());
+        assertTrue(performed);
+    }
+
+    // Test Gain Fairy :
+    @Test
+    public void fairyGainsWhenWork() {
+        Fairy fairy = newFairy();
+
+        boolean performed = fairy.work();
+
+        assertEquals(GameConfig.START_MAGIC + GameConfig.WORK_MAGIC_GAIN, fairy.getChristmasMagic());
+        assertTrue(performed);
+
+    }
+
+    @Test
+    public void fairyGainsWhenFantastic() {
+        Fairy fairy = newFairy();
+
+        boolean performed = fairy.beFantastic();
+
+        assertEquals(GameConfig.START_MAGIC + GameConfig.FANTASTIC_MAGIC_GAIN, fairy.getChristmasMagic());
+        assertTrue(performed);
+    }
+
+    // Test Gain Werewolf nerf
+    @Test
+    public void werewolfGainsWhenFantasticNerf() {
+        Werewolf werewolf = newWerewolf();
+
+        boolean performed = werewolf.beFantastic();
+
+        assertEquals(GameConfig.START_MAGIC + GameConfig.WEREWOLF_MAGIC_GAIN, werewolf.getChristmasMagic());
+        assertTrue(performed);
+    }
+
+    // Test Repos :
+    @Test
+    public void spriteGainsWhenRepos() {
+        Sprite sprite = newSprite();
+
+        sprite.rest();
+        boolean performed = sprite.work();
+
+        assertEquals(GameConfig.START_MAGIC, sprite.getChristmasMagic());
+        assertFalse(performed);
+    }
+
 }

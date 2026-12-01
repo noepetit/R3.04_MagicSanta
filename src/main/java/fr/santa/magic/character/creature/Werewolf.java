@@ -20,7 +20,7 @@ public class Werewolf extends Creature implements Fantastic {
         if (!isActive()) {
             return false;
         }else {
-            increaseChristmasMagic(GameConfig.FANTASTIC_MAGIC_GAIN);
+            increaseChristmasMagic(GameConfig.WEREWOLF_MAGIC_GAIN);
             return true;
         }
     }
