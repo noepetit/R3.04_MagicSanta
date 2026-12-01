@@ -1,40 +1,29 @@
 package fr.santa.magic.character;
 
+import fr.santa.magic.config.GameConfig;
 import fr.santa.magic.food.Food;
 
-public abstract class Character {
-    private static final int MAGIC_MIN = 0;
-    private static final int MAGIC_DEFAULT = 100;
-    private static final int MAGIC_MAX = 100;
-
-    private static final int FOOD_MIN = 0;
-    private static final int FOOD_DEFAULT = 80;
-    private static final int FOOD_MAX = 100;
-
-    private static final int ENERGY_MIN = 0;
-    private static final int ENERGY_DEFAULT = 80;
-    private static final int ENERGY_MAX = 100;
+public abstract sealed class Character permits Humanoid, Creature {
 
     private String name;
     private Sex sex;
     private int age;
-    private float foodBar; // 0 = affamé, 100 = rassasié
-    private float energyBar;
+    private int foodBar; // 0 = affamé, 100 = rassasié
+    private int fatigue; // 0 = en pleine forme, 100 = épuisé
     private boolean active;
-    private float christmasMagic;
+    private int christmasMagic;
 
     public Character(String name, Sex sex, int age) {
         this.name = name;
         this.sex = sex;
         this.age = age;
-        this.foodBar = FOOD_DEFAULT;
-        this.energyBar = ENERGY_DEFAULT;
+        this.foodBar = GameConfig.START_HUNGER;
+        this.fatigue = GameConfig.START_FATIGUE;
         this.active = true;
-        this.christmasMagic = MAGIC_DEFAULT;
+        this.christmasMagic = GameConfig.START_MAGIC;
     }
 
-    public abstract void emitSound();
-    public abstract void move();
+    public abstract void makeSound();
 
     public String getName() {
         return name;
@@ -48,15 +37,15 @@ public abstract class Character {
         return age;
     }
 
-    public float getFoodBar() {
+    public int getFoodBar() {
         return foodBar;
     }
 
-    public float getEnergyBar() {
-        return energyBar;
+    public int getFatigue() {
+        return fatigue;
     }
 
-    public float getChristmasMagic() {
+    public int getChristmasMagic() {
         return christmasMagic;
     }
 
@@ -66,34 +55,42 @@ public abstract class Character {
 
     public void eat(Food food) {
         if (this.active) {
-            increaseOrDecreaseFoodBar(food.getNutritionalValue());
+            increaseOrDecreaseFoodBar((int) food.getNutritionalValue());
         }
     }
 
-    public void restOrGetActive(boolean newState) {
-        this.active = newState;
+    public void rest() {
+        this.active = false;
     }
 
-    public void increaseOrDecreaseChristmasMagic(float amount) {
+    public void startActivity() {
+        this.active = true;
+    }
+    public void increaseChristmasMagic(int amount) {
         this.christmasMagic += amount;
-        this.christmasMagic = Math.clamp(this.christmasMagic, MAGIC_MIN, MAGIC_MAX );
+        this.christmasMagic = Math.clamp(this.christmasMagic, GameConfig.MIN_STAT, GameConfig.MAX_STAT);
     }
 
-    public void increaseOrDecreaseFoodBar(float amount) {
+    public void decreaseChristmasMagic(int amount) {
+        this.christmasMagic -= amount;
+        this.christmasMagic = Math.clamp(this.christmasMagic, GameConfig.MIN_STAT, GameConfig.MAX_STAT);
+    }
+
+    public void increaseOrDecreaseFoodBar(int amount) {
         this.foodBar += amount;
-        this.foodBar = Math.clamp(this.foodBar, FOOD_MIN, FOOD_MAX );
+        this.foodBar = Math.clamp(this.foodBar, GameConfig.MIN_STAT, GameConfig.MAX_STAT);
     }
 
-    public void increaseOrDecreaseEnergyBar(float amount) {
-        this.energyBar += amount;
-        this.energyBar = Math.clamp(this.energyBar, ENERGY_MIN, ENERGY_MAX );
+    public void increaseOrDecreaseFatigue(int amount) {
+        this.fatigue += amount;
+        this.fatigue = Math.clamp(this.fatigue, GameConfig.MIN_STAT, GameConfig.MAX_STAT);
     }
 
     protected boolean beFantastic() {
         if (!isActive()) {
             return false;
         }else {
-            increaseOrDecreaseChristmasMagic(3);
+            increaseChristmasMagic(GameConfig.FANTASTIC_MAGIC_GAIN);
             return true;
         }
     }
