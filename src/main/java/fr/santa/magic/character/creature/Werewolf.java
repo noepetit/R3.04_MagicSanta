@@ -4,6 +4,7 @@ import fr.santa.magic.ability.Fantastic;
 import fr.santa.magic.character.Creature;
 import fr.santa.magic.character.Sex;
 import fr.santa.magic.config.GameConfig;
+import fr.santa.magic.character.werewolf.AgeCategory;
 
 public class Werewolf extends Creature implements Fantastic {
     public Werewolf(String name, Sex sex, int age) {
@@ -13,6 +14,19 @@ public class Werewolf extends Creature implements Fantastic {
     @Override
     public void makeSound() {
 
+    }
+
+    
+    public AgeCategory getAgeCategory() {
+        int age = getAge();
+
+        if(age >= GameConfig.OLD_AGE) {
+            return AgeCategory.OLD;
+        }
+        if (age >= GameConfig.ADULT_AGE) {
+            return AgeCategory.ADULT;
+        }
+        return AgeCategory.YOUNG;
     }
 
     @Override
