@@ -11,6 +11,7 @@ import fr.santa.magic.config.GameConfig;
 import fr.santa.magic.food.Biscuit;
 
 import org.junit.jupiter.api.Test;
+import village.GameClock;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -241,6 +242,18 @@ public class CharacterTest {
         assertFalse(performed);
     }
 
+    //Test Horloge
+    @Test
+    public void turnFourIsDayOneHourZero() {
+        GameClock clock = new GameClock();
+        for (int i = 0; i < 4; i++) {
+            clock.nextTurn();
+        }
+
+        assertEquals(1, clock.getDays());
+        assertEquals(0, clock.getHours());
+      
+      
     // Test Age Lycanthrope
     @Test
     public void werewolfIsOldAt65() {
