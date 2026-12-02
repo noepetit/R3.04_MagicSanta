@@ -241,4 +241,11 @@ public class CharacterTest {
         assertFalse(performed);
     }
 
+    // Test Age Lycanthrope
+    @Test
+    public void werewolfIsOldAt65() {
+        Werewolf wolf = new Werewolf("Alan", Sex.MALE, 65);
+        assertEquals(OLD, wolf.getAgeCategory());
+    }
+
 }
