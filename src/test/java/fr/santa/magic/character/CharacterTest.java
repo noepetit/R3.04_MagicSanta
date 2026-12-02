@@ -242,7 +242,7 @@ public class CharacterTest {
         assertFalse(performed);
     }
 
-    //
+    //Test Horloge
     @Test
     public void turnFourIsDayOneHourZero() {
         GameClock clock = new GameClock();
@@ -252,6 +252,13 @@ public class CharacterTest {
 
         assertEquals(1, clock.getDays());
         assertEquals(0, clock.getHours());
+      
+      
+    // Test Age Lycanthrope
+    @Test
+    public void werewolfIsOldAt65() {
+        Werewolf wolf = new Werewolf("Alan", Sex.MALE, 65);
+        assertEquals(OLD, wolf.getAgeCategory());
     }
 
 }
