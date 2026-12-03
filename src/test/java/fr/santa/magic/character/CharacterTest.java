@@ -1,8 +1,11 @@
 package fr.santa.magic.character;
 
+import fr.santa.magic.building.Building;
+import fr.santa.magic.building.Cleanliness;
 import fr.santa.magic.character.creature.Werewolf;
 import fr.santa.magic.character.humanoid.Elf;
 import fr.santa.magic.character.humanoid.Fairy;
+import fr.santa.magic.exception.AccessDeniedException;
 import fr.santa.magic.food.Food;
 import fr.santa.magic.food.FoodType;
 import fr.santa.magic.character.humanoid.Sprite;
@@ -13,9 +16,8 @@ import fr.santa.magic.food.Biscuit;
 import org.junit.jupiter.api.Test;
 import village.GameClock;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static fr.santa.magic.character.werewolf.AgeCategory.OLD;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class CharacterTest {
 
@@ -27,15 +29,22 @@ public class CharacterTest {
         return new Visitor("Tom", Sex.MALE, 9);
     }
 
-    private Fairy newFairy(){return new Fairy("Noemi", Sex.FEMALE, 34);}
+    private Fairy newFairy() {
+        return new Fairy("Noemi", Sex.FEMALE, 34);
+    }
 
-    private Werewolf newWerewolf(){return new Werewolf("Alan", Sex.MALE, 24);}
+    private Werewolf newWerewolf() {
+        return new Werewolf("Alan", Sex.MALE, 24);
+    }
 
-    private Elf newElf(){return  new Elf("Jacques", Sex.MALE, 57); }
+    private Elf newElf() {
+        return new Elf("Jacques", Sex.MALE, 57);
+    }
 
     @Test
     public void testFoodCreation() {
-        Food food = new Food(FoodType.SOLID, 3) {};
+        Food food = new Food(FoodType.SOLID, 3) {
+        };
 
         assertEquals(FoodType.SOLID, food.getFoodType());
         assertEquals(3.0f, food.getNutritionalValue(), 0.001f);
@@ -252,13 +261,13 @@ public class CharacterTest {
 
         assertEquals(1, clock.getDays());
         assertEquals(0, clock.getHours());
-      
-      
+
+    }
+
     // Test Age Lycanthrope
     @Test
     public void werewolfIsOldAt65() {
         Werewolf wolf = new Werewolf("Alan", Sex.MALE, 65);
         assertEquals(OLD, wolf.getAgeCategory());
     }
-
 }
