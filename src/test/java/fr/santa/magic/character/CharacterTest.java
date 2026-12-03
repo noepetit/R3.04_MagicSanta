@@ -13,6 +13,7 @@ import fr.santa.magic.character.werewolf.AgeCategory;
 import fr.santa.magic.character.werewolf.Rank;
 
 import org.junit.jupiter.api.Test;
+import village.GameClock;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -243,7 +244,19 @@ public class CharacterTest {
         assertFalse(performed);
     }
 
-    // Test Age du Lycanthrope
+    //Test Horloge
+    @Test
+    public void turnFourIsDayOneHourZero() {
+        GameClock clock = new GameClock();
+        for (int i = 0; i < 4; i++) {
+            clock.nextTurn();
+        }
+
+        assertEquals(1, clock.getDays());
+        assertEquals(0, clock.getHours());
+    }
+  
+    // Test Age Lycanthrope
     @Test
     public void werewolfBecomesAdultAt18() {
         Werewolf youngWolf = new Werewolf("Alan", Sex.MALE, 17);
