@@ -9,12 +9,13 @@ import fr.santa.magic.character.humanoid.Sprite;
 import fr.santa.magic.character.humanoid.Visitor;
 import fr.santa.magic.config.GameConfig;
 import fr.santa.magic.food.Biscuit;
-
+import fr.santa.magic.util.Listener;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import java.util.ArrayList;
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.*;
 
 public class CharacterTest {
 
@@ -241,4 +242,40 @@ public class CharacterTest {
         assertFalse(performed);
     }
 
+    // Test magic change :
+    @Test
+    public void increaseMagicPublishesPositiveChange(){
+        Sprite sprite = newSprite();
+        List<MagicChange> receivedEvents = new ArrayList<>();
+        Listener<MagicChange> listener = new Listener<MagicChange>() {
+            @Override
+            public void onEvent(MagicChange event) {
+                receivedEvents.add(event);
+            }
+        };
+        sprite.getMagicEvents().subscribe(listener);
+        sprite.increaseChristmasMagic(3);
+
+        assertEquals(1, receivedEvents.size());
+        assertEquals(3, receivedEvents.getFirst().delta());
+        assertSame(sprite, receivedEvents.getFirst().source());
+    }
+
+    @Test
+    public void decreaseMagicPublishesNegativeChange(){
+        Sprite sprite = newSprite();
+        List<MagicChange> receivedEvents = new ArrayList<>();
+        Listener<MagicChange> listener = new Listener<MagicChange>() {
+            @Override
+            public void onEvent(MagicChange event) {
+                receivedEvents.add(event);
+            }
+        };
+        sprite.getMagicEvents().subscribe(listener);
+        sprite.decreaseChristmasMagic(3);
+
+        assertEquals(1, receivedEvents.size());
+        assertEquals(-3, receivedEvents.getFirst().delta());
+        assertSame(sprite, receivedEvents.getFirst().source());
+    }
 }
