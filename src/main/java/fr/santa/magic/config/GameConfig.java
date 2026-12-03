@@ -24,6 +24,12 @@ public final class GameConfig {
     public static final int ADULT_AGE = 18;
     public static final int OLD_AGE = 65;
 
+    public static final int YOUNG_LEVEL_POINTS = 10;
+    public static final int ADULT_LEVEL_POINTS = 20;
+    public static final int OLD_LEVEL_POINTS = 5;
+    public static final int DOMINATION_LEVEL_WEIGHT = 2;
+    public static final int RANK_LEVEL_WEIGHT = 2;
+
     public static final int START_DOMINATION_FACTOR = 0;
     public static final int RANK_LOSS_THRESHOLD = -3;
     public static final int MIN_STRENGTH = 1;
