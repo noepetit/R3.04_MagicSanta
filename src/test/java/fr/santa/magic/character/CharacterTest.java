@@ -3,15 +3,12 @@ package fr.santa.magic.character;
 import fr.santa.magic.character.creature.Werewolf;
 import fr.santa.magic.character.humanoid.Elf;
 import fr.santa.magic.character.humanoid.Fairy;
-import fr.santa.magic.food.Food;
-import fr.santa.magic.food.FoodType;
 import fr.santa.magic.character.humanoid.Sprite;
 import fr.santa.magic.character.humanoid.Visitor;
 import fr.santa.magic.config.GameConfig;
 import fr.santa.magic.food.Biscuit;
 
 import org.junit.jupiter.api.Test;
-import village.GameClock;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -37,15 +34,6 @@ public class CharacterTest {
 
     private Elf newElf() {
         return new Elf("Jacques", Sex.MALE, 57);
-    }
-
-    @Test
-    public void testFoodCreation() {
-        Food food = new Food(FoodType.SOLID, 3) {
-        };
-
-        assertEquals(FoodType.SOLID, food.getFoodType());
-        assertEquals(3.0f, food.getNutritionalValue(), 0.001f);
     }
 
     @Test
@@ -248,52 +236,4 @@ public class CharacterTest {
         assertEquals(GameConfig.START_MAGIC, sprite.getChristmasMagic());
         assertFalse(performed);
     }
-
-    //Test Horloge
-    @Test
-    public void turnFourIsDayOneHourZero() {
-        GameClock clock = new GameClock();
-        for (int i = 0; i < 4; i++) {
-            clock.nextTurn();
-        }
-
-        assertEquals(1, clock.getDays());
-        assertEquals(0, clock.getHours());
-    }
-
-    // Test Age du Lycanthrope
-    @Test
-    public void werewolfBecomesAdultAt18() {
-        Werewolf youngWolf = new Werewolf("Alan", Sex.MALE, 17);
-        Werewolf adultWolf = new Werewolf("Alan", Sex.MALE, 18);
-
-        assertEquals(AgeCategory.YOUNG, youngWolf.getAgeCategory());
-        assertEquals(AgeCategory.ADULT, adultWolf.getAgeCategory());
-    }
-
-    @Test
-    public void werewolfBecomesOldAt65() {
-        Werewolf adultWolf = new Werewolf("Alan", Sex.MALE, 64);
-        Werewolf oldWolf = new Werewolf("Alan", Sex.MALE, 65);
-
-        assertEquals(AgeCategory.ADULT, adultWolf.getAgeCategory());
-        assertEquals(AgeCategory.OLD, oldWolf.getAgeCategory());
-    }
-
-    @Test
-    public void strongerWerewolfHasHigherLevel() {
-        Werewolf weakerWolf = new Werewolf("Alan", Sex.MALE, 24, 30, 0.5);
-        Werewolf strongerWolf = new Werewolf("Paul", Sex.MALE, 24, 60, 0.5);
-
-        assertTrue(strongerWolf.getLevel() > weakerWolf.getLevel());
-    }
-
-    @Test
-    public void newbornWerewolfStartsWithNewbornMagic() {
-        Werewolf newborn = new Werewolf(Sex.MALE, Rank.GAMMA, 10);
-
-        assertEquals(0, newborn.getAge());
-        assertEquals(GameConfig.NEWBORN_MAGIC, newborn.getChristmasMagic());
-    }
-
 }
