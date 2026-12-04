@@ -27,9 +27,8 @@ public class CharacterTest {
         return new Visitor("Tom", Sex.MALE, 9);
     }
 
-    private Fairy newFairy() {
-        return new Fairy("Noemi", Sex.FEMALE, 34);
-    }
+    private Fairy newFairy(){return new Fairy("Noemi", Sex.FEMALE, 34);}
+
 
     private Elf newElf(){return  new Elf("Jacques", Sex.MALE, 57); }
 
