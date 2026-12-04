@@ -2,6 +2,7 @@ package fr.santa.magic.character;
 
 import fr.santa.magic.config.GameConfig;
 import fr.santa.magic.food.Food;
+import fr.santa.magic.util.EventSource;
 
 public abstract sealed class Character permits Humanoid, Creature {
 
@@ -12,6 +13,7 @@ public abstract sealed class Character permits Humanoid, Creature {
     private int fatigue; // 0 = en pleine forme, 100 = épuisé
     private boolean active;
     private int christmasMagic;
+    private final EventSource<MagicChange> magicEvents;
 
     public Character(String name, Sex sex, int age) {
         this.name = name;
@@ -21,6 +23,7 @@ public abstract sealed class Character permits Humanoid, Creature {
         this.fatigue = GameConfig.START_FATIGUE;
         this.active = true;
         this.christmasMagic = GameConfig.START_MAGIC;
+        this.magicEvents = new EventSource<>();
     }
 
     public abstract void makeSound();
@@ -66,14 +69,28 @@ public abstract sealed class Character permits Humanoid, Creature {
     public void startActivity() {
         this.active = true;
     }
+
     public void increaseChristmasMagic(int amount) {
-        this.christmasMagic += amount;
-        this.christmasMagic = Math.clamp(this.christmasMagic, GameConfig.MIN_STAT, GameConfig.MAX_STAT);
+        applyMagicVariation(amount);
     }
 
     public void decreaseChristmasMagic(int amount) {
-        this.christmasMagic -= amount;
+        applyMagicVariation(-amount);
+    }
+
+    /**
+     * Applies variation of magic (+ or -), caps it, publishes a MagicChange if delta not 0
+     * @param signedAmount amount signed
+     */
+    private void applyMagicVariation(int signedAmount) {
+        int christmasMagicBefore = this.christmasMagic;
+        this.christmasMagic += signedAmount;
         this.christmasMagic = Math.clamp(this.christmasMagic, GameConfig.MIN_STAT, GameConfig.MAX_STAT);
+        int delta = this.christmasMagic - christmasMagicBefore;
+        if (delta != 0 ) {
+            MagicChange magicChange = new MagicChange(this, delta);
+            this.magicEvents.publish(magicChange);
+        }
     }
 
     public void increaseOrDecreaseFoodBar(int amount) {
@@ -93,5 +110,13 @@ public abstract sealed class Character permits Humanoid, Creature {
             increaseChristmasMagic(GameConfig.FANTASTIC_MAGIC_GAIN);
             return true;
         }
+    }
+
+    /**
+     * Give access to the event source to subscribe to magic changes
+     * @return magicEvents The magic events
+     */
+    public EventSource<MagicChange> getMagicEvents() {
+        return magicEvents;
     }
 }

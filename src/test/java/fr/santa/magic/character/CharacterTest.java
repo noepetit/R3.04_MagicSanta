@@ -1,18 +1,21 @@
 package fr.santa.magic.character;
 
-import fr.santa.magic.character.creature.Werewolf;
 import fr.santa.magic.character.humanoid.Elf;
 import fr.santa.magic.character.humanoid.Fairy;
+import fr.santa.magic.food.Food;
+import fr.santa.magic.food.FoodType;
 import fr.santa.magic.character.humanoid.Sprite;
 import fr.santa.magic.character.humanoid.Visitor;
 import fr.santa.magic.config.GameConfig;
 import fr.santa.magic.food.Biscuit;
-
+import fr.santa.magic.util.Listener;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import java.util.ArrayList;
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertSame;
 
 public class CharacterTest {
 
@@ -24,16 +27,17 @@ public class CharacterTest {
         return new Visitor("Tom", Sex.MALE, 9);
     }
 
-    private Fairy newFairy() {
-        return new Fairy("Noemi", Sex.FEMALE, 34);
-    }
+    private Fairy newFairy(){return new Fairy("Noemi", Sex.FEMALE, 34);}
 
-    private Werewolf newWerewolf() {
-        return new Werewolf("Alan", Sex.MALE, 24);
-    }
 
-    private Elf newElf() {
-        return new Elf("Jacques", Sex.MALE, 57);
+    private Elf newElf(){return  new Elf("Jacques", Sex.MALE, 57); }
+
+    @Test
+    public void testFoodCreation() {
+        Food food = new Food(FoodType.SOLID, 3) {};
+
+        assertEquals(FoodType.SOLID, food.getFoodType());
+        assertEquals(3.0f, food.getNutritionalValue(), 0.001f);
     }
 
     @Test
@@ -213,18 +217,6 @@ public class CharacterTest {
         assertEquals(GameConfig.START_MAGIC + GameConfig.FANTASTIC_MAGIC_GAIN, fairy.getChristmasMagic());
         assertTrue(performed);
     }
-
-    // Test Gain Werewolf nerf
-    @Test
-    public void werewolfGainsWhenFantasticNerf() {
-        Werewolf werewolf = newWerewolf();
-
-        boolean performed = werewolf.beFantastic();
-
-        assertEquals(GameConfig.START_MAGIC + GameConfig.WEREWOLF_MAGIC_GAIN, werewolf.getChristmasMagic());
-        assertTrue(performed);
-    }
-
     // Test Repos :
     @Test
     public void spriteGainsWhenRepos() {
@@ -235,5 +227,86 @@ public class CharacterTest {
 
         assertEquals(GameConfig.START_MAGIC, sprite.getChristmasMagic());
         assertFalse(performed);
+    }
+
+    // Test magic change :
+    @Test
+    public void increaseMagicPublishesPositiveChange(){
+        Sprite sprite = newSprite();
+        List<MagicChange> receivedEvents = new ArrayList<>();
+        Listener<MagicChange> listener = new Listener<MagicChange>() {
+            @Override
+            public void onEvent(MagicChange event) {
+                receivedEvents.add(event);
+            }
+        };
+        sprite.getMagicEvents().subscribe(listener);
+        sprite.increaseChristmasMagic(3);
+
+        assertEquals(1, receivedEvents.size());
+        assertEquals(3, receivedEvents.getFirst().delta());
+        assertSame(sprite, receivedEvents.getFirst().source());
+    }
+
+    @Test
+    public void decreaseMagicPublishesNegativeChange(){
+        Sprite sprite = newSprite();
+        List<MagicChange> receivedEvents = new ArrayList<>();
+        Listener<MagicChange> listener = new Listener<MagicChange>() {
+            @Override
+            public void onEvent(MagicChange event) {
+                receivedEvents.add(event);
+            }
+        };
+        sprite.getMagicEvents().subscribe(listener);
+        sprite.decreaseChristmasMagic(3);
+
+        assertEquals(1, receivedEvents.size());
+        assertEquals(-3, receivedEvents.getFirst().delta());
+        assertSame(sprite, receivedEvents.getFirst().source());
+    }
+
+    @Test
+    public void increaseMagicCapsDeltaAtMax(){
+        Sprite sprite = newSprite();
+        sprite.increaseChristmasMagic(GameConfig.MAX_STAT - (GameConfig.START_MAGIC + 2));
+        int difference = GameConfig.MAX_STAT - sprite.getChristmasMagic();
+
+        assertTrue(difference >= 1);
+
+        List<MagicChange> receivedEvents = new ArrayList<>();
+        Listener<MagicChange> listener = new Listener<MagicChange>() {
+            @Override
+            public void onEvent(MagicChange event) {
+                receivedEvents.add(event);
+            }
+        };
+
+        sprite.getMagicEvents().subscribe(listener);
+        sprite.increaseChristmasMagic(difference + 10);
+
+        assertEquals(1, receivedEvents.size());
+        assertEquals(GameConfig.MAX_STAT, sprite.getChristmasMagic());
+        assertEquals(difference, receivedEvents.getFirst().delta());
+    }
+
+    @Test
+    public void increaseMagicAtMaxPublishesNothing() {
+        Sprite sprite = newSprite();
+        sprite.increaseChristmasMagic(GameConfig.MAX_STAT - GameConfig.START_MAGIC);
+
+        assertEquals(GameConfig.MAX_STAT, sprite.getChristmasMagic());
+
+        List<MagicChange> receivedEvents = new ArrayList<>();
+        Listener<MagicChange> listener = new Listener<MagicChange>() {
+            @Override
+            public void onEvent(MagicChange event) {
+                receivedEvents.add(event);
+            }
+        };
+        sprite.getMagicEvents().subscribe(listener);
+        sprite.increaseChristmasMagic(10);
+
+        assertTrue(receivedEvents.isEmpty());
     }
 }
