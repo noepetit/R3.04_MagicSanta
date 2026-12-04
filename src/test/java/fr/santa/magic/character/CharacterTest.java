@@ -278,4 +278,48 @@ public class CharacterTest {
         assertEquals(-3, receivedEvents.getFirst().delta());
         assertSame(sprite, receivedEvents.getFirst().source());
     }
+
+    @Test
+    public void increaseMagicCapsDeltaAtMax(){
+        Sprite sprite = newSprite();
+        sprite.increaseChristmasMagic(GameConfig.MAX_STAT - (GameConfig.START_MAGIC + 2));
+        int difference = GameConfig.MAX_STAT - sprite.getChristmasMagic();
+
+        assertTrue(difference >= 1);
+
+        List<MagicChange> receivedEvents = new ArrayList<>();
+        Listener<MagicChange> listener = new Listener<MagicChange>() {
+            @Override
+            public void onEvent(MagicChange event) {
+                receivedEvents.add(event);
+            }
+        };
+
+        sprite.getMagicEvents().subscribe(listener);
+        sprite.increaseChristmasMagic(difference + 10);
+
+        assertEquals(1, receivedEvents.size());
+        assertEquals(GameConfig.MAX_STAT, sprite.getChristmasMagic());
+        assertEquals(difference, receivedEvents.getFirst().delta());
+    }
+
+    @Test
+    public void increaseMagicAtMaxPublishesNothing() {
+        Sprite sprite = newSprite();
+        sprite.increaseChristmasMagic(GameConfig.MAX_STAT - GameConfig.START_MAGIC);
+
+        assertEquals(GameConfig.MAX_STAT, sprite.getChristmasMagic());
+
+        List<MagicChange> receivedEvents = new ArrayList<>();
+        Listener<MagicChange> listener = new Listener<MagicChange>() {
+            @Override
+            public void onEvent(MagicChange event) {
+                receivedEvents.add(event);
+            }
+        };
+        sprite.getMagicEvents().subscribe(listener);
+        sprite.increaseChristmasMagic(10);
+
+        assertTrue(receivedEvents.isEmpty());
+    }
 }
