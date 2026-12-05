@@ -1,6 +1,6 @@
 package fr.santa.magic.character;
 
-import fr.santa.magic.character.creature.werewolf.Werewolf;
+import fr.santa.magic.character.werewolf.Werewolf;
 import fr.santa.magic.character.werewolf.AgeCategory;
 import fr.santa.magic.character.werewolf.Rank;
 import fr.santa.magic.config.GameConfig;

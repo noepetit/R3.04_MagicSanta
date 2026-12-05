@@ -1,4 +1,4 @@
-package fr.santa.magic.character.werewolf;
+package fr.santa.magic.character;
 
 import fr.santa.magic.character.Sex;
 import org.junit.jupiter.api.Test;
