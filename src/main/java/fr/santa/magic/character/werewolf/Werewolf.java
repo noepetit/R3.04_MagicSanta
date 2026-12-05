@@ -1,11 +1,9 @@
-package fr.santa.magic.character.creature;
+package fr.santa.magic.character.werewolf;
 
 import fr.santa.magic.ability.Fantastic;
 import fr.santa.magic.character.Creature;
 import fr.santa.magic.character.Sex;
 import fr.santa.magic.config.GameConfig;
-import fr.santa.magic.character.werewolf.AgeCategory;
-import fr.santa.magic.character.werewolf.Rank;
 
 public class Werewolf extends Creature implements Fantastic {
     private static final int DEFAULT_STRENGTH = 50;
@@ -15,6 +13,8 @@ public class Werewolf extends Creature implements Fantastic {
     private double impetuosity;
     private int dominationFactor;
     private Rank rank;
+
+    private Pack pack;
 
     public Werewolf(String name, Sex sex, int age) {
         this(name, sex, age, DEFAULT_STRENGTH, DEFAULT_IMPETUOSITY);
@@ -64,6 +64,32 @@ public class Werewolf extends Creature implements Fantastic {
 
     public int getStrength() {
         return strength;
+    }
+
+    public boolean isLone() {
+        return pack == null;
+    }
+
+    public void leavePack() {
+        if (pack != null) {
+            pack.remove(this);
+        }
+    }
+
+    Pack getPack() {
+        return pack;
+    }
+
+    void setPack(Pack pack) {
+        this.pack = pack;
+    }
+
+    public Rank getRank() {
+        return rank;
+    }
+
+    void setRank(Rank rank) {
+        this.rank = rank;
     }
 
     public int getLevel() {
