@@ -309,4 +309,81 @@ public class CharacterTest {
 
         assertTrue(receivedEvents.isEmpty());
     }
+
+    // Test endOfTurn :
+    /**
+     * Set fatigue to a Character with a target value.
+     * @param character Character who changes the level of fatigue.
+     * @param targetValue the target we want.
+     */
+    private void setFatigueTo(Character character, int targetValue) {
+        character.increaseOrDecreaseFatigue(targetValue - character.getFatigue());
+    }
+
+    /**
+     * Check if the Character is not active when we increase his fatigue to REST_THRESHOLD + 5
+     */
+    @Test
+    public void characterAboveRestThresholdGoesToRest() {
+        Sprite sprite = newSprite();
+        setFatigueTo(sprite, GameConfig.REST_THRESHOLD + 5);
+        sprite.endOfTurn();
+
+        assertFalse(sprite.isActive());
+    }
+
+    /**
+     * Check if the Character is not active when we increase his fatigue to REST_THRESHOLD - 5 and if his fatigue after "endOfTurn()" has decrease of REST_RECOVERY
+     */
+    @Test
+    public void restingCharacterBetweenThresholdsStaysAtRest() {
+        Sprite sprite = newSprite();
+        sprite.rest();
+        setFatigueTo(sprite, GameConfig.REST_THRESHOLD - 5);
+        int fatigueBefore = sprite.getFatigue();
+        sprite.endOfTurn();
+
+        assertFalse(sprite.isActive());
+        assertEquals(fatigueBefore - GameConfig.REST_RECOVERY, sprite.getFatigue());
+    }
+
+    /**
+     * Check if the Character is active when its fatigue is set to WAKE_THRESHOLD - 5 after call "endOfTurn()"
+     */
+    @Test
+    public void restingCharacterBelowWakeThresholdWakesUp() {
+        Sprite sprite = newSprite();
+        sprite.rest();
+        setFatigueTo(sprite, GameConfig.WAKE_THRESHOLD - 5);
+        sprite.endOfTurn();
+
+        assertTrue(sprite.isActive());
+    }
+
+    /**
+     * Check if the Character is active when we increase his fatigue to REST_THRESHOLD
+     */
+    @Test
+    public void activeCharacterAtRestThresholdStaysActive() {
+        Sprite sprite = newSprite();
+        setFatigueTo(sprite, GameConfig.REST_THRESHOLD);
+        sprite.endOfTurn();
+
+        assertEquals(GameConfig.REST_THRESHOLD, sprite.getFatigue());
+        assertTrue(sprite.isActive());
+    }
+
+    /**
+     * Check if the Character is not active when its fatigue is set to WAKE_THRESHOLD + REST_RECOVERY
+     */
+    @Test
+    public void restingCharacterLandingOnWakeThresholdStaysAtRest() {
+        Sprite sprite = newSprite();
+        sprite.rest();
+        setFatigueTo(sprite, GameConfig.WAKE_THRESHOLD + GameConfig.REST_RECOVERY);
+        sprite.endOfTurn();
+
+        assertEquals(GameConfig.WAKE_THRESHOLD, sprite.getFatigue());
+        assertFalse(sprite.isActive());
+    }
 }
