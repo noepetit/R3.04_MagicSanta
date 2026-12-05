@@ -70,6 +70,23 @@ public abstract sealed class Character permits Humanoid, Creature {
         this.active = true;
     }
 
+    /**
+     * Puts the Character at rest above "REST_THRESHOLD", lets it recover during rest, and wakes it up under "WAKE_THRESHOLD".
+     * Two different thresholds prevent him from alternating between rest and activity at each turn.
+     */
+    public void endOfTurn() {
+        if (this.active) {
+            if (this.getFatigue() > GameConfig.REST_THRESHOLD) {
+                this.rest();
+            }
+        } else {
+            increaseOrDecreaseFatigue(-GameConfig.REST_RECOVERY);
+            if (this.getFatigue() < GameConfig.WAKE_THRESHOLD) {
+                this.startActivity();
+            }
+        }
+    }
+
     public void increaseChristmasMagic(int amount) {
         applyMagicVariation(amount);
     }
