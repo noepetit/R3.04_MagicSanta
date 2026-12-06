@@ -1,0 +1,70 @@
+package fr.santa.magic.character;
+
+import fr.santa.magic.character.Sex;
+import org.junit.jupiter.api.Test;
+
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+class PackTest {
+    @Test
+    void changesAlphaMaleAfterDomination() {
+        Pack pack = new Pack();
+        Werewolf alan = new Werewolf("Alan", Sex.MALE, 30, 80, 0.5);
+        Werewolf leo = new Werewolf("Leo", Sex.MALE, 30, 60, 0.5);
+        Werewolf lou = new Werewolf("Lou", Sex.FEMALE, 30, 70, 0.5);
+
+        pack.add(List.of(alan, leo, lou));
+        pack.createHierarchy();
+
+        assertSame(alan, pack.getAlphaCouple().getMale());
+        assertSame(lou, pack.getAlphaCouple().getFemale());
+
+        alan.setRank(Rank.BETA);
+        leo.setRank(Rank.ALPHA);
+        pack.formAlphaCouple(leo);
+
+        assertSame(leo, pack.getAlphaCouple().getMale());
+        assertSame(lou, pack.getAlphaCouple().getFemale());
+        assertTrue(pack.getAlphaCouple().isComplete());
+    }
+
+    @Test
+    void retriesAnIncompleteCouple() {
+        Pack pack = new Pack();
+        Werewolf alan = new Werewolf("Alan", Sex.MALE, 30);
+        Werewolf youngWolf = new Werewolf("Mila", Sex.FEMALE, 17);
+
+        pack.add(List.of(alan, youngWolf));
+        pack.createHierarchy();
+
+        assertFalse(pack.getAlphaCouple().isComplete());
+        assertNull(pack.getAlphaCouple().getFemale());
+
+        Werewolf lou = new Werewolf("Lou", Sex.FEMALE, 30);
+        pack.add(lou);
+        pack.retryIncompleteAlphaCouple();
+
+        assertSame(alan, pack.getAlphaCouple().getMale());
+        assertSame(lou, pack.getAlphaCouple().getFemale());
+        assertTrue(pack.getAlphaCouple().isComplete());
+    }
+
+    @Test
+    void replacesAlphaImmediatelyWhenHeLeaves() {
+        Pack pack = new Pack();
+        Werewolf alan = new Werewolf("Alan", Sex.MALE, 30, 80, 0.5);
+        Werewolf leo = new Werewolf("Leo", Sex.MALE, 30, 60, 0.5);
+        Werewolf lou = new Werewolf("Lou", Sex.FEMALE, 30, 70, 0.5);
+
+        pack.add(List.of(alan, leo, lou));
+        pack.createHierarchy();
+        alan.leavePack();
+
+        assertTrue(alan.isLone());
+        assertEquals(Rank.LONE, alan.getRank());
+        assertFalse(pack.getMembers().contains(alan));
+        assertSame(leo, pack.getAlphaCouple().getMale());
+    }
+}
