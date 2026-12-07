@@ -91,11 +91,6 @@ public class Werewolf extends Creature implements Fantastic {
 
     @Override
     public boolean beFantastic() {
-        if (!isActive()) {
-            return false;
-        }else {
-            increaseChristmasMagic(GameConfig.WEREWOLF_MAGIC_GAIN);
-            return true;
-        }
+        return this.performActivity(GameConfig.WEREWOLF_MAGIC_GAIN, GameConfig.FANTASTIC_FATIGUE_COST);
     }
 }
