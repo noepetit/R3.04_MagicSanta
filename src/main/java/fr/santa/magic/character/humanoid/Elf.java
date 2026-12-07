@@ -17,11 +17,6 @@ public class Elf extends Humanoid implements Worker {
 
     @Override
     public boolean work() {
-        if (!isActive()) {
-            return false;
-        }else {
-            increaseChristmasMagic(GameConfig.WORK_MAGIC_GAIN);
-            return true;
-        }
+        return this.performActivity(GameConfig.WORK_MAGIC_GAIN, GameConfig.WORK_FATIGUE_COST);
     }
 }

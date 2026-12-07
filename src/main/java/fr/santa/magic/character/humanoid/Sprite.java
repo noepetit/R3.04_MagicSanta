@@ -18,31 +18,16 @@ public class Sprite extends Humanoid implements Playful, Fantastic, Worker {
 
     @Override
     public boolean beFantastic() {
-        if (!isActive()) {
-            return false;
-        }else {
-            increaseChristmasMagic(GameConfig.FANTASTIC_MAGIC_GAIN);
-            return true;
-        }
+        return this.performActivity(GameConfig.FANTASTIC_MAGIC_GAIN, GameConfig.FANTASTIC_FATIGUE_COST);
     }
 
     @Override
     public boolean haveFun() {
-        if (!isActive()) {
-            return false;
-        }else {
-            increaseChristmasMagic(GameConfig.FUN_MAGIC_GAIN);
-            return true;
-        }
+        return this.performActivity(GameConfig.FUN_MAGIC_GAIN, GameConfig.FUN_FATIGUE_COST);
     }
 
     @Override
     public boolean work() {
-        if (!isActive()) {
-            return false;
-        }else {
-            increaseChristmasMagic(GameConfig.WORK_MAGIC_GAIN);
-            return true;
-        }
+        return this.performActivity(GameConfig.WORK_MAGIC_GAIN, GameConfig.WORK_FATIGUE_COST);
     }
 }
