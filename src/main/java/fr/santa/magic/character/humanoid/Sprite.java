@@ -6,9 +6,40 @@ package fr.santa.magic.character.humanoid;
  import fr.santa.magic.character.Sex;
  import fr.santa.magic.config.GameConfig;
 
+ import java.util.Random;
+
 public class Sprite extends Humanoid implements Playful, Fantastic, Worker {
+    private SpriteState state;
     public Sprite(String name, Sex sex, int age) {
         super(name, sex, age);
+        this.state = new NormalState();
+    }
+
+    /**
+     * Set the state of the sprite
+     * @param state the state we want to apply at the sprite
+     */
+    public void setState(SpriteState state) {
+        if (state == null){
+            throw new IllegalArgumentException("state is null");
+        }
+        this.state = state;
+    }
+
+    /**
+     * True if the sprite is currently a prankster, false otherwise.
+     * @return  true for isPrankster and false for other statement
+     */
+    public boolean isPrankster(){
+        return state.isPrankster();
+    }
+
+    /**
+     * True if the sprite is currently a prankster, false otherwise.
+     * @param random for isPrankster and false for other statement
+     */
+    public void nextTurn(Random random){
+        state.nextTurn(this, random);
     }
 
     @Override
