@@ -7,6 +7,10 @@ import java.util.Collection;
 import java.util.Comparator;
 import java.util.List;
 
+
+/**
+ * A group of werewolves with ranks and an alpha couple.
+ */
 public class Pack {
     private static final List<Rank> OTHER_RANKS =
             List.of(Rank.BETA, Rank.GAMMA, Rank.DELTA, Rank.EPSILON);
@@ -14,6 +18,7 @@ public class Pack {
     private final List<Werewolf> members = new ArrayList<>();
     private AlphaCouple alphaCouple;
 
+    
     public List<Werewolf> getMembers() {
         return List.copyOf(members);
     }
@@ -22,25 +27,46 @@ public class Pack {
         return alphaCouple;
     }
 
+
+    /**
+     * Adds a werewolf to the pack.
+     *
+     * @param wolf the werewolf to add
+     * @throws IllegalArgumentException if the werewolf is already in another pack
+     */
     public void add(Werewolf wolf) {
         if (wolf.getPack() == this) {
             return;
         }
 
         if (wolf.getPack() != null) {
-            throw new IllegalArgumentException("Ce loup appartient déjà à une meute");
+            throw new IllegalArgumentException("This werewolf already belongs to another pack");
         }
 
         members.add(wolf);
         wolf.setPack(this);
     }
 
+
+    /**
+     * Adds a group of werewolves to the pack.
+     *
+     * @param wolves the werewolves to add
+     * @throws IllegalArgumentException if any werewolf is already in another pack
+     */
     public void add(Collection<Werewolf> wolves) {
         for (Werewolf wolf : wolves) {
             add(wolf);
         }
     }
 
+
+    /**
+     * Removes a werewolf from the pack.
+     * If an alpha leaves, the pack chooses a new couple.
+     *
+     * @param wolf the werewolf to remove
+     */
     public void remove(Werewolf wolf) {
         if (!members.remove(wolf)) {
             return;
@@ -55,6 +81,10 @@ public class Pack {
         }
     }
 
+
+    /**
+     * Sorts the werewolves by level, picks the alpha couple, and sets the ranks.
+     */
     public void createHierarchy() {
         members.sort(Comparator.comparingInt(Werewolf::getLevel).reversed());
 
@@ -65,6 +95,11 @@ public class Pack {
         declareOmegas();
     }
 
+
+    /**
+     * Gives the first wolves outside the alpha couple the ranks beta to epsilon.
+     * Gives the rest the omega rank.
+     */
     public void declareOmegas() {
         int position = 0;
 
@@ -83,6 +118,13 @@ public class Pack {
         }
     }
 
+    /**
+     * Forms a new alpha couple with the given male and the best available female.
+     * If there was a previous alpha couple, their ranks are updated accordingly.
+     *
+     * @param male the new alpha male
+     * @throws IllegalArgumentException if the male is not an adult of the pack
+     */
     public void formAlphaCouple(Werewolf male) {
         checkAlphaMale(male);
         Werewolf female = findBestAdult(Sex.FEMALE);
@@ -94,6 +136,10 @@ public class Pack {
         setAlphaCouple(male, female);
     }
 
+    // retryIncompleteAlphaCouple()
+    /**
+     * Tries again when the pack is missing one or both alphas.
+     */
     public void retryIncompleteAlphaCouple() {
         if (alphaCouple == null) {
             createHierarchy();
@@ -119,7 +165,7 @@ public class Pack {
         }
 
         if (male.getPack() != this || male.getSex() != Sex.MALE || male.getAgeCategory() != AgeCategory.ADULT) {
-            throw new IllegalArgumentException("Le mâle alpha doit être un adulte de la meute");
+            throw new IllegalArgumentException("The alpha male must be an adult of the pack");
         }
     }
 
@@ -177,6 +223,6 @@ public class Pack {
 
     @Override
     public String toString() {
-        return "Meute [membres=" + members + ", couple alpha=" + alphaCouple + "]";
+        return "Pack [members=" + members + ", alpha couple=" + alphaCouple + "]";
     }
 }
