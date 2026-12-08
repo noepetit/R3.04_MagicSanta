@@ -1,15 +1,17 @@
 package fr.santa.magic.character.humanoid;
- import fr.santa.magic.ability.Fantastic;
- import fr.santa.magic.ability.Playful;
- import fr.santa.magic.ability.Worker;
- import fr.santa.magic.character.Humanoid;
- import fr.santa.magic.character.Sex;
- import fr.santa.magic.config.GameConfig;
 
- import java.util.Random;
+import fr.santa.magic.ability.Fantastic;
+import fr.santa.magic.ability.Playful;
+import fr.santa.magic.ability.Worker;
+import fr.santa.magic.character.Humanoid;
+import fr.santa.magic.character.Sex;
+import fr.santa.magic.config.GameConfig;
+
+import java.util.Random;
 
 public class Sprite extends Humanoid implements Playful, Fantastic, Worker {
     private SpriteState state;
+
     public Sprite(String name, Sex sex, int age) {
         super(name, sex, age);
         this.state = new NormalState();
@@ -17,10 +19,12 @@ public class Sprite extends Humanoid implements Playful, Fantastic, Worker {
 
     /**
      * Set the state of the sprite
+     *
      * @param state the state we want to apply at the sprite
+     * @throws IllegalArgumentException state must not be null
      */
     public void setState(SpriteState state) {
-        if (state == null){
+        if (state == null) {
             throw new IllegalArgumentException("state is null");
         }
         this.state = state;
@@ -28,17 +32,17 @@ public class Sprite extends Humanoid implements Playful, Fantastic, Worker {
 
     /**
      * True if the sprite is currently a prankster, false otherwise.
-     * @return  true for isPrankster and false for other statement
+     * @return true for isPrankster and false for other statement
      */
-    public boolean isPrankster(){
+    public boolean isPrankster() {
         return state.isPrankster();
     }
 
     /**
-     * True if the sprite is currently a prankster, false otherwise.
+     * advances the Sprite’s state by one turn
      * @param random for isPrankster and false for other statement
      */
-    public void nextTurn(Random random){
+    public void nextTurn(Random random) {
         state.nextTurn(this, random);
     }
 
