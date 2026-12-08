@@ -1,6 +1,7 @@
 package fr.santa.magic.character.werewolf;
 
 import fr.santa.magic.character.Sex;
+import fr.santa.magic.config.GameConfig;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -157,6 +158,32 @@ public class Pack {
         }
 
         formAlphaCouple(male);
+    }
+
+    /**
+     * Lowers the rank of werewolves below the domination limit.
+     */
+    public void decreaseRankNaturally() {
+        for (Werewolf wolf : members) {
+            Rank rank = wolf.getRank();
+
+            if (rank == Rank.OMEGA || rank == Rank.LONE) {
+                continue;
+            }
+
+            if (wolf.getDominationFactor() < GameConfig.RANK_LOSS_THRESHOLD && hasAnotherMemberWithSameSexAndRank(wolf)) {
+                wolf.setRank(Rank.values()[rank.ordinal() + 1]);
+            }
+        }
+    }
+
+    private boolean hasAnotherMemberWithSameSexAndRank(Werewolf wolf) {
+        for (Werewolf other : members) {
+            if (other != wolf && other.getSex() == wolf.getSex() && other.getRank() == wolf.getRank()) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private void checkAlphaMale(Werewolf male) {
