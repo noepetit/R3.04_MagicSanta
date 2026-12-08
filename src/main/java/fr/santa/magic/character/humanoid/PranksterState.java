@@ -8,7 +8,15 @@ import java.util.Random;
 public class PranksterState implements SpriteState{
     private int turnsLeft;
 
+    /**
+     * Creates a prankster state that lasts the given number of turns.
+     * @param turnsLeft the number of turns the state lasts, strictly positive
+     * @throws IllegalArgumentException if turnsLeft is not strictly positive
+     */
     public PranksterState(int turnsLeft) {
+        if (turnsLeft <= 0) {
+            throw new IllegalArgumentException("turnsLeft must be strictly positive");
+        }
         this.turnsLeft = turnsLeft;
     }
 
