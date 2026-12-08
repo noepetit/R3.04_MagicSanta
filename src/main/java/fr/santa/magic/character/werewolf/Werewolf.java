@@ -94,6 +94,84 @@ public class Werewolf extends Creature implements Fantastic, Listener<Howl> {
         this.rank = rank;
     }
 
+    /**
+     * Checks if this werewolf can challenge the target.
+     *
+     * @param target the werewolf to challenge
+     * @return true if the challenge can start
+     */
+    public boolean considersWeaker(Werewolf target) {
+        if (target == null || target == this || pack == null || target.pack != pack) {
+            return false;
+        }
+
+        if (rank == Rank.LONE || target.rank == Rank.LONE) {
+            return false;
+        }
+
+        AlphaCouple couple = pack.getAlphaCouple();
+
+        if (couple != null && target == couple.getFemale()) {
+            return false;
+        }
+
+        if (couple != null && target == couple.getMale() && (getSex() != Sex.MALE || getAgeCategory() != AgeCategory.ADULT)) {
+            return false;
+        }
+        return target.strength <= strength * (1+impetuosity);
+    }
+
+    /**
+     * Tries to dominate another werewolf.
+     *
+     * @param target the werewolf to challenge
+     * @return true if this werewolf wins
+     */
+    public boolean tryToDominate(Werewolf target) {
+        if (!considersWeaker(target)) {
+            return false;
+        }
+
+        howl(new DominationHowl(this, false));
+
+        if (target.rank != Rank.OMEGA && getLevel() <= target.getLevel()) {
+            dominationFactor--;
+            target.howl(new AggressivenessHowl(target, true));
+            return false;
+        }
+
+        AlphaCouple couple = pack.getAlphaCouple();
+        
+        boolean replacesAlphaMale = couple != null && target == couple.getMale();
+
+        if (rank != Rank.ALPHA) {
+            Rank previousRank = rank;
+            rank = target.rank;
+            target.rank = previousRank;
+        }
+
+        dominationFactor++;
+        
+        target.dominationFactor--;
+
+        if (replacesAlphaMale) {
+            pack.formAlphaCouple(this);
+        }
+
+        target.howl(new SubmissionHowl(target, true));
+
+        return true;
+    }
+
+    /**
+     * Returns the domination factor.
+     *
+     * @return the current domination factor
+     */
+    public int getDominationFactor() {
+        return dominationFactor;
+    }
+
     public int getLevel() {
         int agePoints = switch (getAgeCategory()) {
             case YOUNG -> GameConfig.YOUNG_LEVEL_POINTS;
