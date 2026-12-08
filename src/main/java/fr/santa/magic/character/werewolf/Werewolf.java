@@ -1,11 +1,12 @@
 package fr.santa.magic.character.werewolf;
+import fr.santa.magic.util.Listener;
 
 import fr.santa.magic.ability.Fantastic;
 import fr.santa.magic.character.Creature;
 import fr.santa.magic.character.Sex;
 import fr.santa.magic.config.GameConfig;
 
-public class Werewolf extends Creature implements Fantastic {
+public class Werewolf extends Creature implements Fantastic, Listener<Howl> {
     private static final int DEFAULT_STRENGTH = 50;
     private static final double DEFAULT_IMPETUOSITY = 0.5;
 
@@ -15,6 +16,7 @@ public class Werewolf extends Creature implements Fantastic {
     private Rank rank;
 
     private Pack pack;
+    private Colony colony;
 
     public Werewolf(String name, Sex sex, int age) {
         this(name, sex, age, DEFAULT_STRENGTH, DEFAULT_IMPETUOSITY);
@@ -108,6 +110,57 @@ public class Werewolf extends Creature implements Fantastic {
         }
 
         return strength + agePoints + dominationPoints + rankPoints;
+    }
+
+    Colony getColony() {
+        return colony;
+    }
+
+    void setColony(Colony colony) {
+        this.colony = colony;
+    }
+
+    /**
+     * Checks if this werewolf can hear a howl.
+     *
+     * @return true if the werewolf can hear
+     */
+    public boolean canHear() {
+        if (!isActive()) {
+            return false;
+        }
+
+        if (getAgeCategory() == AgeCategory.OLD) {
+            return colony != null && colony.oldWerewolfCanHear();
+        }
+        return true;
+    }
+
+    /**
+     * Sends a howl through the colony.
+     *
+     * @param howl the howl to send
+     */
+    public void howl(Howl howl) {
+        if (howl.getEmitter() != this) {
+            throw new IllegalArgumentException("The emitter of the howl must be this werewolf");
+        }
+
+        if (colony != null) {
+            colony.getHowls().publish(howl);
+        }
+    }
+
+    /**
+     * Receives a howl from the colony.
+     *
+     * @param howl the howl that was sent
+     */   
+    @Override
+    public void onEvent(Howl howl) {
+        if (howl.getEmitter() != this && canHear()) {
+            howl.react(this);
+        }
     }
 
     @Override
