@@ -16,7 +16,8 @@ public class SnowmanTest {
      *
      * @return a snowman that has spent no turn indoors
      */
-    private Snowman newSnowman() {  return new Snowman("Didier", Sex.MALE, 8);
+    private Snowman newSnowman() {
+        return new Snowman("Didier", Sex.MALE, 8);
     }
 
     /**
