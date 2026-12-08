@@ -1,7 +1,6 @@
 package fr.santa.magic.village;
 
 import org.junit.jupiter.api.Test;
-import village.GameClock;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
