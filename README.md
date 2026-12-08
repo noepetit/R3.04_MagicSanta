@@ -1,3 +1,4 @@
+[![CI](https://github.com/noepetit/R3.04_MagicSanta/actions/workflows/ci.yml/badge.svg)](https://github.com/noepetit/R3.04_MagicSanta/actions/workflows/ci.yml)
 # R3.04 Qualité de Dev
 
 ## Équipe :
@@ -5,7 +6,7 @@
 * TASTET Timéo ;
 * REGUIG Abdelrahmane ;
 * PETIT Noé ;
-* 
+
 ## Couverture de tests (JaCoCo)
 
 Lancer les tests et générer le rapport :
