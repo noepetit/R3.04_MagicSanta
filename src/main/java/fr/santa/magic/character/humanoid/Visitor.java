@@ -11,6 +11,9 @@ public class Visitor extends Humanoid implements Playful {
         super(name, sex, age);
     }
 
+    /**
+     * double any magic gain received by a visitor.
+     */
     @Override
     public void increaseChristmasMagic(int amount) {
         super.increaseChristmasMagic(amount * 2);
@@ -23,11 +26,6 @@ public class Visitor extends Humanoid implements Playful {
 
     @Override
     public boolean haveFun() {
-        if (!isActive()) {
-            return false;
-        }else {
-            increaseChristmasMagic(GameConfig.FUN_MAGIC_GAIN);
-            return true;
-        }
+        return this.performActivity(GameConfig.FUN_MAGIC_GAIN, GameConfig.FUN_FATIGUE_COST);
     }
 }

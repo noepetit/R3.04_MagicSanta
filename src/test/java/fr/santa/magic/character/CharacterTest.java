@@ -1,5 +1,6 @@
 package fr.santa.magic.character;
 
+import fr.santa.magic.character.creature.Werewolf;
 import fr.santa.magic.character.humanoid.Elf;
 import fr.santa.magic.character.humanoid.Fairy;
 import fr.santa.magic.food.Food;
@@ -28,7 +29,6 @@ public class CharacterTest {
     }
 
     private Fairy newFairy(){return new Fairy("Noemi", Sex.FEMALE, 34);}
-
 
     private Elf newElf(){return  new Elf("Jacques", Sex.MALE, 57); }
 
@@ -308,5 +308,188 @@ public class CharacterTest {
         sprite.increaseChristmasMagic(10);
 
         assertTrue(receivedEvents.isEmpty());
+    }
+
+    // Test endOfTurn :
+    /**
+     * Set fatigue to a Character with a target value.
+     * @param character Character who changes the level of fatigue.
+     * @param targetValue the target we want.
+     */
+    private void setFatigueTo(Character character, int targetValue) {
+        character.increaseOrDecreaseFatigue(targetValue - character.getFatigue());
+    }
+
+    /**
+     * Check if the Character is not active when we increase his fatigue to REST_THRESHOLD + 5
+     */
+    @Test
+    public void characterAboveRestThresholdGoesToRest() {
+        Sprite sprite = newSprite();
+        setFatigueTo(sprite, GameConfig.REST_THRESHOLD + 5);
+        sprite.endOfTurn();
+
+        assertFalse(sprite.isActive());
+    }
+
+    /**
+     * Check if the Character is not active when we increase his fatigue to REST_THRESHOLD - 5 and if his fatigue after "endOfTurn()" has decrease of REST_RECOVERY
+     */
+    @Test
+    public void restingCharacterBetweenThresholdsStaysAtRest() {
+        Sprite sprite = newSprite();
+        sprite.rest();
+        setFatigueTo(sprite, GameConfig.REST_THRESHOLD - 5);
+        int fatigueBefore = sprite.getFatigue();
+        sprite.endOfTurn();
+
+        assertFalse(sprite.isActive());
+        assertEquals(fatigueBefore - GameConfig.REST_RECOVERY, sprite.getFatigue());
+    }
+
+    /**
+     * Check if the Character is active when its fatigue is set to WAKE_THRESHOLD - 5 after call "endOfTurn()"
+     */
+    @Test
+    public void restingCharacterBelowWakeThresholdWakesUp() {
+        Sprite sprite = newSprite();
+        sprite.rest();
+        setFatigueTo(sprite, GameConfig.WAKE_THRESHOLD - 5);
+        sprite.endOfTurn();
+
+        assertTrue(sprite.isActive());
+    }
+
+    /**
+     * Check if the Character is active when we increase his fatigue to REST_THRESHOLD
+     */
+    @Test
+    public void activeCharacterAtRestThresholdStaysActive() {
+        Sprite sprite = newSprite();
+        setFatigueTo(sprite, GameConfig.REST_THRESHOLD);
+        sprite.endOfTurn();
+
+        assertEquals(GameConfig.REST_THRESHOLD, sprite.getFatigue());
+        assertTrue(sprite.isActive());
+    }
+
+    /**
+     * Check if the Character is not active when its fatigue is set to WAKE_THRESHOLD + REST_RECOVERY
+     */
+    @Test
+    public void restingCharacterLandingOnWakeThresholdStaysAtRest() {
+        Sprite sprite = newSprite();
+        sprite.rest();
+        setFatigueTo(sprite, GameConfig.WAKE_THRESHOLD + GameConfig.REST_RECOVERY);
+        sprite.endOfTurn();
+
+        assertEquals(GameConfig.WAKE_THRESHOLD, sprite.getFatigue());
+        assertFalse(sprite.isActive());
+    }
+
+    // Test performActivity
+
+    /**
+     * Checks that {@code work()} raises fatigue for sprite.
+     */
+    @Test
+    public void spriteWorkRaisesFatigue() {
+        Sprite sprite = newSprite();
+        int fatigueBefore = sprite.getFatigue();
+
+        sprite.work();
+
+        assertEquals(fatigueBefore + GameConfig.WORK_FATIGUE_COST, sprite.getFatigue());
+    }
+
+    /**
+     * Checks that {@code haveFun()} raises fatigue for sprite.
+     */
+    @Test
+    public void spriteHaveFunRaisesFatigue() {
+        Sprite sprite = newSprite();
+        int fatigueBefore = sprite.getFatigue();
+
+        sprite.haveFun();
+
+        assertEquals(fatigueBefore + GameConfig.FUN_FATIGUE_COST, sprite.getFatigue());
+    }
+
+    /**
+     * Checks that {@code beFantastic()} raises fatigue for sprite.
+     */
+    @Test
+    public void spriteBeFantasticRaisesFatigue() {
+        Sprite sprite = newSprite();
+        int fatigueBefore = sprite.getFatigue();
+
+        sprite.beFantastic();
+
+        assertEquals(fatigueBefore + GameConfig.FANTASTIC_FATIGUE_COST, sprite.getFatigue());
+    }
+
+    /**
+     * Checks that a visitor's fatigue cost is not doubled; only its magic gain is.
+     */
+    @Test
+    public void visitorFatigueCostIsNotDoubled() {
+        Visitor visitor = newVisitor();
+        int fatigueBefore = visitor.getFatigue();
+
+        visitor.haveFun();
+
+        assertEquals(fatigueBefore + GameConfig.FUN_FATIGUE_COST, visitor.getFatigue());
+    }
+
+    /**
+     * Checks that a werewolf's fantastic activity costs the same fatigue as for other characters; only its magic gain is reduced.
+     */
+    @Test
+    public void werewolfFantasticCostsSameFatigue() {
+        Werewolf werewolf = new Werewolf("gertrude", Sex.MALE, 34);
+        int fatigueBefore = werewolf.getFatigue();
+
+        werewolf.beFantastic();
+
+        assertEquals(fatigueBefore + GameConfig.FANTASTIC_FATIGUE_COST, werewolf.getFatigue());
+    }
+
+    /**
+     * Checks that a resting character pays no fatigue and gains no magic.
+     */
+    @Test
+    public void restingCharacterPaysNoFatigue() {
+        Sprite sprite = newSprite();
+        sprite.rest();
+        int fatigueBefore = sprite.getFatigue();
+        int magicBefore = sprite.getChristmasMagic();
+
+        boolean performed = sprite.work();
+
+        assertFalse(performed);
+        assertEquals(fatigueBefore, sprite.getFatigue());
+        assertEquals(magicBefore, sprite.getChristmasMagic());
+    }
+
+    /**
+     * Checks that fatigue never exceeds {@code MAX_STAT}
+     */
+    @Test
+    public void fatigueIsCappedAtMax() {
+        Sprite sprite = newSprite();
+        setFatigueTo(sprite, GameConfig.MAX_STAT - 1);
+
+        sprite.work();
+
+        assertEquals(GameConfig.MAX_STAT, sprite.getFatigue());
+    }
+
+    /**
+     * Checks that working costs more fatigue than being fantastic or having fun.
+     */
+    @Test
+    public void workCostsMoreFatigueThanOtherActivities() {
+        assertTrue(GameConfig.WORK_FATIGUE_COST > GameConfig.FANTASTIC_FATIGUE_COST);
+        assertTrue(GameConfig.WORK_FATIGUE_COST > GameConfig.FUN_FATIGUE_COST);
     }
 }
