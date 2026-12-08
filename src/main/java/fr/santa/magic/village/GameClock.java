@@ -1,4 +1,4 @@
-package village;
+package fr.santa.magic.village;
 
 import fr.santa.magic.config.GameConfig;
 
