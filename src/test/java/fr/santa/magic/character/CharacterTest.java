@@ -1,6 +1,6 @@
 package fr.santa.magic.character;
 
-import fr.santa.magic.character.creature.Werewolf;
+import fr.santa.magic.character.werewolf.Werewolf;
 import fr.santa.magic.character.humanoid.Elf;
 import fr.santa.magic.character.humanoid.Fairy;
 import fr.santa.magic.food.Food;
