@@ -260,4 +260,19 @@ public class Village {
         }
         return false;
     }
+
+    /**
+     * Ends the turn of a character and sends it to a rest building if it is at rest.
+     * @param character character whose turn ends
+     */
+    public void endOfTurn(Character character) {
+        Building currentBuilding = findBuildingOf(character);
+        if (currentBuilding == null) {
+            return;
+        }
+        character.endOfTurn(isRestBuildingFor(currentBuilding, character));
+        if (!character.isActive()) {
+            sendToRest(character);
+        }
+    }
 }

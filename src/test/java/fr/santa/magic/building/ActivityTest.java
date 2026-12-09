@@ -64,14 +64,18 @@ public class ActivityTest {
         assertEquals(before + 2 * GameConfig.FUN_MAGIC_GAIN, child.getChristmasMagic());
     }
 
+    /**
+     * Checks that dormitory activities leave fatigue unchanged.
+     */
     @Test
-    public void humanoidRestsInDormitory() throws Exception {
+    public void dormitoryActivitiesDoNotChangeFatigue() throws Exception {
         Dormitory d = new Dormitory(50, 10, Sex.FEMALE);
         Fairy fairy = new Fairy("Clochette", Sex.FEMALE, 20);
         d.welcome(fairy);
+        fairy.increaseOrDecreaseFatigue(50);
         int before = fairy.getFatigue();
         d.performActivities();
-        assertEquals(Math.max(GameConfig.MIN_STAT, before - GameConfig.REST_RECOVERY), fairy.getFatigue());
+        assertEquals(before, fairy.getFatigue());
     }
 
     @Test

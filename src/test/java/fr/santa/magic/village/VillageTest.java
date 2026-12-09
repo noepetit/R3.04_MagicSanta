@@ -1,12 +1,12 @@
 package fr.santa.magic.village;
 
-import fr.santa.magic.building.Building;
-import fr.santa.magic.building.ClockTower;
+import fr.santa.magic.building.*;
 import fr.santa.magic.character.Sex;
+import fr.santa.magic.character.creature.Reindeer;
 import fr.santa.magic.character.humanoid.Sprite;
 import fr.santa.magic.character.werewolf.Colony;
+import fr.santa.magic.config.GameConfig;
 import fr.santa.magic.exception.BuildingFullException;
-
 import org.junit.jupiter.api.Test;
 
 import java.util.Random;
@@ -29,8 +29,10 @@ public class VillageTest {
     @Test
     public void failedArrivalLeavesCharacterInStartingBuilding() throws Exception {
         Village village = newVillage();
-        Building from = new Building(50, 10) {};
-        Building to = new Building(50, 1) {};
+        Building from = new Building(50, 10) {
+        };
+        Building to = new Building(50, 1) {
+        };
         village.addBuilding(from);
         village.addBuilding(to);
         to.welcome(newSprite());
@@ -45,7 +47,8 @@ public class VillageTest {
     @Test
     public void twoDeathsInTheSameBuildingRaiseNoException() throws Exception {
         Village village = newVillage();
-        Building building = new Building(50, 10) {};
+        Building building = new Building(50, 10) {
+        };
         village.addBuilding(building);
 
         Sprite first = newSprite();
@@ -65,7 +68,18 @@ public class VillageTest {
      */
     @Test
     public void humanoidIsSentToDormitory() throws Exception {
-        // TODO
+        Village village = newVillage();
+        Workshop workshop = new Workshop(50, 10);
+        Dormitory dormitory = new Dormitory(50, 10, Sex.MALE);
+
+        village.addBuilding(workshop);
+        village.addBuilding(dormitory);
+
+        Sprite sprite = newSprite();
+        village.register(sprite, workshop);
+
+        assertTrue(village.sendToRest(sprite));
+        assertSame(dormitory, village.findBuildingOf(sprite));
     }
 
     /**
@@ -73,7 +87,19 @@ public class VillageTest {
      */
     @Test
     public void creatureIsSentToEnclosure() throws Exception {
-        // TODO
+        Village village = newVillage();
+        Building building = new Building(50, 10) {
+        };
+        Enclosure enclosure = new Enclosure(50, 10);
+
+        village.addBuilding(enclosure);
+        village.addBuilding(building);
+
+        Reindeer reindeer = new Reindeer("Rudolph", Sex.MALE, 5);
+        village.register(reindeer, building);
+
+        assertTrue(village.sendToRest(reindeer));
+        assertSame(enclosure, village.findBuildingOf(reindeer));
     }
 
     /**
@@ -81,7 +107,72 @@ public class VillageTest {
      */
     @Test
     public void characterStaysWhenNoRestBuildingHasRoom() throws Exception {
-        // TODO
+        Village village = newVillage();
+        Workshop workshop = new Workshop(50, 10);
+        Dormitory dormitory = new Dormitory(50, 1, Sex.MALE);
+
+        village.addBuilding(workshop);
+        village.addBuilding(dormitory);
+
+        Sprite sprite = newSprite();
+        dormitory.welcome(newSprite());
+
+        village.register(sprite, workshop);
+
+        assertFalse(village.sendToRest(sprite));
+        assertSame(workshop, village.findBuildingOf(sprite));
     }
 
+    /**
+     * Checks that a tired character goes to rest in a dormitory at the end of its turn.
+     */
+    @Test
+    public void tiredCharacterRestsInDormitoryAtEndOfTurn() throws Exception {
+        Village village = newVillage();
+        Workshop workshop = new Workshop(50, 10);
+        Dormitory dormitory = new Dormitory(50, 10, Sex.MALE);
+
+        village.addBuilding(workshop);
+        village.addBuilding(dormitory);
+
+        Sprite sprite = newSprite();
+
+        village.register(sprite, workshop);
+
+        sprite.increaseOrDecreaseFatigue(GameConfig.REST_THRESHOLD + 5);
+        village.endOfTurn(sprite);
+
+        assertFalse(sprite.isActive());
+        assertSame(dormitory, village.findBuildingOf(sprite));
+    }
+
+    /**
+     * Checks that a resting character keeps its fatigue when no dormitory has room.
+     */
+    @Test
+    public void restingCharacterKeepsFatigueWhenNoRoom() throws Exception {
+        Village village = newVillage();
+        Workshop workshop = new Workshop(50, 10);
+        Dormitory dormitory = new Dormitory(50, 1, Sex.MALE);
+
+        village.addBuilding(workshop);
+        village.addBuilding(dormitory);
+
+        dormitory.welcome(newSprite());
+
+        Sprite sprite = newSprite();
+
+        village.register(sprite, workshop);
+
+        sprite.rest();
+        sprite.increaseOrDecreaseFatigue(GameConfig.WAKE_THRESHOLD - 5);
+
+        int fatigueBefore = sprite.getFatigue();
+
+        village.endOfTurn(sprite);
+
+        assertSame(workshop, village.findBuildingOf(sprite));
+        assertEquals(fatigueBefore, sprite.getFatigue());
+        assertFalse(sprite.isActive());
+    }
 }

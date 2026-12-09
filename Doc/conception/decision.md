@@ -1,9 +1,15 @@
-# Design decisions
+# Décisions de conception
 
-## Food stock key (#23)
+## Clé du stock de nourriture (#23)
 
-- **Decision:** the reserve (#32) stores its quantities in an `EnumMap<FoodKind, Integer>`.
-- **Key:** a new enum `FoodKind` lists the 6 kinds of food (biscuit, hot chocolate, marshmallow, oatmeal, barley sugar, candy). Each `Food` subclass returns its kind through `getKind()`.
-- **Why not the classes as keys:** an `EnumMap` is simpler and faster than a `Map<Class<? extends Food>, Integer>`, and it is limited to the 6 known kinds.
-- **`FoodType` is kept:** it only says whether a food is solid or liquid, so it cannot tell the kinds apart.
-- **Nutritional values:** they are integers, set in `GameConfig` (`*_NUTRITION`). A real meal (oatmeal) feeds more than a sweet. Eating is capped at `MAX_STAT` (100).
+- **Décision :** la réserve (#32) stocke ses quantités dans une `EnumMap<FoodKind, Integer>`.
+- **Clé :** un nouvel enum `FoodKind` liste les 6 sortes de nourriture (biscuit, chocolat chaud, guimauve, gruau d'avoine, sucre d'orge, bonbon). Chaque sous-classe de `Food` renvoie sa sorte avec `getKind()`.
+- **Pourquoi pas les classes comme clés :** une `EnumMap` est plus simple et plus rapide qu'une `Map<Class<? extends Food>, Integer>`, et elle se limite aux 6 sortes connues.
+- **`FoodType` est conservé :** il indique seulement si un aliment est solide ou liquide, il ne permet donc pas de distinguer les sortes.
+- **Valeurs nutritives :** ce sont des entiers, définis dans `GameConfig` (`*_NUTRITION`). Un vrai repas (gruau d'avoine) nourrit plus qu'une sucrerie. Manger est plafonné à `MAX_STAT` (100).
+
+## Récupération de la fatigue (#18)
+
+- **Décision :** la fatigue ne baisse que dans `Character.endOfTurn(boolean inRestBuilding)`, quand le personnage est dans un bâtiment de repos (un dortoir pour les humanoïdes, un enclos pour les créatures).
+- **`RestActivity` ne modifie plus la fatigue :** sinon un humanoïde dans un dortoir récupérerait deux fois par tour, et les créatures ne récupéreraient jamais, car un enclos n'a pas de `RestActivity`.
+- **Pas de place :** si aucun bâtiment de repos n'a de place, `Village.sendToRest` laisse le personnage où il est. Il reste au repos, sans activité, et sa fatigue ne baisse pas. Il réessaie au tour suivant.
