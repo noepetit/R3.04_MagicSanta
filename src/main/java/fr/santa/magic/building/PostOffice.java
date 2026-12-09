@@ -13,6 +13,7 @@ public class PostOffice extends MaintainableBuilding {
      */
     public PostOffice(int area, int capacity){
         super(area, capacity);
+        addActivity(new WorkActivity());
     }
 
     /**

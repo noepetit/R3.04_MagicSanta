@@ -3,6 +3,7 @@ package fr.santa.magic.building;
 import fr.santa.magic.character.Character;
 import fr.santa.magic.exception.AccessDeniedException;
 import fr.santa.magic.exception.BuildingFullException;
+import fr.santa.magic.character.humanoid.Visitor;
 
 import java.util.List;
 import java.util.ArrayList;
@@ -16,6 +17,7 @@ public abstract class Building {
     private int capacity;
     private List<Character> occupants;
     private boolean closed;
+    private final List<Activity> activities = new ArrayList<>();
 
     /**
      * Creates a closed building in good cleanliness.
@@ -116,6 +118,44 @@ public abstract class Building {
      */
     protected boolean canWelcome(Character c) {
         return true;
+    }
+
+    /**
+     * Adds an activity that the occupants will do on each turn.
+     * Called by the constructors of the subclasses.
+     *
+     * @param activity the activity to add
+     */
+    protected void addActivity(Activity activity) {
+        this.activities.add(activity);
+    }
+
+    /**
+     * @return a read-only copy of the activities of this building
+     */
+    public List<Activity> getActivities() {
+        return List.copyOf(this.activities);
+    }
+
+    /**
+     * Makes the occupants do every activity of the building, once.
+     * Visiting children have fun everywhere they go, even where fun is not one of the activities.
+     */
+    public void performActivities() {
+        boolean hasFun = false;
+        for (Activity activity : this.activities) {
+            activity.perform(this);
+            if (activity instanceof FunActivity) {
+                hasFun = true;
+            }
+        }
+        if (!hasFun) {
+            for (Character c : getOccupants()) {
+                if (c instanceof Visitor visitor) {
+                    visitor.haveFun();
+                }
+            }
+        }
     }
 
     /**

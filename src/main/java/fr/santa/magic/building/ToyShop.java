@@ -13,6 +13,7 @@ public class ToyShop extends MaintainableBuilding {
      */
     public ToyShop(int area, int capacity){
         super(area, capacity);
+        addActivity(new FunActivity());
     }
 
     /**

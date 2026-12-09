@@ -13,6 +13,7 @@ public class Workshop extends MaintainableBuilding {
      */
     public Workshop(int area, int capacity){
         super(area, capacity);
+        addActivity(new WorkActivity());
     }
 
     /**

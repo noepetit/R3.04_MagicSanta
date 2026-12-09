@@ -11,6 +11,7 @@ public class Dormitory extends MaintainableBuilding {
 
     public Dormitory(int area, int capacity, Sex allowedSex) {
         super(area, capacity);
+        addActivity(new RestActivity());
         this.allowedSex = allowedSex;
     }
 

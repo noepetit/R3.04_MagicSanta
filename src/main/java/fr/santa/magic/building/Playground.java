@@ -12,6 +12,7 @@ public class Playground extends MaintainableBuilding {
      */
     public Playground(int area, int capacity){
         super(area, capacity, false);
+        addActivity(new FunActivity());
     }
 
     /**
