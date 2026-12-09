@@ -11,8 +11,7 @@ import org.junit.jupiter.api.Test;
 
 import java.util.Random;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class VillageTest {
 
@@ -42,4 +41,23 @@ public class VillageTest {
         assertThrows(BuildingFullException.class, () -> village.move(sprite, from, to));
         assertEquals(from, village.findBuildingOf(sprite));
     }
+
+    @Test
+    public void twoDeathsInTheSameBuildingRaiseNoException() throws Exception {
+        Village village = newVillage();
+        Building building = new Building(50, 10) {};
+        village.addBuilding(building);
+
+        Sprite first = newSprite();
+        Sprite second = newSprite();
+        village.register(first, building);
+        village.register(second, building);
+
+        village.markDead(first);
+        village.markDead(second);
+
+        assertDoesNotThrow(village::removeDeadCharacters);
+        assertEquals(0, building.getOccupantCount());
+    }
+
 }
