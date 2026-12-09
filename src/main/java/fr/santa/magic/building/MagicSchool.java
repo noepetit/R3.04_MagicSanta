@@ -10,5 +10,6 @@ public class MagicSchool extends MaintainableBuilding {
      */
     public MagicSchool(int area, int capacity){
         super(area, capacity);
+        addActivity(new FantasticActivity());
     }
 }

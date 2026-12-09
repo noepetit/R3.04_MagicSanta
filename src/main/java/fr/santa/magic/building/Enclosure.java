@@ -17,10 +17,12 @@ public class Enclosure extends MaintainableBuilding {
 
     public Enclosure(int area, int capacity) {
         super(area, capacity);
+        addActivity(new FantasticActivity());
     }
 
     public Enclosure(int area, int capacity, boolean closed) {
         super(area, capacity, closed);
+        addActivity(new FantasticActivity());
     }
 
     public Pack getPack() {
