@@ -151,6 +151,19 @@ public abstract class Building {
     }
 
     /**
+     * Checks whether this building is a workplace, that is, one of its activities is work.
+     * @return true if the building has a {@code WorkActivity}, false otherwise
+     */
+    public boolean isWorkplace() {
+        for (Activity activity : this.activities) {
+            if (activity instanceof WorkActivity) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
      * Makes the occupants do every activity of the building, once.
      * Visiting children have fun everywhere they go, even where fun is not one of the activities.
      */

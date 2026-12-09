@@ -3,6 +3,9 @@ package fr.santa.magic.village;
 import fr.santa.magic.building.*;
 import fr.santa.magic.character.Sex;
 import fr.santa.magic.character.creature.Reindeer;
+import fr.santa.magic.character.humanoid.Elf;
+import fr.santa.magic.character.humanoid.Prank;
+import fr.santa.magic.character.humanoid.PranksterState;
 import fr.santa.magic.character.humanoid.Sprite;
 import fr.santa.magic.character.werewolf.Colony;
 import fr.santa.magic.config.GameConfig;
@@ -174,5 +177,47 @@ public class VillageTest {
         assertSame(workshop, village.findBuildingOf(sprite));
         assertEquals(fatigueBefore, sprite.getFatigue());
         assertFalse(sprite.isActive());
+    }
+
+    /**
+     * Checks that a worker in a workshop is not affected by a prank.
+     */
+    @Test
+    public void workerAtWorkIsNotAffectedByPrank() throws Exception {
+        Village village = newVillage();
+        Workshop workshop = new Workshop(50, 10);
+        village.addBuilding(workshop);
+
+        Sprite prankster = newSprite();
+        prankster.setState(new PranksterState(GameConfig.PRANK_DURATION_TURNS));
+        Elf elf = new Elf("Buddy", Sex.MALE, 30);
+        village.register(prankster, workshop);
+        village.register(elf, workshop);
+
+        int magicBefore = elf.getChristmasMagic();
+        village.playPrank(Prank.MAGIC_MILK, prankster);
+
+        assertEquals(magicBefore, elf.getChristmasMagic());
+    }
+
+    /**
+     * Checks that a worker outside a workplace gains magic from a prank.
+     */
+    @Test
+    public void workerOutsideWorkplaceGainsMagicFromPrank() throws Exception {
+        Village village = newVillage();
+        Dormitory dormitory = new Dormitory(50, 10, Sex.MALE);
+        village.addBuilding(dormitory);
+
+        Sprite prankster = newSprite();
+        prankster.setState(new PranksterState(GameConfig.PRANK_DURATION_TURNS));
+        Elf elf = new Elf("Buddy", Sex.MALE, 30);
+        village.register(prankster, dormitory);
+        village.register(elf, dormitory);
+
+        int magicBefore = elf.getChristmasMagic();
+        village.playPrank(Prank.MAGIC_MILK, prankster);
+
+        assertEquals(magicBefore + GameConfig.PRANK_MAGIC_EFFECT, elf.getChristmasMagic());
     }
 }
