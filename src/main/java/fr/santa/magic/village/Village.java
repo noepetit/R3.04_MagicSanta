@@ -1,0 +1,194 @@
+package fr.santa.magic.village;
+
+import fr.santa.magic.building.Building;
+import fr.santa.magic.building.ClockTower;
+import fr.santa.magic.building.SantaHouse;
+import fr.santa.magic.character.Character;
+import fr.santa.magic.character.werewolf.Colony;
+import fr.santa.magic.character.werewolf.Werewolf;
+import fr.santa.magic.config.GameConfig;
+import fr.santa.magic.exception.AccessDeniedException;
+import fr.santa.magic.exception.BuildingFullException;
+import fr.santa.magic.exception.VillageException;
+import fr.santa.magic.exception.VillageLimitException;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Holds every building of the village and is the only place that places, moves or removes a character.
+ */
+public class Village {
+
+    private final int maxArea;
+    private final int maxCapacity;
+    private final List<Building> buildings;
+    private final Colony colony;
+    private final GameClock clock;
+    private final ClockTower clockTower;
+
+    /**
+     * @param maxArea maximum total area allowed for all buildings
+     * @param maxCapacity maximum total capacity allowed for all buildings
+     * @param colony werewolf colony of the village
+     * @param clock clock shared by the village
+     * @param clockTower tower that tracks the total magic
+     */
+    public Village(int maxArea, int maxCapacity, Colony colony, GameClock clock, ClockTower clockTower) {
+        this.maxArea = maxArea;
+        this.maxCapacity = maxCapacity;
+        this.buildings = new ArrayList<>();
+        this.colony = colony;
+        this.clock = clock;
+        this.clockTower = clockTower;
+    }
+
+    /**
+     * Adds a building, refusing it if it would exceed the village's limits or duplicate a unique building.
+     * @param b building to add
+     * @throws VillageLimitException if the area/capacity limit or the uniqueness rule is broken
+     */
+    public void addBuilding(Building b) throws VillageLimitException {
+        if (totalArea() + b.getArea() > maxArea || totalCapacity() + b.getCapacity() > maxCapacity) {
+            throw new VillageLimitException("Le village a atteint sa limite de superficie ou de capacité");
+        }
+        if (b instanceof SantaHouse && hasBuildingOfType(SantaHouse.class)) {
+            throw new VillageLimitException("Le village a déjà une maison du Père Noël");
+        }
+        if (b instanceof ClockTower && hasBuildingOfType(ClockTower.class)) {
+            throw new VillageLimitException("Le village a déjà une tour de l'horloge");
+        }
+
+        buildings.add(b);
+    }
+
+    private int totalArea() {
+        int total = 0;
+        for (Building b : buildings) {
+            total += b.getArea();
+        }
+        return total;
+    }
+
+    private int totalCapacity() {
+        int total = 0;
+        for (Building b : buildings) {
+            total += b.getCapacity();
+        }
+        return total;
+    }
+
+    private boolean hasBuildingOfType(Class<?> type) {
+        for (Building b : buildings) {
+            if (type.isInstance(b)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Places a character in a building, tracks its magic and, if it is a werewolf, registers it in the colony.
+     * @param c character to place
+     * @param b building to place it in
+     * @throws BuildingFullException if the building is full
+     * @throws AccessDeniedException if the character is not allowed in
+     */
+    public void register(Character c, Building b) throws BuildingFullException, AccessDeniedException {
+        b.welcome(c);
+        clockTower.track(c);
+
+        if (c instanceof Werewolf wolf) {
+            colony.register(wolf);
+        }
+    }
+
+    /**
+     * Removes a character from its building and every registry (tower, colony, pack).
+     * @param c character to remove
+     */
+    public void unregister(Character c) {
+        Building building = findBuildingOf(c);
+        if (building != null) {
+            building.release(c);
+        }
+
+        clockTower.untrack(c);
+
+        if (c instanceof Werewolf wolf) {
+            colony.unregister(wolf);
+        }
+    }
+
+    /**
+     * Moves a character from one building to another. If the arrival fails, the character stays where it was.
+     * @param c character to move
+     * @param from building it currently occupies
+     * @param to building it tries to enter
+     * @throws VillageException if the move is refused
+     */
+    public void move(Character c, Building from, Building to) throws VillageException {
+        if (c instanceof Werewolf wolf) {
+            colony.checkTransfer(wolf);
+        }
+
+        if (hasNightPass(c)) {
+            to.forceWelcome(c);
+        } else {
+            to.welcome(c);
+        }
+
+        from.release(c);
+    }
+
+    private boolean hasNightPass(Character c) {
+        return clock.isNight()
+                && c instanceof Werewolf wolf
+                && wolf.isLone()
+                && wolf.getLevel() >= GameConfig.NIGHT_PASS_MIN_LEVEL;
+    }
+
+    /**
+     * @param c character to locate
+     * @return the building that currently holds the character, or null if none does
+     */
+    public Building findBuildingOf(Character c) {
+        for (Building b : buildings) {
+            if (b.getOccupants().contains(c)) {
+                return b;
+            }
+        }
+        return null;
+    }
+
+    /**
+     * @return total number of characters currently in the village
+     */
+    public int getCharacterCount() {
+        int count = 0;
+        for (Building b : buildings) {
+            count += b.getOccupantCount();
+        }
+        return count;
+    }
+
+    /**
+     * @return every character in the village, one per line, with their building
+     */
+    public String displayAllCharacters() {
+        StringBuilder result = new StringBuilder();
+        for (Building b : buildings) {
+            for (Character c : b.getOccupants()) {
+                result.append(c.getName()).append(" (").append(b.getClass().getSimpleName()).append(")").append(System.lineSeparator());
+            }
+        }
+        return result.toString();
+    }
+
+    /**
+     * @return total Christmas magic of the village, read from the clock tower
+     */
+    public int getTotalMagic() {
+        return clockTower.getTotalMagic();
+    }
+}

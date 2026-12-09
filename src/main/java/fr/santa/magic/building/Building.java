@@ -110,6 +110,19 @@ public abstract class Building {
     }
 
     /**
+     * Lets a character enter while skipping the entry rule — only the capacity is checked.
+     * Used only for the night pass granted to strong lone werewolves (#43).
+     * @param c character to welcome
+     * @throws BuildingFullException if the building has reached its capacity
+     */
+    public void forceWelcome(Character c) throws BuildingFullException {
+        if (this.getOccupantCount() >= this.getCapacity()) {
+            throw new BuildingFullException(getClass().getSimpleName() + " est plein");
+        }
+        this.occupants.add(c);
+    }
+
+    /**
      * Tells whether a character is allowed in this building. Subclasses override it to restrict access.
      * @param c character who wants to enter
      * @return true if the character is allowed, true by default
