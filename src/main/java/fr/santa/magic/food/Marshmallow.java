@@ -1,7 +1,15 @@
 package fr.santa.magic.food;
 
-public class Marshmallow extends Food{
+import fr.santa.magic.config.GameConfig;
+
+/** Represents a marshmallow, a small treat. */
+public class Marshmallow extends Food {
     public Marshmallow() {
-        super(FoodType.SOLID, 5);
+        super(FoodType.SOLID, GameConfig.MARSHMALLOW_NUTRITION);
+    }
+
+    @Override
+    public FoodKind getKind() {
+        return FoodKind.MARSHMALLOW;
     }
 }

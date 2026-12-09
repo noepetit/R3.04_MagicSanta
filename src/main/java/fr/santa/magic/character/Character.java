@@ -62,7 +62,7 @@ public abstract sealed class Character permits Humanoid, Creature {
 
     public void eat(Food food) {
         if (this.active) {
-            increaseOrDecreaseFoodBar((int) food.getNutritionalValue());
+            increaseOrDecreaseFoodBar(food.getNutritionalValue());
         }
     }
 

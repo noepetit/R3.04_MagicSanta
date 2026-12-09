@@ -42,6 +42,13 @@ public final class GameConfig {
 
     public static final int SNOWMAN_MAX_TURNS_INDOORS = 3;
 
+    public static final int OATMEAL_NUTRITION = 85;
+    public static final int HOT_CHOCOLATE_NUTRITION = 35;
+    public static final int BISCUIT_NUTRITION = 25;
+    public static final int MARSHMALLOW_NUTRITION = 5;
+    public static final int BARLEY_SUGAR_NUTRITION = 3;
+    public static final int CANDY_NUTRITION = 3;
+
     public static final int SANTA_ACTIONS = 3;
     public static final int SANTA_TURN_SECONDS = 60;
 
