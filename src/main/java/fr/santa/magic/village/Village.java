@@ -4,6 +4,7 @@ import fr.santa.magic.building.*;
 import fr.santa.magic.character.Character;
 import fr.santa.magic.character.Creature;
 import fr.santa.magic.character.Humanoid;
+import fr.santa.magic.character.creature.Snowman;
 import fr.santa.magic.character.humanoid.Prank;
 import fr.santa.magic.character.humanoid.Sprite;
 import fr.santa.magic.character.werewolf.Colony;
@@ -264,13 +265,24 @@ public class Village {
     }
 
     /**
-     * Ends the turn of a character and sends it to a rest building if it is at rest.
+     * Ends the turn of a character and sends it to a rest building if it is at rest. A snowman also counts its turns indoors and is marked dead once melted.
      * @param character character whose turn ends
      */
     public void endOfTurn(Character character) {
         Building currentBuilding = findBuildingOf(character);
         if (currentBuilding == null) {
             return;
+        }
+        if (character instanceof Snowman snowman) {
+            if (currentBuilding.isClosed()) {
+                snowman.spendTurnIndoors();
+            } else {
+                snowman.spendTurnOutdoors();
+            }
+            if (snowman.isMelted()) {
+                markDead(snowman);
+                return;
+            }
         }
         character.endOfTurn(isRestBuildingFor(currentBuilding, character));
         if (!character.isActive()) {
