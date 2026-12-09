@@ -7,6 +7,7 @@ import fr.santa.magic.character.humanoid.Sprite;
 import fr.santa.magic.character.humanoid.Visitor;
 import fr.santa.magic.config.GameConfig;
 import fr.santa.magic.food.Biscuit;
+import fr.santa.magic.food.Oatmeal;
 import fr.santa.magic.util.Listener;
 import org.junit.jupiter.api.Test;
 
@@ -105,6 +106,18 @@ public class CharacterTest {
 
         sprite.eat(new Biscuit());
 
+        assertEquals(GameConfig.MAX_STAT, sprite.getFoodBar());
+    }
+
+    /**
+     * Checks that eating the most nourishing food many times never exceeds the max.
+     */
+    @Test
+    public void eatingManyMealsNeverExceedsMax() {
+        Sprite sprite = newSprite();
+        for (int i = 0; i < 3; ++i) {
+            sprite.eat(new Oatmeal());
+        }
         assertEquals(GameConfig.MAX_STAT, sprite.getFoodBar());
     }
 
