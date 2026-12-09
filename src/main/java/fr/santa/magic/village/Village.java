@@ -4,6 +4,8 @@ import fr.santa.magic.building.*;
 import fr.santa.magic.character.Character;
 import fr.santa.magic.character.Creature;
 import fr.santa.magic.character.Humanoid;
+import fr.santa.magic.character.humanoid.Prank;
+import fr.santa.magic.character.humanoid.Sprite;
 import fr.santa.magic.character.werewolf.Colony;
 import fr.santa.magic.character.werewolf.Werewolf;
 import fr.santa.magic.config.GameConfig;
@@ -274,5 +276,18 @@ public class Village {
         if (!character.isActive()) {
             sendToRest(character);
         }
+    }
+
+    /**
+     * Makes a sprite play a prank on the occupants of its building.
+     * @param prank prank to play
+     * @param sprite sprite playing the prank
+     */
+    public void playPrank(Prank prank, Sprite sprite) {
+        Building currentBuilding = findBuildingOf(sprite);
+        if (currentBuilding == null) {
+            return;
+        }
+        sprite.playPrank(prank, currentBuilding.getOccupants(), currentBuilding.isWorkplace());
     }
 }

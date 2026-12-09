@@ -74,4 +74,20 @@ public class BuildingTest {
         assertThrows(BuildingFullException.class, () -> b.welcome(newSprite()));
         assertEquals(2, b.getOccupantCount());
     }
+
+    /**
+     * Checks that a workshop is a workplace.
+     */
+    @Test
+    public void workshopIsWorkplace() {
+        assertTrue(new Workshop(50, 10).isWorkplace());
+    }
+
+    /**
+     * Checks that a dormitory is not a workplace.
+     */
+    @Test
+    public void dormitoryIsNotWorkplace() {
+        assertFalse(new Dormitory(50, 10, Sex.MALE).isWorkplace());
+    }
 }
