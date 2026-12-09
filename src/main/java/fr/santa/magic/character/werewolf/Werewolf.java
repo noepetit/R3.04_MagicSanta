@@ -134,16 +134,21 @@ public class Werewolf extends Creature implements Fantastic, Listener<Howl> {
 
         howl(new DominationHowl(this, false));
 
+        AlphaCouple couple = pack.getAlphaCouple();
+        
+        boolean challengesAlphaMale = couple != null && target == couple.getMale();
+
+
         if (target.rank != Rank.OMEGA && getLevel() <= target.getLevel()) {
             dominationFactor--;
             target.howl(new AggressivenessHowl(target, true));
+            if (challengesAlphaMale) {
+                leavePack();
+            }
             return false;
         }
 
-        AlphaCouple couple = pack.getAlphaCouple();
         
-        boolean replacesAlphaMale = couple != null && target == couple.getMale();
-
         if (rank != Rank.ALPHA) {
             Rank previousRank = rank;
             rank = target.rank;
@@ -154,7 +159,7 @@ public class Werewolf extends Creature implements Fantastic, Listener<Howl> {
         
         target.dominationFactor--;
 
-        if (replacesAlphaMale) {
+        if (challengesAlphaMale ) {
             pack.formAlphaCouple(this);
         }
 

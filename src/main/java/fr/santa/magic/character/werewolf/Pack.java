@@ -80,6 +80,10 @@ public class Pack {
         if (wasAlpha) {
             createHierarchy();
         }
+
+        if (members.isEmpty() && wolf.getColony() != null) {
+            wolf.getColony().removeEmptyPack(this);
+        }
     }
 
 
@@ -137,7 +141,6 @@ public class Pack {
         setAlphaCouple(male, female);
     }
 
-    // retryIncompleteAlphaCouple()
     /**
      * Tries again when the pack is missing one or both alphas.
      */
