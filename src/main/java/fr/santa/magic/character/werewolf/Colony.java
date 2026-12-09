@@ -90,6 +90,34 @@ public class Colony {
     }
 
     /**
+     * Ages werewolves and finds which ones turn into humans this turn.
+     *
+     * @return the werewolves to remove from the village
+     */
+    public List<Werewolf> updateWerewolves() {
+        List<Werewolf> transformed = new ArrayList<>();
+
+        for (Werewolf wolf : werewolves) {
+            if (random.nextInt(100) < GameConfig.AGING_CHANCE) {
+                wolf.growOld();
+            }
+
+            if (random.nextInt(100) < getTransformationChance(wolf)) {
+                transformed.add(wolf);
+            }
+        }
+
+        return transformed;
+    }
+
+    private int getTransformationChance(Werewolf wolf) {
+        int level = Math.max(0, wolf.getLevel());
+        int chance = GameConfig.MAX_TRANSFORMATION_CHANCE - level / GameConfig.LEVELS_PER_TRANSFORMATION_POINT;
+
+        return Math.max(GameConfig.MIN_TRANSFORMATION_CHANCE, chance);
+    }
+
+    /**
      * Checks for new packs and releases omegas every two turns.
      *
      * @param enclosures the enclosures in the village
