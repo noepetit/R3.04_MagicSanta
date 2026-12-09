@@ -40,6 +40,10 @@ public abstract sealed class Character permits Humanoid, Creature {
         return age;
     }
 
+    public void growOld() {
+        age++;
+    }
+
     public int getFoodBar() {
         return foodBar;
     }

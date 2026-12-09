@@ -1,6 +1,13 @@
 package fr.santa.magic.building;
 
-public class Confectionery extends Building{
+/**
+ * Confectionery where sweets are made. Welcomes every character.
+ */
+public class Confectionery extends MaintainableBuilding {
+    /**
+     * @param area building area
+     * @param capacity maximum number of occupants
+     */
     public Confectionery(int area, int capacity){
         super(area, capacity);
     }
