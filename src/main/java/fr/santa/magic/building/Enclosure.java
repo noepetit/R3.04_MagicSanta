@@ -1,0 +1,46 @@
+package fr.santa.magic.building;
+
+import fr.santa.magic.character.Character;
+import fr.santa.magic.character.Creature;
+import fr.santa.magic.character.werewolf.Pack;
+import fr.santa.magic.character.werewolf.Werewolf;
+
+import java.util.List;
+
+/**
+ * Enclos : accueile qu'une espèce à la fois fixée par la première créature qui rentre
+ */
+public class Enclosure extends Building {
+    private Pack pack;
+
+    public Enclosure(int area, int capacity) {
+        super(area, capacity);
+    }
+
+    public Enclosure(int area, int capacity, boolean closed) {
+        super(area, capacity, closed);
+    }
+
+    public Pack getPack() {
+        return this.pack;
+    }
+
+    public void setPack(Pack pack) {
+        this.pack = pack;
+    }
+
+    @Override
+    protected boolean canWelcome(Character c) {
+        if (!(c instanceof Creature)) {
+            return false;
+        }
+        List<Character> occupants = getOccupants();
+        if (!occupants.isEmpty() && occupants.getFirst().getClass() != c.getClass()) {
+            return false;
+        }
+        if (c instanceof Werewolf wolf && !wolf.isLone() && this.pack != null) {
+            return this.pack.getMembers().contains(wolf);
+        }
+        return true;
+    }
+}
