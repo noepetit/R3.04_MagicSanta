@@ -6,7 +6,7 @@ import fr.santa.magic.character.Humanoid;
 /**
  * Post office where letters to Santa are sorted. Only humanoids are allowed in.
  */
-public class PostOffice extends Building{
+public class PostOffice extends MaintainableBuilding {
     /**
      * @param area building area
      * @param capacity maximum number of occupants
