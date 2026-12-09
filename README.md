@@ -24,7 +24,7 @@ target/site/jacoco/index.html
 Ouvre ce fichier dans un navigateur pour voir le pourcentage de couverture par classe.
 
 ## Gestion du hasard
-* tous le hasard du jeu passe par un seul objet **`Random`** dans `Simulation`.
+* Tous le hasard du jeu passe par un seul objet **`Random`** dans `Simulation`.
 * Les classes qui tirent au hasard le reçoivent par leur constructeur et le garde avec un `private fianl` -> ne jamais créer son random, Random n'est jamais static.
 * `Math.random` est interdit, un test `NoMathRandomTest` vérifie tous les fichiers à chaque `mvn test.
 * Dans les tests, on crée `new Random(42)` pour que les résultats soient reproductibles.

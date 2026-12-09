@@ -13,6 +13,7 @@ import fr.santa.magic.exception.VillageException;
 import fr.santa.magic.exception.VillageLimitException;
 
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
 
 /**
@@ -26,6 +27,7 @@ public class Village {
     private final Colony colony;
     private final GameClock clock;
     private final ClockTower clockTower;
+    private final List<Character> toRemove = new ArrayList<>();
 
     /**
      * @param maxArea maximum total area allowed for all buildings
@@ -191,4 +193,35 @@ public class Village {
     public int getTotalMagic() {
         return clockTower.getTotalMagic();
     }
+
+    /**
+     * Marks a character as dead; it is removed from the village at the next call to removeDeadCharacters().
+     * @param c dead character
+     */
+    public void markDead(Character c) {
+        toRemove.add(c);
+    }
+
+    /**
+     * Removes every marked-dead character and unregisters it from the tower, the colony and its pack.
+     * Walks each building's occupants with an explicit Iterator so several deaths in the same building
+     * can be removed in the same pass without a ConcurrentModificationException.
+     */
+    public void removeDeadCharacters() {
+        for (Building b : buildings) {
+            Iterator<Character> it = b.occupantIterator();
+            while (it.hasNext()) {
+                Character c = it.next();
+                if (toRemove.contains(c)) {
+                    it.remove();
+                    clockTower.untrack(c);
+                    if (c instanceof Werewolf wolf) {
+                        colony.unregister(wolf);
+                    }
+                }
+            }
+        }
+        toRemove.clear();
+    }
+
 }

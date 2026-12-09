@@ -5,6 +5,7 @@ import fr.santa.magic.exception.AccessDeniedException;
 import fr.santa.magic.exception.BuildingFullException;
 import fr.santa.magic.character.humanoid.Visitor;
 
+import java.util.Iterator;
 import java.util.List;
 import java.util.ArrayList;
 
@@ -113,7 +114,6 @@ public abstract class Building {
 
     /**
      * Lets a character enter while skipping the entry rule — only the capacity is checked.
-     * Used only for the night pass granted to strong lone werewolves (#43).
      * @param c character to welcome
      * @throws BuildingFullException if the building has reached its capacity
      */
@@ -177,6 +177,13 @@ public abstract class Building {
      */
     public void release(Character c){
         this.occupants.remove(c);
+    }
+
+    /**
+     * @return an iterator over this building's occupants, safe to remove from while iterating
+     */
+    public Iterator<Character> occupantIterator() {
+        return occupants.iterator();
     }
 
     @Override
