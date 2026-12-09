@@ -8,7 +8,9 @@ import fr.santa.magic.character.werewolf.Werewolf;
 import java.util.List;
 
 /**
- * Enclos : accueile qu'une espèce à la fois fixée par la première créature qui rentre
+ * Enclosure that welcomes a single species of creature at a time.
+ * The species is set by the first creature that enters and is freed when the enclosure is empty.
+ * It holds at most one pack, plus lone werewolves.
  */
 public class Enclosure extends Building {
     private Pack pack;

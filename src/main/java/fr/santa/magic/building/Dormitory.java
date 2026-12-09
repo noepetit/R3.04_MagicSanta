@@ -4,7 +4,7 @@ import fr.santa.magic.character.Character;
 import fr.santa.magic.character.Sex;
 
 /**
- * Chalet dortoir non mixte : accueille un seul sexe à la construction
+ * Single-sex dormitory: it only welcomes the sex chosen when it is built.
  */
 public class Dormitory extends Building {
     private final Sex allowedSex;
