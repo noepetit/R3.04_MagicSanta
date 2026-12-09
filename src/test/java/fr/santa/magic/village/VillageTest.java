@@ -60,4 +60,28 @@ public class VillageTest {
         assertEquals(0, building.getOccupantCount());
     }
 
+    /**
+     * Checks that a humanoid is sent to a dormitory of its sex.
+     */
+    @Test
+    public void humanoidIsSentToDormitory() throws Exception {
+        // TODO
+    }
+
+    /**
+     * Checks that a creature is sent to an enclosure.
+     */
+    @Test
+    public void creatureIsSentToEnclosure() throws Exception {
+        // TODO
+    }
+
+    /**
+     * Checks that a character stays where it is when no rest building has room.
+     */
+    @Test
+    public void characterStaysWhenNoRestBuildingHasRoom() throws Exception {
+        // TODO
+    }
+
 }

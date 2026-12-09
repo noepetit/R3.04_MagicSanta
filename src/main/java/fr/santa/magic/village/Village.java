@@ -1,9 +1,9 @@
 package fr.santa.magic.village;
 
-import fr.santa.magic.building.Building;
-import fr.santa.magic.building.ClockTower;
-import fr.santa.magic.building.SantaHouse;
+import fr.santa.magic.building.*;
 import fr.santa.magic.character.Character;
+import fr.santa.magic.character.Creature;
+import fr.santa.magic.character.Humanoid;
 import fr.santa.magic.character.werewolf.Colony;
 import fr.santa.magic.character.werewolf.Werewolf;
 import fr.santa.magic.config.GameConfig;
@@ -224,4 +224,40 @@ public class Village {
         toRemove.clear();
     }
 
+    /**
+     * Checks whether a building is a rest place for the given character.
+     * @param building building to check
+     * @param character character who needs rest
+     * @return true if humanoid in a dormitory or creature in an enclosure, false otherwise
+     */
+    private boolean isRestBuildingFor(Building building, Character character) {
+        return (character instanceof Humanoid && building instanceof Dormitory) || (character instanceof Creature && building instanceof Enclosure);
+    }
+
+    /**
+     * Moves a character to the first rest building that accepts it.
+     * @param character character to send to rest
+     * @return true if the character was moved, false if no rest building had room
+     */
+    public boolean sendToRest(Character character) {
+        Building currentBuilding = findBuildingOf(character);
+        if (currentBuilding == null) {
+            return false;
+        }
+        if (isRestBuildingFor(currentBuilding, character)) {
+            return true;
+        }
+        for (Building building : buildings) {
+            if (!isRestBuildingFor(building, character) || building == currentBuilding) {
+                continue;
+            }
+            try {
+                move(character, currentBuilding, building);
+                return true;
+            } catch (VillageException _) {
+                // full or refused: try the next rest building.
+            }
+        }
+        return false;
+    }
 }
