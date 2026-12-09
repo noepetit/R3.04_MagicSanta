@@ -33,7 +33,7 @@ public class FoodTest {
 
         assertEquals(FoodKind.BISCUIT, biscuit.getKind());
         assertEquals(GameConfig.BISCUIT_NUTRITION, biscuit.getNutritionalValue());
-        }
+    }
 
     /**
      * Checks the kind and value of a hot chocolate.
@@ -45,7 +45,6 @@ public class FoodTest {
         assertEquals(FoodKind.HOT_CHOCOLATE, hotChocolate.getKind());
         assertEquals(GameConfig.HOT_CHOCOLATE_NUTRITION, hotChocolate.getNutritionalValue());
     }
-
 
     /**
      * Checks the kind and value of a marshmallow.
@@ -77,7 +76,7 @@ public class FoodTest {
         Food barleySugar = new BarleySugar();
 
         assertEquals(FoodKind.BARLEY_SUGAR, barleySugar.getKind());
-    assertEquals(GameConfig.BARLEY_SUGAR_NUTRITION, barleySugar.getNutritionalValue());
+        assertEquals(GameConfig.BARLEY_SUGAR_NUTRITION, barleySugar.getNutritionalValue());
     }
 
     /**
@@ -88,7 +87,7 @@ public class FoodTest {
         Food candy = new Candy();
 
         assertEquals(FoodKind.CANDY, candy.getKind());
-    assertEquals(GameConfig.CANDY_NUTRITION, candy.getNutritionalValue());
+        assertEquals(GameConfig.CANDY_NUTRITION, candy.getNutritionalValue());
     }
 
     /**
