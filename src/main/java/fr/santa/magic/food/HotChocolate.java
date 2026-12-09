@@ -1,7 +1,15 @@
 package fr.santa.magic.food;
 
-public class HotChocolate extends Food{
+import fr.santa.magic.config.GameConfig;
+
+/** Represents a cup of hot chocolate, a liquid food. */
+public class HotChocolate extends Food {
     public HotChocolate() {
-        super(FoodType.LIQUID, 35);
+        super(FoodType.LIQUID, GameConfig.HOT_CHOCOLATE_NUTRITION);
+    }
+
+    @Override
+    public FoodKind getKind() {
+        return FoodKind.HOT_CHOCOLATE;
     }
 }

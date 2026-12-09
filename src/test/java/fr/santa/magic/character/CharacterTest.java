@@ -3,8 +3,6 @@ package fr.santa.magic.character;
 import fr.santa.magic.character.werewolf.Werewolf;
 import fr.santa.magic.character.humanoid.Elf;
 import fr.santa.magic.character.humanoid.Fairy;
-import fr.santa.magic.food.Food;
-import fr.santa.magic.food.FoodType;
 import fr.santa.magic.character.humanoid.Sprite;
 import fr.santa.magic.character.humanoid.Visitor;
 import fr.santa.magic.config.GameConfig;
@@ -28,16 +26,12 @@ public class CharacterTest {
         return new Visitor("Tom", Sex.MALE, 9);
     }
 
-    private Fairy newFairy(){return new Fairy("Noemi", Sex.FEMALE, 34);}
+    private Fairy newFairy() {
+        return new Fairy("Noemi", Sex.FEMALE, 34);
+    }
 
-    private Elf newElf(){return  new Elf("Jacques", Sex.MALE, 57); }
-
-    @Test
-    public void testFoodCreation() {
-        Food food = new Food(FoodType.SOLID, 3) {};
-
-        assertEquals(FoodType.SOLID, food.getFoodType());
-        assertEquals(3.0f, food.getNutritionalValue(), 0.001f);
+    private Elf newElf() {
+        return new Elf("Jacques", Sex.MALE, 57);
     }
 
     @Test
@@ -217,6 +211,7 @@ public class CharacterTest {
         assertEquals(GameConfig.START_MAGIC + GameConfig.FANTASTIC_MAGIC_GAIN, fairy.getChristmasMagic());
         assertTrue(performed);
     }
+
     // Test Repos :
     @Test
     public void spriteGainsWhenRepos() {
@@ -231,7 +226,7 @@ public class CharacterTest {
 
     // Test magic change :
     @Test
-    public void increaseMagicPublishesPositiveChange(){
+    public void increaseMagicPublishesPositiveChange() {
         Sprite sprite = newSprite();
         List<MagicChange> receivedEvents = new ArrayList<>();
         Listener<MagicChange> listener = new Listener<MagicChange>() {
@@ -249,7 +244,7 @@ public class CharacterTest {
     }
 
     @Test
-    public void decreaseMagicPublishesNegativeChange(){
+    public void decreaseMagicPublishesNegativeChange() {
         Sprite sprite = newSprite();
         List<MagicChange> receivedEvents = new ArrayList<>();
         Listener<MagicChange> listener = new Listener<MagicChange>() {
@@ -267,7 +262,7 @@ public class CharacterTest {
     }
 
     @Test
-    public void increaseMagicCapsDeltaAtMax(){
+    public void increaseMagicCapsDeltaAtMax() {
         Sprite sprite = newSprite();
         sprite.increaseChristmasMagic(GameConfig.MAX_STAT - (GameConfig.START_MAGIC + 2));
         int difference = GameConfig.MAX_STAT - sprite.getChristmasMagic();
@@ -311,9 +306,11 @@ public class CharacterTest {
     }
 
     // Test endOfTurn :
+
     /**
      * Set fatigue to a Character with a target value.
-     * @param character Character who changes the level of fatigue.
+     *
+     * @param character   Character who changes the level of fatigue.
      * @param targetValue the target we want.
      */
     private void setFatigueTo(Character character, int targetValue) {

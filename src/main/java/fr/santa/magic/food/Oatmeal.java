@@ -1,7 +1,15 @@
 package fr.santa.magic.food;
 
-public class Oatmeal extends Food{
+import fr.santa.magic.config.GameConfig;
+
+/** Represents a bowl of oatmeal, a real meal that fills the food bar the most. */
+public class Oatmeal extends Food {
     public Oatmeal() {
-        super(FoodType.SOLID, 85);
+        super(FoodType.SOLID, GameConfig.OATMEAL_NUTRITION);
+    }
+
+    @Override
+    public FoodKind getKind() {
+        return FoodKind.OATMEAL;
     }
 }

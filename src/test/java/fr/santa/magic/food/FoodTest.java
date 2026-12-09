@@ -6,12 +6,16 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class FoodTest {
 
+    private final Food food = new Food(FoodType.LIQUID, 3) {
+        @Override
+        public FoodKind getKind() {
+            return FoodKind.BISCUIT;
+        }
+    };
+
     @Test
     public void testFoodCreation() {
-        Food food = new Food(FoodType.SOLID, 3) {
-        };
-
-        assertEquals(FoodType.SOLID, food.getFoodType());
-        assertEquals(3.0f, food.getNutritionalValue(), 0.001f);
+        assertEquals(FoodType.LIQUID, this.food.getFoodType());
+        assertEquals(3, food.getNutritionalValue());
     }
 }
