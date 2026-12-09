@@ -118,6 +118,7 @@ public class CharacterTest {
         for (int i = 0; i < 3; ++i) {
             sprite.eat(new Oatmeal());
         }
+
         assertEquals(GameConfig.MAX_STAT, sprite.getFoodBar());
     }
 
