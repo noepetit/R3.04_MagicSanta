@@ -6,7 +6,7 @@ import fr.santa.magic.character.Character;
 /**
  * Workshop where toys are built. Only humanoids are allowed in.
  */
-public class Workshop extends Building{
+public class Workshop extends MaintainableBuilding {
     /**
      * @param area building area
      * @param capacity maximum number of occupants

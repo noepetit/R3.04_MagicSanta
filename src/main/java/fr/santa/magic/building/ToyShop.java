@@ -6,7 +6,7 @@ import fr.santa.magic.character.Humanoid;
 /**
  * Toy shop. Only humanoids are allowed in.
  */
-public class ToyShop extends Building{
+public class ToyShop extends MaintainableBuilding {
     /**
      * @param area building area
      * @param capacity maximum number of occupants

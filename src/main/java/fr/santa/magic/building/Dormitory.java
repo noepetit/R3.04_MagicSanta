@@ -6,7 +6,7 @@ import fr.santa.magic.character.Sex;
 /**
  * Single-sex dormitory: it only welcomes the sex chosen when it is built.
  */
-public class Dormitory extends Building {
+public class Dormitory extends MaintainableBuilding {
     private final Sex allowedSex;
 
     public Dormitory(int area, int capacity, Sex allowedSex) {

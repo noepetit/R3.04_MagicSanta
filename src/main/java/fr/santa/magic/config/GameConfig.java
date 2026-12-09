@@ -69,6 +69,9 @@ public final class GameConfig {
     public static final int WITNESS_MAGIC_LOSS = 25;
     public static final int NIGHT_PASS_MIN_LEVEL = 60;
 
+    public static final int DIRT_CHANCE = 10;
+    public static final int PLAYGROUND_DIRT_CHANCE = 30;
+
     public static final int AGING_CHANCE = 50;
     public static final int OLD_DEAFNESS_CHANCE = 50;
 

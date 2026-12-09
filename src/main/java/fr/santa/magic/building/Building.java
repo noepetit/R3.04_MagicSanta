@@ -62,6 +62,16 @@ public abstract class Building {
     }
 
     /**
+     * Changes the cleanliness level. Only buildings of this package may do it,
+     * so cleaning always goes through the maintenance rules.
+     *
+     * @param cleanliness the new cleanliness level
+     */
+    protected void setCleanliness(Cleanliness cleanliness) {
+        this.cleanliness = cleanliness;
+    }
+
+    /**
      * @return maximum number of occupants
      */
     public int getCapacity() {

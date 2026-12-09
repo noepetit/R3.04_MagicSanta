@@ -12,7 +12,7 @@ import java.util.List;
  * The species is set by the first creature that enters and is freed when the enclosure is empty.
  * It holds at most one pack, plus lone werewolves.
  */
-public class Enclosure extends Building {
+public class Enclosure extends MaintainableBuilding {
     private Pack pack;
 
     public Enclosure(int area, int capacity) {
