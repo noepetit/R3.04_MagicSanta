@@ -67,4 +67,39 @@ class ColonyTest {
         assertEquals(List.of(leo), colony.getLoneWerewolves());
         assertTrue(enclosure.getOccupants().contains(leo));
     }
+
+    @Test
+    void transformedWerewolfLeavesItsEnclosureAndPack() throws Exception {
+        Colony colony = new Colony(new Random(18));
+        Enclosure enclosure = new Enclosure(50, 10);
+        Werewolf alan = new Werewolf("Alan", Sex.MALE, 30, 1, 0.5);
+        Werewolf lou = new Werewolf("Lou", Sex.FEMALE, 30);
+
+        enclosure.welcome(alan);
+        enclosure.welcome(lou);
+        colony.register(alan);
+        colony.register(lou);
+        colony.createPacksIfPossible(List.of(enclosure));
+
+        Pack pack = enclosure.getPack();
+        assertSame(alan, pack.getAlphaCouple().getMale());
+
+        List<Werewolf> transformed = colony.updateWerewolves();
+
+        assertEquals(31, alan.getAge());
+        assertEquals(List.of(alan), transformed);
+
+        for (Werewolf wolf : transformed) {
+            enclosure.release(wolf);
+            colony.unregister(wolf);
+        }
+
+        assertFalse(enclosure.getOccupants().contains(alan));
+        assertFalse(pack.getMembers().contains(alan));
+        assertFalse(colony.getLoneWerewolves().contains(alan));
+        assertNull(alan.getColony());
+        assertFalse(colony.displayAllWerewolves().contains("Alan"));
+        assertNull(pack.getAlphaCouple().getMale());
+        assertSame(lou, pack.getAlphaCouple().getFemale());
+    }
 }

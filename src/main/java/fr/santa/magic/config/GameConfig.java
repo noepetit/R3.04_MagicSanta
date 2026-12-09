@@ -73,6 +73,9 @@ public final class GameConfig {
     public static final int PLAYGROUND_DIRT_CHANCE = 30;
 
     public static final int AGING_CHANCE = 50;
+    public static final int MAX_TRANSFORMATION_CHANCE = 25;
+    public static final int MIN_TRANSFORMATION_CHANCE = 1;
+    public static final int LEVELS_PER_TRANSFORMATION_POINT = 5;
     public static final int OLD_DEAFNESS_CHANCE = 50;
 
     public static final int WIN_PERCENT = 150;
