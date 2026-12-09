@@ -7,6 +7,9 @@ import fr.santa.magic.exception.BuildingFullException;
 import java.util.List;
 import java.util.ArrayList;
 
+/**
+ * Building of the village that can welcome characters, up to its capacity.
+ */
 public abstract class Building {
     private Cleanliness cleanliness;
     private int area;
@@ -14,10 +17,21 @@ public abstract class Building {
     private List<Character> occupants;
     private boolean closed;
 
+    /**
+     * Creates a closed building in good cleanliness.
+     * @param area building area
+     * @param capacity maximum number of occupants
+     */
     public Building(int area, int capacity) {
         this(area, capacity, true);
     }
 
+    /**
+     * Creates a building in good cleanliness.
+     * @param area building area
+     * @param capacity maximum number of occupants
+     * @param closed true if the building is closed, false if it is open-air
+     */
     public Building(int area, int capacity, boolean closed) {
         this.cleanliness = Cleanliness.GOOD;
         this.area = area;
@@ -26,30 +40,54 @@ public abstract class Building {
         this.closed = closed;
     }
 
+    /**
+     * @return building area
+     */
     public int getArea() {
         return this.area;
     }
 
+    /**
+     * @return true if the building is closed, false if it is open-air
+     */
     public boolean isClosed() {
         return this.closed;
     }
 
+    /**
+     * @return current cleanliness of the building
+     */
     public Cleanliness getCleanliness() {
         return this.cleanliness;
     }
 
+    /**
+     * @return maximum number of occupants
+     */
     public int getCapacity() {
         return this.capacity;
     }
 
+    /**
+     * @return current number of occupants
+     */
     public int getOccupantCount() {
         return this.occupants.size();
     }
 
+    /**
+     * @return unmodifiable copy of the current occupants
+     */
     public List<Character> getOccupants() {
         return List.copyOf(this.occupants);
     }
 
+    /**
+     * Lets a character enter the building.
+     * @param c character to welcome
+     * @throws BuildingFullException if the building has reached its capacity
+     * @throws AccessDeniedException if the character is not allowed in this building
+     */
     public void welcome(Character c) throws BuildingFullException, AccessDeniedException {
         if (this.canWelcome(c)) {
             if (this.getOccupantCount() >= this.getCapacity()) {
@@ -61,10 +99,19 @@ public abstract class Building {
         }
     }
 
+    /**
+     * Tells whether a character is allowed in this building. Subclasses override it to restrict access.
+     * @param c character who wants to enter
+     * @return true if the character is allowed, true by default
+     */
     protected boolean canWelcome(Character c) {
         return true;
     }
 
+    /**
+     * Makes a character leave the building. Does nothing if it is not inside.
+     * @param c character to release
+     */
     public void release(Character c){
         this.occupants.remove(c);
     }
