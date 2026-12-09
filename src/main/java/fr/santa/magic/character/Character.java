@@ -75,15 +75,15 @@ public abstract sealed class Character permits Humanoid, Creature {
     }
 
     /**
-     * Puts the Character at rest above "REST_THRESHOLD", lets it recover during rest, and wakes it up under "WAKE_THRESHOLD".
-     * Two different thresholds prevent him from alternating between rest and activity at each turn.
+     * Puts the character at rest above {@code REST_THRESHOLD} and, if it is in a rest building, lets it recover and wakes it up under {@code WAKE_THRESHOLD}.
+     * @param inRestBuilding true if the character is in a rest building
      */
-    public void endOfTurn() {
+    public void endOfTurn(boolean inRestBuilding) {
         if (this.active) {
             if (this.getFatigue() > GameConfig.REST_THRESHOLD) {
                 this.rest();
             }
-        } else {
+        } else if (inRestBuilding) {
             increaseOrDecreaseFatigue(-GameConfig.REST_RECOVERY);
             if (this.getFatigue() < GameConfig.WAKE_THRESHOLD) {
                 this.startActivity();

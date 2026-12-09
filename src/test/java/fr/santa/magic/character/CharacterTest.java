@@ -338,7 +338,7 @@ public class CharacterTest {
     public void characterAboveRestThresholdGoesToRest() {
         Sprite sprite = newSprite();
         setFatigueTo(sprite, GameConfig.REST_THRESHOLD + 5);
-        sprite.endOfTurn();
+        sprite.endOfTurn(true);
 
         assertFalse(sprite.isActive());
     }
@@ -352,7 +352,7 @@ public class CharacterTest {
         sprite.rest();
         setFatigueTo(sprite, GameConfig.REST_THRESHOLD - 5);
         int fatigueBefore = sprite.getFatigue();
-        sprite.endOfTurn();
+        sprite.endOfTurn(true);
 
         assertFalse(sprite.isActive());
         assertEquals(fatigueBefore - GameConfig.REST_RECOVERY, sprite.getFatigue());
@@ -366,7 +366,7 @@ public class CharacterTest {
         Sprite sprite = newSprite();
         sprite.rest();
         setFatigueTo(sprite, GameConfig.WAKE_THRESHOLD - 5);
-        sprite.endOfTurn();
+        sprite.endOfTurn(true);
 
         assertTrue(sprite.isActive());
     }
@@ -378,7 +378,7 @@ public class CharacterTest {
     public void activeCharacterAtRestThresholdStaysActive() {
         Sprite sprite = newSprite();
         setFatigueTo(sprite, GameConfig.REST_THRESHOLD);
-        sprite.endOfTurn();
+        sprite.endOfTurn(true);
 
         assertEquals(GameConfig.REST_THRESHOLD, sprite.getFatigue());
         assertTrue(sprite.isActive());
@@ -392,9 +392,24 @@ public class CharacterTest {
         Sprite sprite = newSprite();
         sprite.rest();
         setFatigueTo(sprite, GameConfig.WAKE_THRESHOLD + GameConfig.REST_RECOVERY);
-        sprite.endOfTurn();
+        sprite.endOfTurn(true);
 
         assertEquals(GameConfig.WAKE_THRESHOLD, sprite.getFatigue());
+        assertFalse(sprite.isActive());
+    }
+
+    /**
+     * Checks that a resting character outside a rest building does not recover.
+     */
+    @Test
+    public void restingCharacterOutsideRestBuildingKeepsFatigue() {
+        Sprite sprite = newSprite();
+        sprite.rest();
+        setFatigueTo(sprite, GameConfig.WAKE_THRESHOLD - 5);
+        int fatigueBefore = sprite.getFatigue();
+        sprite.endOfTurn(false);
+
+        assertEquals(fatigueBefore, sprite.getFatigue());
         assertFalse(sprite.isActive());
     }
 
