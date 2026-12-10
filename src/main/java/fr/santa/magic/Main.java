@@ -6,6 +6,7 @@ import fr.santa.magic.character.CharacterFactory;
 import fr.santa.magic.character.Sex;
 import fr.santa.magic.character.werewolf.Colony;
 import fr.santa.magic.character.werewolf.Werewolf;
+import fr.santa.magic.config.GameConfig;
 import fr.santa.magic.exception.VillageException;
 import fr.santa.magic.food.FoodKind;
 import fr.santa.magic.ui.Menu;
@@ -51,6 +52,8 @@ public class Main {
             for (Building b : homes) {
                 village.addBuilding(b);
             }
+            village.addBuilding(new PostOffice(40, 8));
+            village.addBuilding(new ToyShop(40, 8));
             village.addBuilding(new Dormitory(30, 5, Sex.MALE));
             village.addBuilding(new Dormitory(30, 5, Sex.FEMALE));
             Enclosure enclosure = new Enclosure(40, 5);
@@ -59,7 +62,7 @@ public class Main {
             village.register(new Werewolf("Lou", Sex.FEMALE, 30), enclosure);
 
             CharacterFactory factory = new CharacterFactory(random);
-            for (int i = 0; i < 12; i++) {
+            for (int i = 0; i < GameConfig.START_CHARACTERS; i++) {
                 placeSomewhere(village, factory.createRandom(), homes);
             }
         } catch (VillageException e) {
