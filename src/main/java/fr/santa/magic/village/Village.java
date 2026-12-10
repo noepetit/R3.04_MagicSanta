@@ -198,6 +198,24 @@ public class Village {
     }
 
     /**
+     * @return every building of the village
+     */
+    public List<Building> getBuildings() {
+        return List.copyOf(buildings);
+    }
+
+    /**
+     * @return every character currently in the village
+     */
+    public List<Character> getAllCharacters() {
+        List<Character> all = new ArrayList<>();
+        for (Building b : buildings) {
+            all.addAll(b.getOccupants());
+        }
+        return all;
+    }
+
+    /**
      * Marks a character as dead; it is removed from the village at the next call to removeDeadCharacters().
      * @param c dead character
      */
