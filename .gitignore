@@ -39,12 +39,8 @@ build/
 .DS_Store
 
 ### AGENT IA ###
-AGENTS.md
 .agents/
-skills
-.mvn
-mvnw
-mvnw.cmd
+.claude/
 
 guide-realisation.pdf
 CLAUDE.local.md
