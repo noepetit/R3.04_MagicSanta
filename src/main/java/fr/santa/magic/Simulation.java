@@ -5,6 +5,10 @@ import fr.santa.magic.building.Enclosure;
 import fr.santa.magic.building.Maintainable;
 import fr.santa.magic.building.Storehouse;
 import fr.santa.magic.character.Character;
+import fr.santa.magic.character.CharacterFactory;
+import fr.santa.magic.character.humanoid.Prank;
+import fr.santa.magic.character.humanoid.Sprite;
+import fr.santa.magic.character.werewolf.BelongingHowl;
 import fr.santa.magic.character.werewolf.Colony;
 import fr.santa.magic.character.werewolf.Pack;
 import fr.santa.magic.character.werewolf.Werewolf;
@@ -32,6 +36,7 @@ public class Simulation {
     private final Santa santa;
     private final Menu menu;
     private final Random random;
+    private final CharacterFactory factory;
     private GameOutcome outcome;
 
     public Simulation(Village village, Colony colony, GameClock clock, Santa santa, Menu menu, Random random) {
@@ -41,6 +46,7 @@ public class Simulation {
         this.santa = santa;
         this.menu = menu;
         this.random = random;
+        this.factory = new CharacterFactory(random);
     }
 
     /**
@@ -53,9 +59,9 @@ public class Simulation {
         }
         ageEveryone();
         randomizeStates();
-        ageEveryone();
         dirtyAndRestock();
         makeSounds();
+        playPranks();
         moveSomeCharacters();
         runActivities();
         endTurnForCharacters();
@@ -151,6 +157,26 @@ public class Simulation {
         }
     }
 
+    private void playPranks() {
+        for (Character c : village.getAllCharacters()) {
+            if (c instanceof Sprite sprite) {
+                sprite.nextTurn(random);
+                if (sprite.isPrankster()) {
+                    Prank prank = Prank.values()[random.nextInt(Prank.values().length)];
+                    village.playPrank(prank, sprite);
+                }
+            }
+        }
+    }
+
+    private void howlRandomly(Pack pack) {
+        for (Werewolf wolf : pack.getMembers()) {
+            if (random.nextInt(100) < GameConfig.RANDOM_EVENT_CHANCE) {
+                wolf.howl(new BelongingHowl(wolf, false));
+            }
+        }
+    }
+
     private void updateColony() {
         List<Enclosure> enclosures = new ArrayList<>();
         for (Building b : village.getBuildings()) {
@@ -164,6 +190,13 @@ public class Simulation {
         for (Pack pack : colony.getPacks()) {
             pack.decreaseRankNaturally();
             attemptDominations(pack);
+            howlRandomly(pack);
+        }
+
+        try {
+            village.reproduceWerewolves(factory);
+        } catch (VillageException e) {
+            // enclos plein : pas de naissance ce tour
         }
 
         for (Werewolf transformed : colony.updateWerewolves()) {
