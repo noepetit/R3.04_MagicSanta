@@ -27,7 +27,7 @@ public class GameClock {
     }
 
     public int getDayInAYear(){
-        return getDays() % GameConfig.DAYS_PER_YEAR;
+        return 1;
     }
 
     public boolean isNight() {

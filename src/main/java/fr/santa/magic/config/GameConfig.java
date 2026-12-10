@@ -18,7 +18,6 @@ public final class GameConfig {
 
     public static final int HOURS_PER_TURN = 6;
     public static final int HOURS_PER_DAY = 24;
-    public static final int DAYS_PER_YEAR = 8;
     public static final int MATING_HOURS = 6;
 
     public static final int ADULT_AGE = 18;
@@ -81,7 +80,6 @@ public final class GameConfig {
     public static final int DIRT_CHANCE = 10;
     public static final int PLAYGROUND_DIRT_CHANCE = 30;
 
-    public static final int AGING_CHANCE = 50;
     public static final int MAX_TRANSFORMATION_CHANCE = 25;
     public static final int MIN_TRANSFORMATION_CHANCE = 1;
     public static final int LEVELS_PER_TRANSFORMATION_POINT = 5;
