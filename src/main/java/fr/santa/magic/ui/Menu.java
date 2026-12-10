@@ -8,6 +8,7 @@ import fr.santa.magic.command.ExamineCommand;
 import fr.santa.magic.command.MaintenanceCommand;
 import fr.santa.magic.command.SantaCommand;
 import fr.santa.magic.command.TransferCommand;
+import fr.santa.magic.config.GameConfig;
 import fr.santa.magic.exception.VillageException;
 import fr.santa.magic.village.Santa;
 import fr.santa.magic.village.Village;
@@ -56,24 +57,6 @@ public class Menu {
         }
     }
 
-    /**
-     * Plays Santa's turn: repeats action choices until the player ends it.
-     */
-    public void playTurn() {
-        while (true) {
-            displayActions();
-            int choice = readChoice();
-            if (choice == 5) {
-                return;
-            }
-            if (choice < 1 || choice > 4) {
-                System.out.println("Choix invalide.");
-                continue;
-            }
-            runAction(choice);
-        }
-    }
-
 
     private SantaCommand buildTransferCommand() {
         Character character = chooseFromList(village.getAllCharacters());
@@ -118,6 +101,29 @@ public class Menu {
             } catch (InputMismatchException e) {
                 scanner.nextLine();
             }
+        }
+    }
+
+    /**
+     * Plays Santa's turn: repeats action choices until the player ends it.
+     */
+    public void playTurn() {
+        SantaTimer timer = new SantaTimer(GameConfig.SANTA_TURN_SECONDS);
+        Thread clock = new Thread(timer);
+        clock.start();
+
+        while (true) {
+            displayActions();
+            int choice = readChoice();
+            if (timer.isTimeUp() || choice == 5) {
+                clock.interrupt();
+                return;
+            }
+            if (choice < 1 || choice > 4) {
+                System.out.println("Choix invalide.");
+                continue;
+            }
+            runAction(choice);
         }
     }
 }
