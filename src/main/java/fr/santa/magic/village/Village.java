@@ -20,6 +20,7 @@ import fr.santa.magic.exception.VillageLimitException;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Random;
 
 /**
  * Holds every building of the village and is the only place that places, moves or removes a character.
@@ -236,6 +237,74 @@ public class Village {
             all.addAll(b.getOccupants());
         }
         return all;
+    }
+
+    /**
+     * Checks for deadly encounters and clears the sound flags for the next turn.
+     *
+     * @param random the shared random generator
+     */
+    public void checkDeadlyEncounters(Random random) {
+        for (Building building : buildings) {
+            List<Character> occupants = building.getOccupants();
+            boolean hasCreature = false;
+            boolean hasWerewolf = false;
+
+            for (Character occupant : occupants) {
+                if (toRemove.contains(occupant)) {
+                    continue;
+                }
+
+                if (occupant instanceof Creature) {
+                    hasCreature = true;
+                }
+
+                if (occupant instanceof Werewolf) {
+                    hasWerewolf = true;
+                }
+            }
+
+            if (hasCreature) {
+                checkVictims(occupants, hasWerewolf, random);
+            }
+
+            for (Character occupant : occupants) {
+                occupant.resetSound();
+            }
+        }
+    }
+
+    private void checkVictims(List<Character> occupants, boolean hasWerewolf, Random random) {
+        for (Character occupant : occupants) {
+            if (!(occupant instanceof Humanoid) || toRemove.contains(occupant)) {
+                continue;
+            }
+            int chance = getDevourChance(occupant, hasWerewolf);
+
+            if (random.nextInt(100) < chance) {
+                markDead(occupant);
+                for (Character witness : occupants) {
+                    if (witness instanceof Humanoid && !toRemove.contains(witness)) {
+                        witness.decreaseChristmasMagic(GameConfig.WITNESS_MAGIC_LOSS);
+                    }
+                }
+            }
+        }
+    }
+
+    private int getDevourChance(Character character, boolean hasWerewolf) {
+        int chance = GameConfig.DEVOUR_CHANCE_OTHER;
+
+        if (!character.isActive()) {
+            chance = GameConfig.DEVOUR_CHANCE_RESTING;
+        } else if (character.hasMadeSoundThisTurn()) {
+            chance = GameConfig.DEVOUR_CHANCE_NOISY;
+        }
+        if (hasWerewolf) {
+            chance += GameConfig.WEREWOLF_DEVOUR_BONUS;
+        }
+
+        return chance;
     }
 
     /**

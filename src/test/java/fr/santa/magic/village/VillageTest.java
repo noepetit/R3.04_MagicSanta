@@ -9,6 +9,7 @@ import fr.santa.magic.character.humanoid.Prank;
 import fr.santa.magic.character.humanoid.PranksterState;
 import fr.santa.magic.character.humanoid.Sprite;
 import fr.santa.magic.character.werewolf.Colony;
+import fr.santa.magic.character.werewolf.Werewolf;
 import fr.santa.magic.config.GameConfig;
 import fr.santa.magic.exception.BuildingFullException;
 import org.junit.jupiter.api.Test;
@@ -240,5 +241,36 @@ public class VillageTest {
         }
         village.removeDeadCharacters();
         assertNull(village.findBuildingOf(snowman));
+    }
+
+    @Test
+    void restingHumanoidIsDevouredAndWitnessLosesMagic() throws Exception {
+        Village village = newVillage();
+
+        Building building = new Building(50, 10, false) {
+        };
+        village.addBuilding(building);
+
+        Sprite victim = new Sprite("Victim", Sex.MALE, 20);
+        Sprite witness = new Sprite("Witness", Sex.MALE, 20);
+        Werewolf wolf = new Werewolf("Alan", Sex.MALE, 30);
+
+        village.register(victim, building);
+        village.register(witness, building);
+        village.register(wolf, building);
+
+        victim.rest();
+        witness.makeSound();
+        int magicBefore = witness.getChristmasMagic();
+
+        village.checkDeadlyEncounters(new Random(42));
+        village.removeDeadCharacters();
+
+        assertNull(village.findBuildingOf(victim));
+        assertSame(building, village.findBuildingOf(witness));
+        assertEquals(
+                Math.max(GameConfig.MIN_STAT, magicBefore - GameConfig.WITNESS_MAGIC_LOSS),
+                witness.getChristmasMagic());
+        assertFalse(witness.hasMadeSoundThisTurn());
     }
 }

@@ -52,13 +52,6 @@ public class Werewolf extends Creature implements Fantastic, Listener<Howl> {
         this.rank = rank;
         decreaseChristmasMagic(getChristmasMagic() - GameConfig.NEWBORN_MAGIC);
     }
-
-
-    @Override
-    public void makeSound() {
-
-    }
-
     
     public AgeCategory getAgeCategory() {
         int age = getAge();

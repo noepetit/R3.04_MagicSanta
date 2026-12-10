@@ -19,10 +19,6 @@ public class Visitor extends Humanoid implements Playful {
         super.increaseChristmasMagic(amount * 2);
     }
 
-    @Override
-    public void makeSound() {
-
-    }
 
     @Override
     public boolean haveFun() {

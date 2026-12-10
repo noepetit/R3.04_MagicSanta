@@ -36,10 +36,6 @@ public class Snowman extends Creature implements Fantastic {
     }
 
     @Override
-    public void makeSound() {
-    }
-
-    @Override
     public boolean beFantastic() {
         return false;
     }
