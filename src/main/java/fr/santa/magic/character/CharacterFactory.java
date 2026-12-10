@@ -1,6 +1,7 @@
 package fr.santa.magic.character;
 
 import fr.santa.magic.character.creature.Reindeer;
+import fr.santa.magic.character.Character;
 import fr.santa.magic.character.creature.Snowman;
 import fr.santa.magic.character.creature.Spirit;
 import fr.santa.magic.character.humanoid.Elf;
