@@ -19,7 +19,7 @@ public final class GameConfig {
     public static final int HOURS_PER_TURN = 6;
     public static final int HOURS_PER_DAY = 24;
     public static final int DAYS_PER_YEAR = 8;
-    public static final int MATING_DAYS = 2;
+    public static final int MATING_HOURS = 6;
 
     public static final int ADULT_AGE = 18;
     public static final int OLD_AGE = 65;
@@ -89,4 +89,8 @@ public final class GameConfig {
 
     public static final int WIN_PERCENT = 150;
     public static final int LOSE_PERCENT = 40;
+
+    public static final int RANDOM_EVENT_CHANCE = 20;
+    public static final int STATE_CHANGE_AMPLITUDE = 10;
+    public static final int RESTOCK_QUANTITY = 5;
 }

@@ -90,18 +90,12 @@ public class Colony {
     }
 
     /**
-     * Ages werewolves and finds which ones turn into humans this turn.
-     *
-     * @return the werewolves to remove from the village
+     * Finds which werewolves turn into humans this turn.
      */
     public List<Werewolf> updateWerewolves() {
         List<Werewolf> transformed = new ArrayList<>();
 
         for (Werewolf wolf : werewolves) {
-            if (random.nextInt(100) < GameConfig.AGING_CHANCE) {
-                wolf.growOld();
-            }
-
             if (random.nextInt(100) < getTransformationChance(wolf)) {
                 transformed.add(wolf);
             }

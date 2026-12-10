@@ -2,19 +2,50 @@ package fr.santa.magic.village;
 
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class GameClockTest {
 
-    //Test Horloge
-    @Test
-    public void turnFourIsDayOneHourZero() {
+    private GameClock clockAfter(int turns) {
         GameClock clock = new GameClock();
-        for (int i = 0; i < 4; i++) {
+        for (int i = 0; i < turns; i++) {
             clock.nextTurn();
         }
+        return clock;
+    }
 
-        assertEquals(1, clock.getDays());
-        assertEquals(0, clock.getHours());
+    @Test
+    public void oneYearIsOneDayOfFourTurns() {
+        assertEquals(0, clockAfter(3).getYear());
+
+        GameClock afterOneYear = clockAfter(4);
+        assertEquals(1, afterOneYear.getYear());
+        assertEquals(0, afterOneYear.getHours());
+
+        assertEquals(2, clockAfter(8).getYear());
+    }
+
+    @Test
+    public void newYearStartsEveryFourTurns() {
+        assertFalse(clockAfter(0).isNewYear());
+        assertFalse(clockAfter(3).isNewYear());
+        assertTrue(clockAfter(4).isNewYear());
+        assertFalse(clockAfter(5).isNewYear());
+    }
+
+    @Test
+    public void nightIsFromSixPmToSixAm() {
+        assertTrue(clockAfter(0).isNight());
+        assertFalse(clockAfter(1).isNight());
+        assertFalse(clockAfter(2).isNight());
+        assertTrue(clockAfter(3).isNight());
+    }
+
+    @Test
+    public void matingSeasonIsTrueOnlyForTheFirstTurnOfEachYear() {
+        assertTrue(clockAfter(0).isMatingSeason());
+        assertFalse(clockAfter(1).isMatingSeason());
+        assertFalse(clockAfter(3).isMatingSeason());
+        assertTrue(clockAfter(4).isMatingSeason());
     }
 }

@@ -127,10 +127,7 @@ class PackTest {
         pack.createHierarchy();
 
         GameClock clock = new GameClock();
-
-        for (int i = 0; i < 8; i++) {
-            clock.nextTurn();
-        }
+        clock.nextTurn();
 
         assertFalse(clock.isMatingSeason());
         assertTrue(pack.launchReproduction(new CharacterFactory(new Random(42)), clock, 10)
