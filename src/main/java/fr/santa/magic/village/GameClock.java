@@ -22,8 +22,8 @@ public class GameClock {
         return (turn * GameConfig.HOURS_PER_TURN) / GameConfig.HOURS_PER_DAY;
     }
 
-    public int getYear(){
-        return getDays() / GameConfig.DAYS_PER_YEAR;
+    public int getYear() {
+        return getDays();
     }
 
     public int getDayInAYear(){
@@ -37,6 +37,10 @@ public class GameClock {
 
     public boolean isMatingSeason() {
         return getHours() < GameConfig.MATING_HOURS;
+    }
+
+    public boolean isNewYear() {
+        return turn > 0 && getHours() == 0;
     }
 
     @Override

@@ -15,6 +15,8 @@ import fr.santa.magic.ui.Menu;
 import fr.santa.magic.village.GameClock;
 import fr.santa.magic.village.Santa;
 import fr.santa.magic.village.Village;
+import fr.santa.magic.village.GameOutcome;
+import fr.santa.magic.village.GameStatus;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -30,6 +32,7 @@ public class Simulation {
     private final Santa santa;
     private final Menu menu;
     private final Random random;
+    private GameOutcome outcome;
 
     public Simulation(Village village, Colony colony, GameClock clock, Santa santa, Menu menu, Random random) {
         this.village = village;
@@ -45,7 +48,12 @@ public class Simulation {
      * @return true if the game should continue, false if it is won or lost
      */
     public boolean playTurn() {
+        if (outcome == null) {
+            outcome = new GameOutcome(village.getTotalMagic());
+        }
+        ageEveryone();
         randomizeStates();
+        ageEveryone();
         dirtyAndRestock();
         makeSounds();
         moveSomeCharacters();
@@ -112,7 +120,7 @@ public class Simulation {
             try {
                 village.move(c, from, to);
             } catch (VillageException e) {
-
+                //Le personnage reste sur place
             }
         }
     }
@@ -169,11 +177,28 @@ public class Simulation {
 
     private void santaTurn() {
         santa.resetActions();
+        System.out.println();
+        System.out.println("=== " + clock + " | Magie : " + village.getTotalMagic()
+                + " (victoire à " + outcome.getWinThreshold()
+                + ", défaite à " + outcome.getLoseThreshold() + ") ===");
         menu.playTurn();
     }
 
+    private void ageEveryone() {
+        if (!clock.isNewYear()) {
+            return;
+        }
+        for (Character c : village.getAllCharacters()) {
+            c.growOld();
+        }
+    }
+
     private boolean checkEndOfGame() {
-        // a faire plus tard pour l'issue 50
+        GameStatus status = outcome.evaluate(village.getTotalMagic());
+        if (status != GameStatus.RUNNING) {
+            System.out.println(outcome.message(status));
+            return true;
+        }
         return false;
     }
 }
