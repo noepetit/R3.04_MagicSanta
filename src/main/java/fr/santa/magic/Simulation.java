@@ -38,6 +38,7 @@ public class Simulation {
     private final Random random;
     private final CharacterFactory factory;
     private GameOutcome outcome;
+    private final List<Character> diedOfOldAge = new ArrayList<>();
 
     public Simulation(Village village, Colony colony, GameClock clock, Santa santa, Menu menu, Random random) {
         this.village = village;
@@ -57,6 +58,7 @@ public class Simulation {
         if (outcome == null) {
             outcome = new GameOutcome(village.getTotalMagic());
         }
+        diedOfOldAge.clear();
         ageEveryone();
         randomizeStates();
         dirtyAndRestock();
@@ -217,17 +219,38 @@ public class Simulation {
         menu.playTurn();
     }
 
+    /**
+     * Past OLD_AGE, a character has (age - OLD_AGE) x OLD_AGE_DEATH_STEP % chance to die each year.
+     */
+    private boolean diesOfOldAge(Character c) {
+        int yearsPastOldAge = c.getAge() - GameConfig.OLD_AGE;
+        return yearsPastOldAge > 0 && random.nextInt(100) < yearsPastOldAge * GameConfig.OLD_AGE_DEATH_STEP;
+    }
+
+    /**
+     * Returns the characters who died of old age during the last turn.
+     *
+     * @return the characters who died of old age
+     */
+    public List<Character> getDiedOfOldAge() {
+        return new ArrayList<>(diedOfOldAge);
+    }
+
     private void ageEveryone() {
         if (!clock.isNewYear()) {
             return;
         }
         for (Character c : village.getAllCharacters()) {
             c.growOld();
+            if (diesOfOldAge(c)) {
+                village.markDead(c);
+                diedOfOldAge.add(c);
+            }
         }
     }
 
     private boolean checkEndOfGame() {
-        GameStatus status = outcome.evaluate(village.getTotalMagic());
+        GameStatus status = outcome.evaluate(village.getTotalMagic(), clock.getTurn());
         if (status != GameStatus.RUNNING) {
             System.out.println(outcome.message(status));
             return true;

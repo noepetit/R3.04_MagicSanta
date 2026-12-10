@@ -9,9 +9,9 @@ public class GameOutcomeTest {
     private final GameOutcome outcome = new GameOutcome(100);
 
     @Test
-    public void gameIsWonAtOneHundredFiftyPercent() {
-        assertEquals(GameStatus.WON, outcome.evaluate(150));
-        assertEquals(GameStatus.RUNNING, outcome.evaluate(149));
+    public void gameIsWonAtOneHundredTwentyPercent() {
+        assertEquals(GameStatus.WON, outcome.evaluate(120));
+        assertEquals(GameStatus.RUNNING, outcome.evaluate(119));
     }
 
     @Test
@@ -27,7 +27,7 @@ public class GameOutcomeTest {
 
     @Test
     public void thresholdsFollowTheConfig() {
-        assertEquals(150, outcome.getWinThreshold());
+        assertEquals(120, outcome.getWinThreshold());
         assertEquals(40, outcome.getLoseThreshold());
     }
 
