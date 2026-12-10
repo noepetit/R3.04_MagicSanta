@@ -2,6 +2,8 @@
 
 # MagicSanta
 
+le github : https://github.com/noepetit/R3.04_MagicSanta
+
 MagicSanta est un jeu de simulation réalisé en Java dans le cadre de la ressource **R3.04 — Qualité de développement** en BUT Informatique.
 
 Le joueur incarne le Père Noël. Son objectif est de faire monter la magie totale du village avant Noël. À chaque tour, les habitants effectuent leurs activités, les bâtiments peuvent se salir et les lycanthropes évoluent au sein de leurs meutes. Le joueur peut examiner les bâtiments, les entretenir et déplacer des habitants.
