@@ -2,10 +2,10 @@ package fr.santa.magic.character.werewolf;
 
 import fr.santa.magic.character.Sex;
 import fr.santa.magic.config.GameConfig;
+import fr.santa.magic.util.Sorter;
 
 import java.util.ArrayList;
 import java.util.Collection;
-import java.util.Comparator;
 import java.util.List;
 
 
@@ -88,11 +88,10 @@ public class Pack {
 
 
     /**
-     * Sorts the werewolves by level, picks the alpha couple, and sets the ranks.
+     * Sorts the pack by level and sets its ranks.
      */
     public void createHierarchy() {
-        members.sort(Comparator.comparingInt(Werewolf::getLevel).reversed());
-
+        Sorter.sort(members, WerewolfComparators.BY_LEVEL);
         Werewolf male = findBestAdult(Sex.MALE);
         Werewolf female = findBestAdult(Sex.FEMALE);
         setAlphaCouple(male, female);
@@ -219,15 +218,13 @@ public class Pack {
     }
 
     private Werewolf findBestAdult(Sex sex) {
-        Werewolf best = null;
-
         for (Werewolf wolf : members) {
-            if (wolf.getSex() == sex && wolf.getAgeCategory() == AgeCategory.ADULT && (best == null || wolf.getLevel() > best.getLevel())) {
-                best = wolf;
+            if (wolf.getSex() == sex && wolf.getAgeCategory() == AgeCategory.ADULT) {
+                return wolf;
             }
         }
 
-        return best;
+        return null;
     }
 
     private boolean isInAlphaCouple(Werewolf wolf) {
@@ -253,6 +250,8 @@ public class Pack {
 
     @Override
     public String toString() {
-        return "Pack [members=" + members + ", alpha couple=" + alphaCouple + "]";
+        List<Werewolf> sortedMembers = new ArrayList<>(members);
+        Sorter.sort(sortedMembers, WerewolfComparators.BY_LEVEL);
+        return "Pack [members=" + sortedMembers + ", alpha Couple=" + alphaCouple + "]";
     }
 }
