@@ -39,8 +39,16 @@ public class Werewolf extends Creature implements Fantastic, Listener<Howl> {
         this.rank = Rank.LONE;
     }
 
-    public Werewolf(Sex sex, Rank rank, int strength) {
-        this("Nouveau-ne", sex, 0, strength, DEFAULT_IMPETUOSITY);
+    /**
+     * Creates a newborn werewolf, aged 0 and with {@code NEWBORN_MAGIC} magic.
+     *
+     * @param name the name of the newborn
+     * @param sex the sex of the newborn
+     * @param rank the rank given to the newborn
+     * @param strength the strength of the newborn
+     */
+    public Werewolf(String name, Sex sex, Rank rank, int strength) {
+        this(name, sex, 0, strength, DEFAULT_IMPETUOSITY);
         this.rank = rank;
         decreaseChristmasMagic(getChristmasMagic() - GameConfig.NEWBORN_MAGIC);
     }

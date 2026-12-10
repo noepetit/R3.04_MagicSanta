@@ -23,6 +23,7 @@ public final class GameConfig {
 
     public static final int ADULT_AGE = 18;
     public static final int OLD_AGE = 65;
+    public static final int MAX_START_AGE = 100;
 
     public static final int YOUNG_LEVEL_POINTS = 10;
     public static final int ADULT_LEVEL_POINTS = 20;

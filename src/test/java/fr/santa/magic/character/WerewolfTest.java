@@ -41,7 +41,7 @@ public class WerewolfTest {
 
     @Test
     public void newbornWerewolfStartsWithNewbornMagic() {
-        Werewolf newborn = new Werewolf(Sex.MALE, Rank.GAMMA, 10);
+        Werewolf newborn = new Werewolf("Pup", Sex.MALE, Rank.GAMMA, 10);
 
         assertEquals(0, newborn.getAge());
         assertEquals(GameConfig.NEWBORN_MAGIC, newborn.getChristmasMagic());
