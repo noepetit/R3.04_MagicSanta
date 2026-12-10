@@ -36,7 +36,7 @@ public class GameClock {
     }
 
     public boolean isMatingSeason() {
-        return getDayInAYear() < GameConfig.MATING_DAYS;
+        return getHours() < GameConfig.MATING_HOURS;
     }
 
     @Override
