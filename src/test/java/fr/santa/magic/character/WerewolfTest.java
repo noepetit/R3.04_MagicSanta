@@ -10,9 +10,12 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+/**
+ * Tests the werewolf: level, domination and howls.
+ */
 public class WerewolfTest {
 
-    // Test Age du Lycanthrope
+    // Werewolf age tests
     @Test
     public void werewolfBecomesAdultAt18() {
         Werewolf youngWolf = new Werewolf("Alan", Sex.MALE, 17);

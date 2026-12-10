@@ -10,6 +10,9 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Tests the common behavior of buildings: entry, exit and capacity.
+ */
 public class BuildingTest {
 
     private Sprite newSprite() {

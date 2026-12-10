@@ -17,6 +17,9 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.junit.jupiter.api.Assertions.assertSame;
 
+/**
+ * Tests the needs, the magic and the rest of a character.
+ */
 public class CharacterTest {
 
     private Sprite newSprite() {

@@ -8,6 +8,9 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
+/**
+ * Tests that the storehouse refuses every character.
+ */
 public class StorehouseTest {
     private Sprite newSprite() {
         return new Sprite("Jerry", Sex.MALE, 20);

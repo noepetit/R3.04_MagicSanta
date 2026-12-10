@@ -18,6 +18,9 @@ import java.util.Random;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Tests the placement, moves and deaths of characters in the village.
+ */
 public class VillageTest {
 
     private Sprite newSprite() {

@@ -10,6 +10,9 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Tests the activities that buildings give to their occupants.
+ */
 public class ActivityTest {
 
     @Test

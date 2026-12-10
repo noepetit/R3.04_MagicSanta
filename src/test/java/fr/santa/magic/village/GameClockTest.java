@@ -4,6 +4,9 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Tests the conversion of turns into hours, days and years.
+ */
 public class GameClockTest {
 
     private GameClock clockAfter(int turns) {
