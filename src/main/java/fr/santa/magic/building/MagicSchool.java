@@ -5,6 +5,8 @@ package fr.santa.magic.building;
  */
 public class MagicSchool extends MaintainableBuilding {
     /**
+     * Creates a magic school where the occupants are fantastic.
+     *
      * @param area building area
      * @param capacity maximum number of occupants
      */

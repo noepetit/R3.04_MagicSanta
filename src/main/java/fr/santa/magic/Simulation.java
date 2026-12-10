@@ -40,6 +40,16 @@ public class Simulation {
     private GameOutcome outcome;
     private final List<Character> diedOfOldAge = new ArrayList<>();
 
+    /**
+     * Creates a simulation of the given village.
+     *
+     * @param village the village to play
+     * @param colony the werewolf colony of the village
+     * @param clock the game clock
+     * @param santa Santa, who spends actions each turn
+     * @param menu the menu used for Santa's turn
+     * @param random the shared random generator
+     */
     public Simulation(Village village, Colony colony, GameClock clock, Santa santa, Menu menu, Random random) {
         this.village = village;
         this.colony = colony;
@@ -76,6 +86,9 @@ public class Simulation {
         return !gameOver;
     }
 
+    /**
+     * Randomly changes the hunger and the fatigue of some characters.
+     */
     private void randomizeStates() {
         for (Character c : village.getAllCharacters()) {
             if (random.nextInt(100) < GameConfig.RANDOM_EVENT_CHANCE) {
@@ -87,10 +100,18 @@ public class Simulation {
         }
     }
 
+    /**
+     * Returns a random change between {@code -STATE_CHANGE_AMPLITUDE} and {@code STATE_CHANGE_AMPLITUDE}.
+     *
+     * @return the random change
+     */
     private int randomSwing() {
         return random.nextInt(2 * GameConfig.STATE_CHANGE_AMPLITUDE + 1) - GameConfig.STATE_CHANGE_AMPLITUDE;
     }
 
+    /**
+     * Randomly makes buildings dirtier and restocks the storehouses.
+     */
     private void dirtyAndRestock() {
         for (Building b : village.getBuildings()) {
             if (b instanceof Maintainable m && random.nextInt(100) < m.getDirtChance()) {
@@ -103,6 +124,9 @@ public class Simulation {
         }
     }
 
+    /**
+     * Randomly makes some characters make a sound.
+     */
     private void makeSounds() {
         for (Character c : village.getAllCharacters()) {
             if (random.nextInt(100) < GameConfig.RANDOM_EVENT_CHANCE) {
@@ -111,6 +135,9 @@ public class Simulation {
         }
     }
 
+    /**
+     * Randomly moves some characters to another building.
+     */
     private void moveSomeCharacters() {
         List<Building> buildings = village.getBuildings();
         if (buildings.size() < 2) {
@@ -128,27 +155,41 @@ public class Simulation {
             try {
                 village.move(c, from, to);
             } catch (VillageException e) {
-                //Le personnage reste sur place
+                // the character stays where it is
             }
         }
     }
 
+    /**
+     * Makes every building run its activities.
+     */
     private void runActivities() {
         for (Building b : village.getBuildings()) {
             b.performActivities();
         }
     }
 
+    /**
+     * Ends the turn of every character.
+     */
     private void endTurnForCharacters() {
         for (Character c : village.getAllCharacters()) {
             village.endOfTurn(c);
         }
     }
 
+    /**
+     * Resolves the deadly encounters between creatures and humanoids.
+     */
     private void handleFuneralEncounters(){
         village.checkDeadlyEncounters(random);
     }
 
+    /**
+     * Makes some members of a pack try to dominate another member.
+     *
+     * @param pack the pack
+     */
     private void attemptDominations(Pack pack) {
         List<Werewolf> members = pack.getMembers();
         for (Werewolf attacker : members) {
@@ -159,6 +200,9 @@ public class Simulation {
         }
     }
 
+    /**
+     * Updates the sprites' state and makes the pranksters play a random prank.
+     */
     private void playPranks() {
         for (Character c : village.getAllCharacters()) {
             if (c instanceof Sprite sprite) {
@@ -171,6 +215,11 @@ public class Simulation {
         }
     }
 
+    /**
+     * Makes some members of a pack howl their belonging.
+     *
+     * @param pack the pack
+     */
     private void howlRandomly(Pack pack) {
         for (Werewolf wolf : pack.getMembers()) {
             if (random.nextInt(100) < GameConfig.RANDOM_EVENT_CHANCE) {
@@ -179,6 +228,9 @@ public class Simulation {
         }
     }
 
+    /**
+     * Updates the packs, the ranks, the births and the transformations into humans.
+     */
     private void updateColony() {
         List<Enclosure> enclosures = new ArrayList<>();
         for (Building b : village.getBuildings()) {
@@ -198,7 +250,7 @@ public class Simulation {
         try {
             village.reproduceWerewolves(factory);
         } catch (VillageException e) {
-            // enclos plein : pas de naissance ce tour
+            // enclosure full: no birth this turn
         }
 
         for (Werewolf transformed : colony.updateWerewolves()) {
@@ -206,10 +258,16 @@ public class Simulation {
         }
     }
 
+    /**
+     * Removes the dead characters from the village.
+     */
     private void removeDead() {
         village.removeDeadCharacters();
     }
 
+    /**
+     * Displays the state of the village and lets Santa play.
+     */
     private void santaTurn() {
         santa.resetActions();
         System.out.println();
@@ -220,7 +278,10 @@ public class Simulation {
     }
 
     /**
-     * Past OLD_AGE, a character has (age - OLD_AGE) x OLD_AGE_DEATH_STEP % chance to die each year.
+     * Checks whether a character dies of old age: past {@code OLD_AGE}, it has (age - {@code OLD_AGE}) x {@code OLD_AGE_DEATH_STEP} % chance to die each year.
+     *
+     * @param c the character
+     * @return true if it dies, false otherwise
      */
     private boolean diesOfOldAge(Character c) {
         int yearsPastOldAge = c.getAge() - GameConfig.OLD_AGE;
@@ -236,6 +297,9 @@ public class Simulation {
         return new ArrayList<>(diedOfOldAge);
     }
 
+    /**
+     * Makes everyone one year older at each new year, and some old characters die.
+     */
     private void ageEveryone() {
         if (!clock.isNewYear()) {
             return;
@@ -249,6 +313,11 @@ public class Simulation {
         }
     }
 
+    /**
+     * Checks whether the game is won or lost and displays the result.
+     *
+     * @return true if the game is over, false otherwise
+     */
     private boolean checkEndOfGame() {
         GameStatus status = outcome.evaluate(village.getTotalMagic(), clock.getTurn());
         if (status != GameStatus.RUNNING) {

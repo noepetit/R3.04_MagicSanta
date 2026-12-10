@@ -8,6 +8,9 @@ import java.util.List;
  */
 public final class Sorter {
 
+    /**
+     * Prevents instantiation of this utility class.
+     */
     private Sorter() {
     }
 

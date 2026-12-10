@@ -18,7 +18,15 @@ import java.util.List;
 import java.util.Random;
 import java.util.Scanner;
 
+/**
+ * Starts the game in the console.
+ */
 public class Main {
+    /**
+     * Builds the village and plays turns until the game is won or lost.
+     *
+     * @param args unused
+     */
     public static void main(String[] args) {
         Random random = new Random();
         GameClock clock = new GameClock();
@@ -32,10 +40,17 @@ public class Main {
         setUpStartingVillage(village, clockTower, random);
 
         while (simulation.playTurn()) {
-            // la partie continue jusqu'à victoire ou défaite
+            // the game goes on until it is won or lost
         }
     }
 
+    /**
+     * Adds the starting buildings, the first two werewolves and random characters to the village.
+     *
+     * @param village the village to fill
+     * @param clockTower the clock tower of the village
+     * @param random the shared random generator
+     */
     static void setUpStartingVillage(Village village, ClockTower clockTower, Random random) {
         try {
             Storehouse storehouse = new Storehouse(15, 1);
@@ -70,13 +85,20 @@ public class Main {
         }
     }
 
+    /**
+     * Places a character in the first building that accepts it.
+     *
+     * @param village the village
+     * @param c the character to place
+     * @param homes the buildings to try, in order
+     */
     private static void placeSomewhere(Village village, Character c, List<Building> homes) {
         for (Building b : homes) {
             try {
                 village.register(c, b);
                 return;
             } catch (VillageException e) {
-                // bâtiment plein ou interdit : on essaie le suivant
+                // building full or forbidden: try the next one
             }
         }
     }

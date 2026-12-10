@@ -23,14 +23,32 @@ public class Pack {
     private int lastLitterYear = -1;
 
     
+    /**
+     * Returns the members of the pack.
+     *
+     * @return a read-only copy of the members
+     */
     public List<Werewolf> getMembers() {
         return List.copyOf(members);
     }
 
+    /**
+     * Returns the alpha couple of the pack.
+     *
+     * @return the alpha couple, or null if there is none
+     */
     public AlphaCouple getAlphaCouple() {
         return alphaCouple;
     }
 
+    /**
+     * Makes the alpha couple give birth to a litter, at most once a year during the mating season.
+     *
+     * @param factory the factory that creates the newborns
+     * @param clock the game clock
+     * @param freePlaces the free places left in the enclosure
+     * @return the newborns added to the pack, or an empty list if there is no litter
+     */
     public List<Werewolf> launchReproduction(CharacterFactory factory, GameClock clock, int freePlaces) {
         if (!clock.isMatingSeason() || lastLitterYear == clock.getYear() || alphaCouple == null || freePlaces < GameConfig.MIN_LITTER) {
             return List.of();
@@ -197,6 +215,12 @@ public class Pack {
         }
     }
 
+    /**
+     * Checks whether another member has the same sex and rank as the given werewolf.
+     *
+     * @param wolf the werewolf to compare
+     * @return true if such a member exists, false otherwise
+     */
     private boolean hasAnotherMemberWithSameSexAndRank(Werewolf wolf) {
         for (Werewolf other : members) {
             if (other != wolf && other.getSex() == wolf.getSex() && other.getRank() == wolf.getRank()) {
@@ -206,6 +230,12 @@ public class Pack {
         return false;
     }
 
+    /**
+     * Checks that a werewolf can become the alpha male.
+     *
+     * @param male the candidate, or null
+     * @throws IllegalArgumentException if the candidate is not an adult male of the pack
+     */
     private void checkAlphaMale(Werewolf male) {
         if (male == null) {
             return;
@@ -216,6 +246,12 @@ public class Pack {
         }
     }
 
+    /**
+     * Gives a new rank to the former alphas that are replaced.
+     *
+     * @param male the new alpha male
+     * @param female the new alpha female
+     */
     private void updateFormerAlphas(Werewolf male, Werewolf female) {
         Werewolf oldMale = alphaCouple.getMale();
         Werewolf oldFemale = alphaCouple.getFemale();
@@ -235,6 +271,12 @@ public class Pack {
         }
     }
 
+    /**
+     * Finds the first adult of the given sex in the member list.
+     *
+     * @param sex the sex wanted
+     * @return the adult found, or null if there is none
+     */
     private Werewolf findBestAdult(Sex sex) {
         for (Werewolf wolf : members) {
             if (wolf.getSex() == sex && wolf.getAgeCategory() == AgeCategory.ADULT) {
@@ -245,10 +287,22 @@ public class Pack {
         return null;
     }
 
+    /**
+     * Checks whether a werewolf belongs to the alpha couple.
+     *
+     * @param wolf the werewolf to check
+     * @return true if it is one of the alphas, false otherwise
+     */
     private boolean isInAlphaCouple(Werewolf wolf) {
         return alphaCouple != null && (wolf == alphaCouple.getMale() || wolf == alphaCouple.getFemale());
     }
 
+    /**
+     * Sets the alpha couple and gives the {@code ALPHA} rank to its members.
+     *
+     * @param male the alpha male, or null
+     * @param female the alpha female, or null
+     */
     private void setAlphaCouple(Werewolf male, Werewolf female) {
         if (male == null && female == null) {
             alphaCouple = null;

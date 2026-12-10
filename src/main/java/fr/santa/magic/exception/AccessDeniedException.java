@@ -5,6 +5,8 @@ package fr.santa.magic.exception;
  */
 public class AccessDeniedException extends VillageException{
     /**
+     * Creates the exception with the given message.
+     *
      * @param message description of the error
      */
     public AccessDeniedException(String message){

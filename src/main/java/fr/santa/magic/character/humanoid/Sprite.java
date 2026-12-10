@@ -126,6 +126,4 @@ public class Sprite extends Humanoid implements Playful, Fantastic, Worker {
     public boolean work() {
         return this.performActivity(GameConfig.WORK_MAGIC_GAIN, GameConfig.WORK_FATIGUE_COST);
     }
-
-    // java doc généré à l'aide de l'intelligence artificiel.
 }

@@ -7,6 +7,8 @@ import java.util.List;
  */
 public class Confectionery extends MaintainableBuilding {
     /**
+     * Creates a confectionery with no storehouse.
+     *
      * @param area building area
      * @param capacity maximum number of occupants
      */

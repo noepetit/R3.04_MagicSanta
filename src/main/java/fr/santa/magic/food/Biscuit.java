@@ -4,6 +4,9 @@ import fr.santa.magic.config.GameConfig;
 
 /** Represents a biscuit, a light solid snack. */
 public class Biscuit extends Food {
+    /**
+     * Creates a portion of biscuit.
+     */
     public Biscuit() {
         super(FoodType.SOLID, GameConfig.BISCUIT_NUTRITION);
     }

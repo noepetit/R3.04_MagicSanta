@@ -36,6 +36,8 @@ public class Village {
     private final List<Character> toRemove = new ArrayList<>();
 
     /**
+     * Creates an empty village.
+     *
      * @param maxArea maximum total area allowed for all buildings
      * @param maxCapacity maximum total capacity allowed for all buildings
      * @param colony werewolf colony of the village
@@ -70,6 +72,11 @@ public class Village {
         buildings.add(b);
     }
 
+    /**
+     * Returns the total area of the buildings.
+     *
+     * @return the total area
+     */
     private int totalArea() {
         int total = 0;
         for (Building b : buildings) {
@@ -78,6 +85,11 @@ public class Village {
         return total;
     }
 
+    /**
+     * Returns the total capacity of the buildings.
+     *
+     * @return the total capacity
+     */
     private int totalCapacity() {
         int total = 0;
         for (Building b : buildings) {
@@ -86,6 +98,12 @@ public class Village {
         return total;
     }
 
+    /**
+     * Checks whether the village has a building of the given type.
+     *
+     * @param type the building class
+     * @return true if such a building exists, false otherwise
+     */
     private boolean hasBuildingOfType(Class<?> type) {
         for (Building b : buildings) {
             if (type.isInstance(b)) {
@@ -170,6 +188,12 @@ public class Village {
         from.release(c);
     }
 
+    /**
+     * Checks whether a character may ignore the entry rules: a lone werewolf of high enough level, at night.
+     *
+     * @param c the character
+     * @return true if it has the night pass, false otherwise
+     */
     private boolean hasNightPass(Character c) {
         return clock.isNight()
                 && c instanceof Werewolf wolf
@@ -178,6 +202,8 @@ public class Village {
     }
 
     /**
+     * Finds the building of a character.
+     *
      * @param c character to locate
      * @return the building that currently holds the character, or null if none does
      */
@@ -191,6 +217,8 @@ public class Village {
     }
 
     /**
+     * Returns the number of characters in the village.
+     *
      * @return total number of characters currently in the village
      */
     public int getCharacterCount() {
@@ -202,6 +230,8 @@ public class Village {
     }
 
     /**
+     * Describes every character of the village.
+     *
      * @return every character in the village, one per line, with their building
      */
     public String displayAllCharacters() {
@@ -215,6 +245,8 @@ public class Village {
     }
 
     /**
+     * Returns the total Christmas magic of the village.
+     *
      * @return total Christmas magic of the village, read from the clock tower
      */
     public int getTotalMagic() {
@@ -222,6 +254,8 @@ public class Village {
     }
 
     /**
+     * Returns the buildings of the village.
+     *
      * @return every building of the village
      */
     public List<Building> getBuildings() {
@@ -229,6 +263,8 @@ public class Village {
     }
 
     /**
+     * Returns the characters of the village.
+     *
      * @return every character currently in the village
      */
     public List<Character> getAllCharacters() {
@@ -274,6 +310,13 @@ public class Village {
         }
     }
 
+    /**
+     * Makes each humanoid of a building risk being devoured; the humanoid witnesses lose magic.
+     *
+     * @param occupants the occupants of the building
+     * @param hasWerewolf true if a werewolf is in the building
+     * @param random the shared random generator
+     */
     private void checkVictims(List<Character> occupants, boolean hasWerewolf, Random random) {
         for (Character occupant : occupants) {
             if (!(occupant instanceof Humanoid) || toRemove.contains(occupant)) {
@@ -292,6 +335,13 @@ public class Village {
         }
     }
 
+    /**
+     * Returns the chance that a humanoid is devoured, depending on its state and on the presence of a werewolf.
+     *
+     * @param character the humanoid at risk
+     * @param hasWerewolf true if a werewolf is in the building
+     * @return the chance, out of 100
+     */
     private int getDevourChance(Character character, boolean hasWerewolf) {
         int chance = GameConfig.DEVOUR_CHANCE_OTHER;
 

@@ -46,6 +46,8 @@ public abstract class Building {
     }
 
     /**
+     * Returns the building area.
+     *
      * @return building area
      */
     public int getArea() {
@@ -53,6 +55,8 @@ public abstract class Building {
     }
 
     /**
+     * Checks whether the building is closed.
+     *
      * @return true if the building is closed, false if it is open-air
      */
     public boolean isClosed() {
@@ -60,6 +64,8 @@ public abstract class Building {
     }
 
     /**
+     * Returns the cleanliness of the building.
+     *
      * @return current cleanliness of the building
      */
     public Cleanliness getCleanliness() {
@@ -77,6 +83,8 @@ public abstract class Building {
     }
 
     /**
+     * Returns the capacity of the building.
+     *
      * @return maximum number of occupants
      */
     public int getCapacity() {
@@ -84,6 +92,8 @@ public abstract class Building {
     }
 
     /**
+     * Returns the number of occupants.
+     *
      * @return current number of occupants
      */
     public int getOccupantCount() {
@@ -91,6 +101,8 @@ public abstract class Building {
     }
 
     /**
+     * Returns the occupants of the building.
+     *
      * @return unmodifiable copy of the current occupants
      */
     public List<Character> getOccupants() {
@@ -146,6 +158,8 @@ public abstract class Building {
     }
 
     /**
+     * Returns the activities of the building.
+     *
      * @return a read-only copy of the activities of this building
      */
     public List<Activity> getActivities() {
@@ -207,6 +221,8 @@ public abstract class Building {
     }
 
     /**
+     * Returns an iterator over the occupants.
+     *
      * @return an iterator over this building's occupants, safe to remove from while iterating
      */
     public Iterator<Character> occupantIterator() {

@@ -14,6 +14,8 @@ public class ClockTower extends Building implements Listener<MagicChange> {
     private int totalMagic;
 
     /**
+     * Creates a clock tower that tracks no character yet.
+     *
      * @param area building area
      * @param capacity maximum number of occupants
      * @param clock clock used to read the time
@@ -56,6 +58,8 @@ public class ClockTower extends Building implements Listener<MagicChange> {
     }
 
     /**
+     * Returns the total Christmas magic of the tracked characters.
+     *
      * @return current total of Christmas magic across tracked characters
      */
     public int getTotalMagic() {
@@ -63,6 +67,8 @@ public class ClockTower extends Building implements Listener<MagicChange> {
     }
 
     /**
+     * Returns the current time.
+     *
      * @return current time, read from the clock
      */
     public String getTime() {

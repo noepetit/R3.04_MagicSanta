@@ -8,15 +8,31 @@ public abstract sealed class Howl permits BelongingHowl, DominationHowl, Submiss
     private final Werewolf emitter;
     private final boolean response;
 
+    /**
+     * Creates a howl.
+     *
+     * @param emitter the werewolf that howls
+     * @param response true if this howl answers another howl, false otherwise
+     */
     protected Howl(Werewolf emitter, boolean response) {
         this.emitter = emitter;
         this.response = response;
     }
 
+    /**
+     * Returns the werewolf that howled.
+     *
+     * @return the emitter of the howl
+     */
     public Werewolf getEmitter() {
         return emitter;
     }
 
+    /**
+     * Checks whether this howl answers another howl.
+     *
+     * @return true if it is a response, false otherwise
+     */
     public boolean isResponse() {
         return response;
     }

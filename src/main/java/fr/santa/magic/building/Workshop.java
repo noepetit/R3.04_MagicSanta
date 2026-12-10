@@ -8,6 +8,8 @@ import fr.santa.magic.character.Character;
  */
 public class Workshop extends MaintainableBuilding {
     /**
+     * Creates a workshop.
+     *
      * @param area building area
      * @param capacity maximum number of occupants
      */
