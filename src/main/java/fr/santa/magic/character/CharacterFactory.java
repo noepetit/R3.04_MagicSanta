@@ -13,6 +13,8 @@ import fr.santa.magic.character.werewolf.Werewolf;
 import fr.santa.magic.config.GameConfig;
 
 import java.util.Random;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Creates every character of the village with the shared {@code Random}.
@@ -85,5 +87,23 @@ public class CharacterFactory {
     public Werewolf createNewborn(Sex sex, Rank rank) {
         int strength = random.nextInt(GameConfig.MAX_STRENGTH - GameConfig.MIN_STRENGTH + 1) + GameConfig.MIN_STRENGTH;
         return new Werewolf(nextName(CharacterKind.WEREWOLF), sex, rank, strength);
+    }
+
+    /**
+     * Creates a litter of newborn werewolves.
+     *
+     * @param rank the rank given to the newborns
+     * @return the newborn werewolves
+     */
+    public List<Werewolf> createLitter(Rank rank) {
+        int size = random.nextInt(GameConfig.MIN_LITTER, GameConfig.MAX_LITTER + 1);
+        List<Werewolf> newborns = new ArrayList<>();
+
+        for (int i = 0; i < size; i++) {
+            Sex sex = random.nextBoolean() ? Sex.MALE : Sex.FEMALE;
+            newborns.add(createNewborn(sex, rank));
+        }
+
+        return newborns;
     }
 }

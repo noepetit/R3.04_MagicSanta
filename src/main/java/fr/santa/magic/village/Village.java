@@ -9,6 +9,8 @@ import fr.santa.magic.character.humanoid.Prank;
 import fr.santa.magic.character.humanoid.Sprite;
 import fr.santa.magic.character.werewolf.Colony;
 import fr.santa.magic.character.werewolf.Werewolf;
+import fr.santa.magic.character.CharacterFactory;
+import fr.santa.magic.character.werewolf.Pack;
 import fr.santa.magic.config.GameConfig;
 import fr.santa.magic.exception.AccessDeniedException;
 import fr.santa.magic.exception.BuildingFullException;
@@ -105,6 +107,27 @@ public class Village {
 
         if (c instanceof Werewolf wolf) {
             colony.register(wolf);
+        }
+    }
+
+    /**
+     * Checks each pack for newborns and registers them in its enclosure.
+     *
+     * @param factory the factory used to create the newborns
+     * @throws BuildingFullException if the enclosure is full during registration
+     * @throws AccessDeniedException if a newborn cannot enter the enclosure
+     */
+    public void reproduceWerewolves(CharacterFactory factory)
+            throws BuildingFullException, AccessDeniedException {
+        for (Building building : buildings) {
+            if (building instanceof Enclosure enclosure && enclosure.getPack() != null) {
+                Pack pack = enclosure.getPack();
+                int freePlaces = enclosure.getCapacity() - enclosure.getOccupantCount();
+
+                for (Werewolf newborn : pack.launchReproduction(factory, clock, freePlaces)) {
+                    register(newborn, enclosure);
+                }
+            }
         }
     }
 

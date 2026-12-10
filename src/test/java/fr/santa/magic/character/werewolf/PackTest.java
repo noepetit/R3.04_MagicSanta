@@ -1,6 +1,9 @@
 package fr.santa.magic.character.werewolf;
 
 import fr.santa.magic.character.Sex;
+import fr.santa.magic.character.CharacterFactory;
+import fr.santa.magic.config.GameConfig;
+import fr.santa.magic.village.GameClock;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -113,5 +116,63 @@ class PackTest {
         assertFalse(alan.tryToDominate(lou));
         assertEquals(0, alan.getDominationFactor());
         assertEquals(Rank.ALPHA, lou.getRank());
+    }
+
+    @Test
+    void noBirthOutsideMatingSeason() {
+        Pack pack = new Pack();
+        pack.add(List.of(
+                new Werewolf("Alan", Sex.MALE, 30),
+                new Werewolf("Lou", Sex.FEMALE, 30)));
+        pack.createHierarchy();
+
+        GameClock clock = new GameClock();
+
+        for (int i = 0; i < 8; i++) {
+            clock.nextTurn();
+        }
+
+        assertFalse(clock.isMatingSeason());
+        assertTrue(pack.launchReproduction(new CharacterFactory(new Random(42)), clock, 10)
+                .isEmpty());
+    }
+
+    @Test
+    void incompleteCoupleHasNoNewborns() {
+        Pack pack = new Pack();
+        pack.add(new Werewolf("Alan", Sex.MALE, 30));
+        pack.createHierarchy();
+
+        GameClock clock = new GameClock();
+        assertTrue(clock.isMatingSeason());
+        assertTrue(pack.launchReproduction(new CharacterFactory(new Random(42)), clock, 10)
+                .isEmpty());
+    }
+
+    @Test
+    void packHasOnlyOneLitterPerSeason() {
+        Pack pack = new Pack();
+        pack.add(List.of(
+                new Werewolf("Alan", Sex.MALE, 30),
+                new Werewolf("Lou", Sex.FEMALE, 30)));
+        pack.createHierarchy();
+
+        GameClock clock = new GameClock();
+        CharacterFactory factory = new CharacterFactory(new Random(42));
+
+        List<Werewolf> newborns = pack.launchReproduction(factory, clock, 10);
+
+        assertTrue(newborns.size() >= GameConfig.MIN_LITTER);
+        assertTrue(newborns.size() <= GameConfig.MAX_LITTER);
+        assertTrue(pack.getMembers().containsAll(newborns));
+
+        for (Werewolf newborn : newborns) {
+            assertEquals(0, newborn.getAge());
+            assertEquals(GameConfig.NEWBORN_MAGIC, newborn.getChristmasMagic());
+            assertEquals(Rank.BETA, newborn.getRank());
+        }
+
+        clock.nextTurn();
+        assertTrue(pack.launchReproduction(factory, clock, 10).isEmpty());
     }
 }

@@ -3,6 +3,8 @@ package fr.santa.magic.character.werewolf;
 import fr.santa.magic.character.Sex;
 import fr.santa.magic.config.GameConfig;
 import fr.santa.magic.util.Sorter;
+import fr.santa.magic.character.CharacterFactory;
+import fr.santa.magic.village.GameClock;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -18,6 +20,7 @@ public class Pack {
 
     private final List<Werewolf> members = new ArrayList<>();
     private AlphaCouple alphaCouple;
+    private int lastLitterYear = -1;
 
     
     public List<Werewolf> getMembers() {
@@ -26,6 +29,21 @@ public class Pack {
 
     public AlphaCouple getAlphaCouple() {
         return alphaCouple;
+    }
+
+    public List<Werewolf> launchReproduction(CharacterFactory factory, GameClock clock, int freePlaces) {
+        if (!clock.isMatingSeason() || lastLitterYear == clock.getYear() || alphaCouple == null || freePlaces < GameConfig.MIN_LITTER) {
+            return List.of();
+        }
+
+        List<Werewolf> newborns = alphaCouple.reproduce(factory);
+        if (newborns.isEmpty() || newborns.size() > freePlaces) {
+            return List.of();
+        }
+
+        add(newborns);
+        lastLitterYear = clock.getYear();
+        return newborns;
     }
 
 
