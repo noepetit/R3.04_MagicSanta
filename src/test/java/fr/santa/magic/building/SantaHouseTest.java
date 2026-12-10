@@ -8,6 +8,9 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
+/**
+ * Tests that Santa's house refuses every character.
+ */
 public class SantaHouseTest {
     private Sprite newSprite() {
         return new Sprite("Jerry", Sex.MALE, 20);

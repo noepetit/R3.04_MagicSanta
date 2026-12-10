@@ -8,6 +8,8 @@ import fr.santa.magic.character.Humanoid;
  */
 public class PostOffice extends MaintainableBuilding {
     /**
+     * Creates a post office.
+     *
      * @param area building area
      * @param capacity maximum number of occupants
      */

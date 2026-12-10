@@ -8,6 +8,11 @@ import fr.santa.magic.village.Village;
 public class DisplayVillageCommand implements SantaCommand {
     private final Village village;
 
+    /**
+     * Creates a command that displays the village.
+     *
+     * @param village the village to display
+     */
     public DisplayVillageCommand(Village village) {
         this.village = village;
     }

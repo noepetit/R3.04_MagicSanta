@@ -4,6 +4,9 @@ import fr.santa.magic.config.GameConfig;
 import fr.santa.magic.food.Food;
 import fr.santa.magic.util.EventSource;
 
+/**
+ * Represents a character of the village, with its needs and its Christmas magic.
+ */
 public abstract sealed class Character permits Humanoid, Creature {
 
     private String name;
@@ -16,6 +19,13 @@ public abstract sealed class Character permits Humanoid, Creature {
     private int christmasMagic;
     private final EventSource<MagicChange> magicEvents;
 
+    /**
+     * Creates an active character with the starting hunger, fatigue and magic.
+     *
+     * @param name the name of the character
+     * @param sex the sex of the character
+     * @param age the age of the character
+     */
     public Character(String name, Sex sex, int age) {
         this.name = name;
         this.sex = sex;
@@ -27,60 +37,120 @@ public abstract sealed class Character permits Humanoid, Creature {
         this.magicEvents = new EventSource<>();
     }
 
+    /**
+     * Records that the character made a sound this turn.
+     */
     public void makeSound() {
         madeSoundThisTurn = true;
     }
 
+    /**
+     * Checks whether the character made a sound this turn.
+     *
+     * @return true if it made a sound, false otherwise
+     */
     public boolean hasMadeSoundThisTurn() {
         return madeSoundThisTurn;
     }
 
+    /**
+     * Forgets the sound made this turn.
+     */
     public void resetSound() {
         madeSoundThisTurn = false;
     }
 
+    /**
+     * Returns the name of the character.
+     *
+     * @return the name
+     */
     public String getName() {
         return name;
     }
 
+    /**
+     * Returns the sex of the character.
+     *
+     * @return the sex
+     */
     public Sex getSex() {
         return sex;
     }
 
+    /**
+     * Returns the age of the character.
+     *
+     * @return the age, in years
+     */
     public int getAge() {
         return age;
     }
 
+    /**
+     * Makes the character one year older.
+     */
     public void growOld() {
         age++;
     }
 
+    /**
+     * Returns the food bar, from 0 (starving) to 100 (full).
+     *
+     * @return the food bar
+     */
     public int getFoodBar() {
         return foodBar;
     }
 
+    /**
+     * Returns the fatigue, from 0 (rested) to 100 (exhausted).
+     *
+     * @return the fatigue
+     */
     public int getFatigue() {
         return fatigue;
     }
 
+    /**
+     * Returns the Christmas magic of the character.
+     *
+     * @return the Christmas magic
+     */
     public int getChristmasMagic() {
         return christmasMagic;
     }
 
+    /**
+     * Checks whether the character is active, that is, not at rest.
+     *
+     * @return true if active, false if at rest
+     */
     public boolean isActive() {
         return this.active;
     }
 
+    /**
+     * Fills the food bar with the food, only if the character is active.
+     *
+     * @param food the food eaten
+     */
     public void eat(Food food) {
         if (this.active) {
             increaseOrDecreaseFoodBar(food.getNutritionalValue());
         }
     }
 
+    /**
+     * Puts the character at rest.
+     */
     public void rest() {
         this.active = false;
     }
 
+    /**
+     * Wakes the character up.
+     */
     public void startActivity() {
         this.active = true;
     }
@@ -102,17 +172,28 @@ public abstract sealed class Character permits Humanoid, Creature {
         }
     }
 
+    /**
+     * Increases the Christmas magic, capped at {@code MAX_STAT}.
+     *
+     * @param amount the amount to add
+     */
     public void increaseChristmasMagic(int amount) {
         applyMagicVariation(amount);
     }
 
+    /**
+     * Decreases the Christmas magic, down to {@code MIN_STAT}.
+     *
+     * @param amount the amount to remove
+     */
     public void decreaseChristmasMagic(int amount) {
         applyMagicVariation(-amount);
     }
 
     /**
-     * Applies variation of magic (+ or -), caps it, publishes a MagicChange if delta not 0
-     * @param signedAmount amount signed
+     * Applies a magic variation, caps it and publishes a {@code MagicChange} if the magic changed.
+     *
+     * @param signedAmount the signed amount to add
      */
     private void applyMagicVariation(int signedAmount) {
         int christmasMagicBefore = this.christmasMagic;
@@ -125,19 +206,30 @@ public abstract sealed class Character permits Humanoid, Creature {
         }
     }
 
+    /**
+     * Changes the food bar, kept between {@code MIN_STAT} and {@code MAX_STAT}.
+     *
+     * @param amount the signed amount to add
+     */
     public void increaseOrDecreaseFoodBar(int amount) {
         this.foodBar += amount;
         this.foodBar = Math.clamp(this.foodBar, GameConfig.MIN_STAT, GameConfig.MAX_STAT);
     }
 
+    /**
+     * Changes the fatigue, kept between {@code MIN_STAT} and {@code MAX_STAT}.
+     *
+     * @param amount the signed amount to add
+     */
     public void increaseOrDecreaseFatigue(int amount) {
         this.fatigue += amount;
         this.fatigue = Math.clamp(this.fatigue, GameConfig.MIN_STAT, GameConfig.MAX_STAT);
     }
 
     /**
-     * Give access to the event source to subscribe to magic changes
-     * @return magicEvents The magic events
+     * Returns the event source used to subscribe to magic changes.
+     *
+     * @return the magic event source
      */
     public EventSource<MagicChange> getMagicEvents() {
         return magicEvents;
@@ -145,8 +237,8 @@ public abstract sealed class Character permits Humanoid, Creature {
 
     /**
      * Performs an activity: if the character is active, its Christmas magic and its fatigue both increase.
-     * @param magicGain Magic gain win by activity
-     * @param fatigueCost Fatigue cost by activity
+     * @param magicGain the magic gained by the activity
+     * @param fatigueCost the fatigue added by the activity
      * @return true if the activity took place, false if the character is at rest
      */
     protected boolean performActivity(int magicGain, int fatigueCost) {

@@ -8,6 +8,8 @@ import fr.santa.magic.character.Humanoid;
  */
 public class ToyShop extends MaintainableBuilding {
     /**
+     * Creates a toy shop.
+     *
      * @param area building area
      * @param capacity maximum number of occupants
      */

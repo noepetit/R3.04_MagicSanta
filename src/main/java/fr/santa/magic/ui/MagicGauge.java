@@ -18,6 +18,9 @@ public class MagicGauge extends JComponent {
     private int lose;
     private int win;
 
+    /**
+     * Creates an empty gauge.
+     */
     public MagicGauge() {
         setPreferredSize(new Dimension(560, 64));
         setToolTipText("Magie de Noël totale du village");
@@ -72,6 +75,16 @@ public class MagicGauge extends JComponent {
         g.dispose();
     }
 
+    /**
+     * Draws a vertical mark with its label on the gauge.
+     *
+     * @param g the graphics to draw on
+     * @param x the horizontal position of the mark
+     * @param barY the top of the bar
+     * @param barH the height of the bar
+     * @param label the text under the mark
+     * @param color the color of the mark
+     */
     private void drawMark(Graphics2D g, int x, int barY, int barH, String label, java.awt.Color color) {
         g.setColor(color);
         g.setStroke(new BasicStroke(2f));

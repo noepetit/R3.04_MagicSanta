@@ -18,6 +18,9 @@ import java.util.Scanner;
 
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 
+/**
+ * Tests that the simulation plays turns without error.
+ */
 public class SimulationTest {
 
     @Test

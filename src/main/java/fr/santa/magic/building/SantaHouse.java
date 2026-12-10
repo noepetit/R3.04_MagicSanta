@@ -7,6 +7,8 @@ import fr.santa.magic.character.Character;
  */
 public class SantaHouse extends Building{
     /**
+     * Creates Santa's house.
+     *
      * @param area building area
      * @param capacity maximum number of occupants
      */
@@ -15,6 +17,8 @@ public class SantaHouse extends Building{
     }
 
     /**
+     * Refuses every character.
+     *
      * @param c character who wants to enter
      * @return always false
      */

@@ -8,6 +8,9 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Tests the dirt and the maintenance of buildings.
+ */
 public class MaintainableBuildingTest {
 
     private Workshop dirtyWorkshop() {

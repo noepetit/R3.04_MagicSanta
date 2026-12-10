@@ -9,6 +9,11 @@ import fr.santa.magic.exception.VillageException;
 public class MaintenanceCommand implements SantaCommand {
     private final Maintainable building;
 
+    /**
+     * Creates a command that cleans a building.
+     *
+     * @param building the building to clean
+     */
     public MaintenanceCommand(Maintainable building) {
         this.building = building;
     }

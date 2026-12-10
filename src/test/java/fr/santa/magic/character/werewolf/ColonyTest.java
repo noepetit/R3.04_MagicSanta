@@ -9,6 +9,9 @@ import java.util.Random;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Tests the colony: packs, transfers and transformations.
+ */
 class ColonyTest {
 
     @Test

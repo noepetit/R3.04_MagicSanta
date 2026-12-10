@@ -19,6 +19,11 @@ import java.util.Scanner;
  */
 public class MainGui {
 
+    /**
+     * Starts the game in a window.
+     *
+     * @param args unused
+     */
     public static void main(String[] args) {
         try {
             UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());

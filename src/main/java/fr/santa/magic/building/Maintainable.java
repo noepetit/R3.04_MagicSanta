@@ -9,6 +9,8 @@ import fr.santa.magic.exception.MaintenanceRefusedException;
 public interface Maintainable {
 
     /**
+     * Checks whether the building needs maintenance.
+     *
      * @return {@code true} if the building is dirty and should be cleaned
      */
     boolean needsMaintenance();
@@ -26,6 +28,8 @@ public interface Maintainable {
     void getDirtier();
 
     /**
+     * Returns the chance that the building gets dirtier.
+     *
      * @return the chance, out of 100, that the building gets dirtier during a turn
      */
     int getDirtChance();

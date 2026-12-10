@@ -88,6 +88,8 @@ public class Storehouse extends Building {
     }
 
     /**
+     * Checks whether a kind of food is in stock.
+     *
      * @param kind the kind of food
      * @return {@code true} if at least one unit of this kind is in stock
      */
@@ -96,6 +98,8 @@ public class Storehouse extends Building {
     }
 
     /**
+     * Returns the quantity of a kind of food in stock.
+     *
      * @param kind the kind of food
      * @return the quantity of this kind in stock
      */
@@ -104,6 +108,8 @@ public class Storehouse extends Building {
     }
 
     /**
+     * Returns the limit per kind of food.
+     *
      * @return the maximum quantity stored for each kind of food
      */
     public int getMaxPerFood() {
@@ -128,6 +134,8 @@ public class Storehouse extends Building {
     }
 
     /**
+     * Returns the stock.
+     *
      * @return a read-only copy of the stock, quantity by kind of food
      */
     public Map<FoodKind, Integer> getStock() {

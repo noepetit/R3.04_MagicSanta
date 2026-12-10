@@ -7,6 +7,9 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+/**
+ * Tests the magic school.
+ */
 public class MagicSchoolTest {
 
     private Sprite newSprite() {

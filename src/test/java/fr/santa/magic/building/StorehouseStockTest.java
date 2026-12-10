@@ -10,6 +10,9 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Tests the stock of the storehouse and how characters eat from it.
+ */
 public class StorehouseStockTest {
 
     @Test

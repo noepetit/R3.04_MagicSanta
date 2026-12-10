@@ -11,14 +11,25 @@ import fr.santa.magic.exception.VillageException;
 public class Santa {
     private int actionsLeft;
 
+    /**
+     * Creates Santa with a full action budget.
+     */
     public Santa() {
         resetActions();
     }
 
+    /**
+     * Gives Santa back {@code SANTA_ACTIONS} actions for the new turn.
+     */
     public void resetActions() {
         actionsLeft = GameConfig.SANTA_ACTIONS;
     }
 
+    /**
+     * Returns the number of actions left this turn.
+     *
+     * @return the actions left
+     */
     public int getActionsLeft() {
         return actionsLeft;
     }

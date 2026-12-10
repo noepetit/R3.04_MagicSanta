@@ -42,6 +42,11 @@ public class VillageMap extends JComponent {
     private boolean choosingTarget;
     private Consumer<Building> onClick = b -> { };
 
+    /**
+     * Creates a map of the village that reacts to clicks on buildings.
+     *
+     * @param village the village to draw
+     */
     public VillageMap(Village village) {
         this.village = village;
         setBackground(Theme.SNOW);
@@ -64,10 +69,20 @@ public class VillageMap extends JComponent {
         });
     }
 
+    /**
+     * Sets the action run when a building is clicked.
+     *
+     * @param onClick the action, which receives the clicked building
+     */
     public void setOnClick(Consumer<Building> onClick) {
         this.onClick = onClick;
     }
 
+    /**
+     * Highlights a building and redraws the map.
+     *
+     * @param selected the selected building, or null
+     */
     public void setSelected(Building selected) {
         this.selected = selected;
         repaint();
@@ -83,6 +98,13 @@ public class VillageMap extends JComponent {
         repaint();
     }
 
+    /**
+     * Finds the building drawn at a point.
+     *
+     * @param x the horizontal position
+     * @param y the vertical position
+     * @return the building, or null if there is none
+     */
     private Building buildingAt(int x, int y) {
         for (int i = 0; i < tiles.size(); i++) {
             if (tiles.get(i).contains(x, y)) {
@@ -92,10 +114,22 @@ public class VillageMap extends JComponent {
         return null;
     }
 
+    /**
+     * Returns the width of a building's tile, larger for larger buildings.
+     *
+     * @param b the building
+     * @return the width, in pixels
+     */
     private int tileWidth(Building b) {
         return 150 + b.getArea() * 2;
     }
 
+    /**
+     * Places the tiles in rows that fit the given width.
+     *
+     * @param width the available width
+     * @return the total height needed
+     */
     private int layoutTiles(int width) {
         order.clear();
         tiles.clear();
@@ -135,6 +169,13 @@ public class VillageMap extends JComponent {
         g.dispose();
     }
 
+    /**
+     * Draws the tile of a building.
+     *
+     * @param g the graphics to draw on
+     * @param b the building
+     * @param r the area of the tile
+     */
     private void paintTile(Graphics2D g, Building b, Rectangle r) {
         g.setColor(Theme.PAPER);
         g.fillRoundRect(r.x, r.y, r.width, r.height, 10, 10);
@@ -205,6 +246,14 @@ public class VillageMap extends JComponent {
         }
     }
 
+    /**
+     * Draws the occupants of a building inside its tile.
+     *
+     * @param g the graphics to draw on
+     * @param b the building
+     * @param r the area of the tile
+     * @param pad the inner margin
+     */
     private void paintOccupants(Graphics2D g, Building b, Rectangle r, int pad) {
         List<Character> occupants = b.getOccupants();
         if (occupants.isEmpty()) {
@@ -231,6 +280,11 @@ public class VillageMap extends JComponent {
     /**
      * Draws a character as a disc with its initial: filled when active, hollow when resting,
      * with a gold ring when it is a prankster sprite.
+     *
+     * @param g the graphics to draw on
+     * @param c the character
+     * @param x the left of the disc
+     * @param y the top of the disc
      */
     static void paintPip(Graphics2D g, Character c, int x, int y) {
         Color color = Theme.colorOf(c);
@@ -257,6 +311,14 @@ public class VillageMap extends JComponent {
         g.drawString(initial, x + (PIP - fm.stringWidth(initial)) / 2, y + (PIP + fm.getAscent() - fm.getDescent()) / 2);
     }
 
+    /**
+     * Draws the stock of a storehouse inside its tile.
+     *
+     * @param g the graphics to draw on
+     * @param store the storehouse
+     * @param r the area of the tile
+     * @param pad the inner margin
+     */
     private void paintStock(Graphics2D g, Storehouse store, Rectangle r, int pad) {
         g.setFont(Theme.SMALL);
         FoodKind[] kinds = FoodKind.values();

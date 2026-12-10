@@ -8,6 +8,9 @@ import java.util.Random;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Tests the switch between the normal and prankster states of a sprite.
+ */
 public class SpriteStateTest {
 
     private Sprite newSprite() {

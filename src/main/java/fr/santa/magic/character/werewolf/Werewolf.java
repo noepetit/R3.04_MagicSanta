@@ -6,6 +6,9 @@ import fr.santa.magic.character.Creature;
 import fr.santa.magic.character.Sex;
 import fr.santa.magic.config.GameConfig;
 
+/**
+ * Represents a werewolf that lives in a pack, fights for its rank and listens to howls.
+ */
 public class Werewolf extends Creature implements Fantastic, Listener<Howl> {
     private static final int DEFAULT_STRENGTH = 50;
     private static final double DEFAULT_IMPETUOSITY = 0.5;
@@ -18,10 +21,27 @@ public class Werewolf extends Creature implements Fantastic, Listener<Howl> {
     private Pack pack;
     private Colony colony;
 
+    /**
+     * Creates a lone werewolf with the default strength and impetuosity.
+     *
+     * @param name the name of the werewolf
+     * @param sex the sex of the werewolf
+     * @param age the age of the werewolf
+     */
     public Werewolf(String name, Sex sex, int age) {
         this(name, sex, age, DEFAULT_STRENGTH, DEFAULT_IMPETUOSITY);
     }
 
+    /**
+     * Creates a lone werewolf.
+     *
+     * @param name the name of the werewolf
+     * @param sex the sex of the werewolf
+     * @param age the age of the werewolf
+     * @param strength the strength, between {@code MIN_STRENGTH} and {@code MAX_STRENGTH}
+     * @param impetuosity the impetuosity, between {@code MIN_IMPETUOSITY} and {@code MAX_IMPETUOSITY}
+     * @throws IllegalArgumentException if the strength or the impetuosity is out of range
+     */
     public Werewolf(String name, Sex sex, int age, int strength, double impetuosity) {
         super(name, sex, age);
 
@@ -53,6 +73,11 @@ public class Werewolf extends Creature implements Fantastic, Listener<Howl> {
         decreaseChristmasMagic(getChristmasMagic() - GameConfig.NEWBORN_MAGIC);
     }
     
+    /**
+     * Returns the age category of the werewolf.
+     *
+     * @return {@code OLD} from {@code OLD_AGE}, {@code ADULT} from {@code ADULT_AGE}, {@code YOUNG} otherwise
+     */
     public AgeCategory getAgeCategory() {
         int age = getAge();
 
@@ -65,32 +90,65 @@ public class Werewolf extends Creature implements Fantastic, Listener<Howl> {
         return AgeCategory.YOUNG;
     }
 
+    /**
+     * Returns the strength of the werewolf.
+     *
+     * @return the strength
+     */
     public int getStrength() {
         return strength;
     }
 
+    /**
+     * Checks whether the werewolf has no pack.
+     *
+     * @return true if it has no pack, false otherwise
+     */
     public boolean isLone() {
         return pack == null;
     }
 
+    /**
+     * Makes the werewolf leave its pack, if it has one.
+     */
     public void leavePack() {
         if (pack != null) {
             pack.remove(this);
         }
     }
 
+    /**
+     * Returns the pack of the werewolf.
+     *
+     * @return the pack, or null if the werewolf is lone
+     */
     Pack getPack() {
         return pack;
     }
 
+    /**
+     * Sets the pack of the werewolf.
+     *
+     * @param pack the new pack, or null to make it lone
+     */
     void setPack(Pack pack) {
         this.pack = pack;
     }
 
+    /**
+     * Returns the rank of the werewolf.
+     *
+     * @return the rank
+     */
     public Rank getRank() {
         return rank;
     }
 
+    /**
+     * Sets the rank of the werewolf.
+     *
+     * @param rank the new rank
+     */
     void setRank(Rank rank) {
         this.rank = rank;
     }
@@ -178,6 +236,11 @@ public class Werewolf extends Creature implements Fantastic, Listener<Howl> {
         return dominationFactor;
     }
 
+    /**
+     * Returns the level of the werewolf, computed from its strength, age, domination factor and rank.
+     *
+     * @return the level
+     */
     public int getLevel() {
         int agePoints = switch (getAgeCategory()) {
             case YOUNG -> GameConfig.YOUNG_LEVEL_POINTS;
@@ -196,10 +259,20 @@ public class Werewolf extends Creature implements Fantastic, Listener<Howl> {
         return strength + agePoints + dominationPoints + rankPoints;
     }
 
+    /**
+     * Returns the colony of the werewolf.
+     *
+     * @return the colony, or null if the werewolf is not registered
+     */
     Colony getColony() {
         return colony;
     }
 
+    /**
+     * Sets the colony of the werewolf.
+     *
+     * @param colony the new colony, or null to unregister it
+     */
     void setColony(Colony colony) {
         this.colony = colony;
     }

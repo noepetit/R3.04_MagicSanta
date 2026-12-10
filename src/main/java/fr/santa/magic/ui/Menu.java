@@ -27,12 +27,22 @@ public class Menu {
     private final Santa santa;
     private final Village village;
 
+    /**
+     * Creates a console menu.
+     *
+     * @param scanner the scanner that reads the player's choices
+     * @param santa Santa, who runs the commands
+     * @param village the village played
+     */
     public Menu(Scanner scanner, Santa santa, Village village) {
         this.scanner = scanner;
         this.santa = santa;
         this.village = village;
     }
 
+    /**
+     * Displays Santa's actions and the actions left.
+     */
     private void displayActions() {
         System.out.println("1. Examiner un bâtiment (coût 0)");
         System.out.println("2. Afficher le village (coût 0)");
@@ -42,6 +52,11 @@ public class Menu {
         System.out.println("Actions restantes : " + santa.getActionsLeft());
     }
 
+    /**
+     * Builds and runs the command chosen by the player.
+     *
+     * @param choice the number of the chosen action
+     */
     private void runAction(int choice) {
         try {
             SantaCommand cmd = switch (choice) {
@@ -58,6 +73,11 @@ public class Menu {
     }
 
 
+    /**
+     * Asks the player for a character and a destination.
+     *
+     * @return the transfer command
+     */
     private SantaCommand buildTransferCommand() {
         Character character = chooseFromList(village.getAllCharacters());
         Building from = village.findBuildingOf(character);
@@ -65,6 +85,11 @@ public class Menu {
         return new TransferCommand(village, character, from, to);
     }
 
+    /**
+     * Asks the player to choose a maintainable building.
+     *
+     * @return the chosen building
+     */
     private Maintainable chooseMaintainable() {
         List<Maintainable> maintainables = new ArrayList<>();
         for (Building b : village.getBuildings()) {
@@ -75,6 +100,13 @@ public class Menu {
         return chooseFromList(maintainables);
     }
 
+    /**
+     * Displays a numbered list and asks the player to choose an item.
+     *
+     * @param items the items to choose from
+     * @param <T> the type of the items
+     * @return the chosen item
+     */
     private <T> T chooseFromList(List<T> items) {
         for (int i = 0; i < items.size(); i++) {
             System.out.println((i + 1) + ". " + items.get(i));

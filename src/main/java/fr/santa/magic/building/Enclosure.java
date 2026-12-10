@@ -15,20 +15,43 @@ import java.util.List;
 public class Enclosure extends MaintainableBuilding {
     private Pack pack;
 
+    /**
+     * Creates a closed enclosure where the occupants are fantastic.
+     *
+     * @param area the building area
+     * @param capacity the maximum number of occupants
+     */
     public Enclosure(int area, int capacity) {
         super(area, capacity);
         addActivity(new FantasticActivity());
     }
 
+    /**
+     * Creates an enclosure where the occupants are fantastic.
+     *
+     * @param area the building area
+     * @param capacity the maximum number of occupants
+     * @param closed true for a closed enclosure, false for an open-air one
+     */
     public Enclosure(int area, int capacity, boolean closed) {
         super(area, capacity, closed);
         addActivity(new FantasticActivity());
     }
 
+    /**
+     * Returns the pack living in the enclosure.
+     *
+     * @return the pack, or null if there is none
+     */
     public Pack getPack() {
         return this.pack;
     }
 
+    /**
+     * Sets the pack living in the enclosure.
+     *
+     * @param pack the pack, or null to free the enclosure
+     */
     public void setPack(Pack pack) {
         this.pack = pack;
     }

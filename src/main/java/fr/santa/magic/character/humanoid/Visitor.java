@@ -6,13 +6,25 @@ import fr.santa.magic.character.Humanoid;
 import fr.santa.magic.character.Sex;
 import fr.santa.magic.config.GameConfig;
 
+/**
+ * Represents a visiting child, who has fun and gains twice as much magic.
+ */
 public class Visitor extends Humanoid implements Playful {
+    /**
+     * Creates a visitor.
+     *
+     * @param name the name of the visitor
+     * @param sex the sex of the visitor
+     * @param age the age of the visitor
+     */
     public Visitor(String name, Sex sex, int age) {
         super(name, sex, age);
     }
 
     /**
-     * double any magic gain received by a visitor.
+     * Doubles any magic gain received by a visitor.
+     *
+     * @param amount the magic gain before doubling
      */
     @Override
     public void increaseChristmasMagic(int amount) {

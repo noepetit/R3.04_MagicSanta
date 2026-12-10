@@ -23,14 +23,25 @@ public class Snowman extends Creature implements Fantastic {
         this.turnsIndoors = 0;
     }
 
+    /**
+     * Counts one more consecutive turn spent indoors.
+     */
     public void spendTurnIndoors() {
         this.turnsIndoors += 1;
     }
 
+    /**
+     * Resets the count of consecutive turns spent indoors.
+     */
     public void spendTurnOutdoors() {
         this.turnsIndoors = 0;
     }
 
+    /**
+     * Checks whether the snowman has melted.
+     *
+     * @return true if it spent at least {@code SNOWMAN_MAX_TURNS_INDOORS} turns indoors, false otherwise
+     */
     public boolean isMelted() {
         return this.turnsIndoors >= GameConfig.SNOWMAN_MAX_TURNS_INDOORS;
     }

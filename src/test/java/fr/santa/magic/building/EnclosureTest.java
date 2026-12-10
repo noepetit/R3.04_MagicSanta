@@ -10,6 +10,9 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Tests the entry rules of the enclosure.
+ */
 public class EnclosureTest {
 
     private Reindeer newReindeer() {

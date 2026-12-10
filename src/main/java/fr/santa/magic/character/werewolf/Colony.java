@@ -68,6 +68,11 @@ public class Colony {
         wolf.setColony(null);
     }
 
+    /**
+     * Returns the packs of the colony.
+     *
+     * @return a read-only copy of the packs
+     */
     public List<Pack> getPacks() {
         return List.copyOf(packEnclosures.keySet());
     }
@@ -91,6 +96,8 @@ public class Colony {
 
     /**
      * Finds which werewolves turn into humans this turn.
+     *
+     * @return the werewolves that turn into humans
      */
     public List<Werewolf> updateWerewolves() {
         List<Werewolf> transformed = new ArrayList<>();
@@ -104,6 +111,12 @@ public class Colony {
         return transformed;
     }
 
+    /**
+     * Returns the chance that a werewolf turns into a human; the higher its level, the lower the chance.
+     *
+     * @param wolf the werewolf
+     * @return the chance, out of 100, never below {@code MIN_TRANSFORMATION_CHANCE}
+     */
     private int getTransformationChance(Werewolf wolf) {
         int level = Math.max(0, wolf.getLevel());
         int chance = GameConfig.MAX_TRANSFORMATION_CHANCE - level / GameConfig.LEVELS_PER_TRANSFORMATION_POINT;
@@ -152,6 +165,13 @@ public class Colony {
         }
     }
 
+    /**
+     * Finds a lone werewolf of the colony with the given sex in an enclosure.
+     *
+     * @param enclosure the enclosure to search
+     * @param sex the sex wanted
+     * @return the first matching werewolf, or null if there is none
+     */
     private Werewolf findLoneWerewolf(Enclosure enclosure, Sex sex) {
         for (Character occupant : enclosure.getOccupants()) {
             if (occupant instanceof Werewolf wolf
@@ -205,14 +225,29 @@ public class Colony {
         return result.toString();
     }
 
+    /**
+     * Returns the event source used to send howls to the werewolves.
+     *
+     * @return the howl event source
+     */
     public EventSource<Howl> getHowls() {
         return howls;
     }
 
+    /**
+     * Checks whether an old werewolf hears a howl this time.
+     *
+     * @return false with a {@code OLD_DEAFNESS_CHANCE} chance, true otherwise
+     */
     boolean oldWerewolfCanHear() {
         return random.nextInt(100) >= GameConfig.OLD_DEAFNESS_CHANCE;
     }
 
+    /**
+     * Removes an empty pack and frees its enclosure.
+     *
+     * @param pack the empty pack
+     */
     void removeEmptyPack(Pack pack) {
         Enclosure enclosure = packEnclosures.remove(pack);
 

@@ -98,6 +98,15 @@ public class VillageWindow extends JFrame {
     private int turnNumber = 1;
     private boolean gameOver;
 
+    /**
+     * Creates the game window and starts Santa's first turn.
+     *
+     * @param village the village played
+     * @param santa Santa, who spends actions
+     * @param clock the game clock
+     * @param simulation the simulation that plays the turns
+     * @param onRestart the action run when the player plays again
+     */
     public VillageWindow(Village village, Santa santa, GameClock clock, Simulation simulation, Runnable onRestart) {
         super("Village du Père Noël");
         this.village = village;
@@ -137,6 +146,11 @@ public class VillageWindow extends JFrame {
 
     // ---------- layout ----------
 
+    /**
+     * Builds the header with the title, the clock and the magic gauge.
+     *
+     * @return the header
+     */
     private JComponent buildHeader() {
         JPanel header = new JPanel(new BorderLayout(24, 0));
         header.setBackground(Theme.PAPER);
@@ -161,6 +175,11 @@ public class VillageWindow extends JFrame {
         return header;
     }
 
+    /**
+     * Builds the scrollable map with its legend.
+     *
+     * @return the map area
+     */
     private JComponent buildMapArea() {
         JPanel area = new JPanel(new BorderLayout());
         area.setBackground(Theme.SNOW);
@@ -173,6 +192,11 @@ public class VillageWindow extends JFrame {
         return area;
     }
 
+    /**
+     * Builds the panel that shows the selected building and Santa's buttons.
+     *
+     * @return the detail panel
+     */
     private JComponent buildDetail() {
         JPanel detail = new JPanel(new BorderLayout(0, 10));
         detail.setBackground(Theme.PAPER);
@@ -232,6 +256,11 @@ public class VillageWindow extends JFrame {
         return detail;
     }
 
+    /**
+     * Builds the bottom bar with the journal and the turn controls.
+     *
+     * @return the bottom bar
+     */
     private JComponent buildBottom() {
         JPanel bottom = new JPanel(new BorderLayout(18, 0));
         bottom.setBackground(Theme.PAPER);
@@ -283,6 +312,11 @@ public class VillageWindow extends JFrame {
         return bottom;
     }
 
+    /**
+     * Applies the village style to a table.
+     *
+     * @param table the table to style
+     */
     private static void styleTable(JTable table) {
         table.setFont(Theme.BODY);
         table.setRowHeight(30);
@@ -299,6 +333,11 @@ public class VillageWindow extends JFrame {
 
     // ---------- Santa's actions ----------
 
+    /**
+     * Selects the clicked building, or ends a move toward it.
+     *
+     * @param b the clicked building
+     */
     private void onBuildingClicked(Building b) {
         if (gameOver) {
             return;
@@ -312,6 +351,9 @@ public class VillageWindow extends JFrame {
         refreshDetail();
     }
 
+    /**
+     * Cleans the selected building with a maintenance command.
+     */
     private void maintainSelected() {
         if (selected instanceof Maintainable m) {
             if (run(new MaintenanceCommand(m))) {
@@ -320,6 +362,9 @@ public class VillageWindow extends JFrame {
         }
     }
 
+    /**
+     * Starts moving the character selected in the table; the player then clicks the destination.
+     */
     private void startMoving() {
         int row = occupantTable.getSelectedRow();
         if (row < 0) {
@@ -332,6 +377,11 @@ public class VillageWindow extends JFrame {
         hint.setText("Cliquez sur le bâtiment où envoyer " + Theme.displayName(moving) + ". Échap pour annuler.");
     }
 
+    /**
+     * Moves the chosen character to the clicked building with a transfer command.
+     *
+     * @param to the destination
+     */
     private void finishMoving(Building to) {
         Character c = moving;
         Building from = village.findBuildingOf(c);
@@ -348,6 +398,9 @@ public class VillageWindow extends JFrame {
         }
     }
 
+    /**
+     * Cancels the move in progress.
+     */
     private void cancelMoving() {
         moving = null;
         map.setChoosingTarget(false);
@@ -357,6 +410,7 @@ public class VillageWindow extends JFrame {
     /**
      * Runs a Santa command and reports a refusal in the journal.
      *
+     * @param command the command to run
      * @return true if the command was carried out
      */
     private boolean run(SantaCommand command) {
@@ -372,6 +426,9 @@ public class VillageWindow extends JFrame {
 
     /**
      * Replaces the internal names found in an error message by the names the player sees.
+     *
+     * @param message the error message, or null
+     * @return the readable message
      */
     private String readable(String message) {
         String text = message == null ? "action impossible" : message;
@@ -386,12 +443,18 @@ public class VillageWindow extends JFrame {
 
     // ---------- turns ----------
 
+    /**
+     * Starts Santa's turn and its countdown.
+     */
     private void startSantaTurn() {
         secondsLeft = GameConfig.SANTA_TURN_SECONDS;
         countdown.restart();
         refreshAll();
     }
 
+    /**
+     * Counts down one second and ends the turn when the time is up.
+     */
     private void tick() {
         secondsLeft--;
         refreshTimer();
@@ -401,6 +464,9 @@ public class VillageWindow extends JFrame {
         }
     }
 
+    /**
+     * Plays the next turn of the simulation and reports what happened.
+     */
     private void endTurn() {
         if (gameOver) {
             return;
@@ -432,6 +498,13 @@ public class VillageWindow extends JFrame {
         }
     }
 
+    /**
+     * Writes the deaths, births, new pranksters and magic change of the turn in the journal.
+     *
+     * @param before the characters before the turn
+     * @param pranksters the pranksters before the turn
+     * @param magicBefore the total magic before the turn
+     */
     private void reportTurn(List<Character> before, Set<Character> pranksters, int magicBefore) {
         List<Character> after = village.getAllCharacters();
         int magic = village.getTotalMagic();
@@ -456,6 +529,12 @@ public class VillageWindow extends JFrame {
         }
     }
 
+    /**
+     * Describes how a character left the village, guessed from its type.
+     *
+     * @param c the character who left
+     * @return the description, in French
+     */
     private static String fateOf(Character c) {
         if (c instanceof Werewolf) {
             return "s'est transformé en humain et a quitté le village";
@@ -469,6 +548,9 @@ public class VillageWindow extends JFrame {
         return "a disparu";
     }
 
+    /**
+     * Ends the game, shows the result and offers to play again.
+     */
     private void finishGame() {
         gameOver = true;
         countdown.stop();
@@ -489,6 +571,9 @@ public class VillageWindow extends JFrame {
 
     // ---------- refresh ----------
 
+    /**
+     * Refreshes every part of the window.
+     */
     private void refreshAll() {
         clockLabel.setText("Année " + clock.getYear() + ", " + clock.getHours() + " h    Tour " + turnNumber
                 + " sur " + GameConfig.CHRISTMAS_TURN
@@ -502,11 +587,17 @@ public class VillageWindow extends JFrame {
         refreshDetail();
     }
 
+    /**
+     * Refreshes the countdown label.
+     */
     private void refreshTimer() {
         timerLabel.setText(gameOver ? "Partie terminée" : "Temps restant : " + secondsLeft + " s");
         timerLabel.setForeground(secondsLeft <= 10 && !gameOver ? Theme.HOLLY : Theme.MUTED);
     }
 
+    /**
+     * Refreshes the panel of the selected building.
+     */
     private void refreshDetail() {
         if (selected == null) {
             buildingTitle.setText("Aucun bâtiment choisi");
@@ -529,6 +620,12 @@ public class VillageWindow extends JFrame {
         refreshButtons();
     }
 
+    /**
+     * Returns the cleanliness of a building in French.
+     *
+     * @param b the building
+     * @return the cleanliness text
+     */
     private static String cleanlinessText(Building b) {
         return switch (b.getCleanliness()) {
             case GOOD -> "propre";
@@ -537,6 +634,9 @@ public class VillageWindow extends JFrame {
         };
     }
 
+    /**
+     * Enables Santa's buttons and updates the hint.
+     */
     private void refreshButtons() {
         boolean canAct = !gameOver && santa.getActionsLeft() > 0;
         maintainButton.setEnabled(canAct && selected instanceof Maintainable m0 && m0.needsMaintenance());
@@ -559,6 +659,11 @@ public class VillageWindow extends JFrame {
         }
     }
 
+    /**
+     * Adds a line to the journal.
+     *
+     * @param line the line to add
+     */
     private void log(String line) {
         if (!journal.getText().isEmpty()) {
             journal.append("\n");
@@ -575,11 +680,19 @@ public class VillageWindow extends JFrame {
     private static final class ActionDots extends JComponent {
         private int actions;
 
+        /**
+         * Creates the action indicator.
+         */
         ActionDots() {
             setPreferredSize(new Dimension(260, 22));
             setMaximumSize(new Dimension(260, 22));
         }
 
+        /**
+         * Sets the number of actions left and redraws.
+         *
+         * @param actions the actions left
+         */
         void setActions(int actions) {
             this.actions = actions;
             repaint();
@@ -613,6 +726,9 @@ public class VillageWindow extends JFrame {
      * Explains the symbols used on the map.
      */
     private static final class Legend extends JComponent {
+        /**
+         * Creates the legend.
+         */
         Legend() {
             setPreferredSize(new Dimension(600, 40));
         }
@@ -637,6 +753,18 @@ public class VillageWindow extends JFrame {
             g.dispose();
         }
 
+        /**
+         * Draws one symbol of the legend with its label.
+         *
+         * @param g the graphics to draw on
+         * @param x the left of the symbol
+         * @param y the top of the symbol
+         * @param color the color of the symbol
+         * @param filled true for a filled disc, false for a hollow one
+         * @param ring true to add the prankster's gold ring
+         * @param label the text next to the symbol
+         * @return the left of the next symbol
+         */
         private int item(Graphics2D g, int x, int y, Color color, boolean filled, boolean ring, String label) {
             if (ring) {
                 g.setColor(Theme.GOLD);
@@ -662,6 +790,12 @@ public class VillageWindow extends JFrame {
     private static final class FlatButton extends JButton {
         private final boolean primary;
 
+        /**
+         * Creates a flat button.
+         *
+         * @param text the text of the button
+         * @param primary true for the main button, drawn in color
+         */
         FlatButton(String text, boolean primary) {
             super(text);
             this.primary = primary;
@@ -706,15 +840,29 @@ public class VillageWindow extends JFrame {
 
     // ---------- tables ----------
 
+    /**
+     * Table model that lists the occupants of a building.
+     */
     private static final class OccupantModel extends AbstractTableModel {
         private final String[] columns = {"", "Nom", "Âge", "Nourriture", "Fatigue", "Magie", "État"};
         private List<Character> rows = new ArrayList<>();
 
+        /**
+         * Shows the given characters in the table.
+         *
+         * @param characters the characters to show
+         */
         void show(List<Character> characters) {
             rows = new ArrayList<>(characters);
             fireTableDataChanged();
         }
 
+        /**
+         * Returns the character of a row.
+         *
+         * @param row the row index
+         * @return the character
+         */
         Character get(int row) {
             return rows.get(row);
         }
@@ -748,6 +896,12 @@ public class VillageWindow extends JFrame {
             };
         }
 
+        /**
+         * Describes the state of a character in French.
+         *
+         * @param c the character
+         * @return the state text
+         */
         private static String stateOf(Character c) {
             String state = c.isActive() ? "Actif" : "Au repos";
             if (c instanceof Sprite s && s.isPrankster()) {
@@ -759,6 +913,12 @@ public class VillageWindow extends JFrame {
             return state;
         }
 
+        /**
+         * Returns the French label of a werewolf's rank.
+         *
+         * @param rank the rank, or null
+         * @return the rank label
+         */
         private static String rankName(Rank rank) {
             if (rank == null || rank == Rank.LONE) {
                 return "Solitaire";
@@ -774,9 +934,17 @@ public class VillageWindow extends JFrame {
         }
     }
 
+    /**
+     * Table model that lists the stock of a storehouse.
+     */
     private static final class StockModel extends AbstractTableModel {
         private Storehouse store;
 
+        /**
+         * Shows the stock of the given storehouse in the table.
+         *
+         * @param store the storehouse to show
+         */
         void show(Storehouse store) {
             this.store = store;
             fireTableDataChanged();
@@ -804,6 +972,9 @@ public class VillageWindow extends JFrame {
         }
     }
 
+    /**
+     * Draws a character's disc in a table cell.
+     */
     private static final class PipRenderer extends JComponent implements TableCellRenderer {
         private Character character;
 
@@ -831,6 +1002,11 @@ public class VillageWindow extends JFrame {
         private final int column;
         private int value;
 
+        /**
+         * Creates a bar renderer for one column of the occupant table.
+         *
+         * @param column the column index, which sets the warning colors
+         */
         BarRenderer(int column) {
             this.column = column;
         }
@@ -866,6 +1042,9 @@ public class VillageWindow extends JFrame {
         }
     }
 
+    /**
+     * Draws a stock quantity as a bar against its maximum.
+     */
     private static final class StockBarRenderer extends DefaultTableCellRenderer {
         private int quantity;
         private int max;

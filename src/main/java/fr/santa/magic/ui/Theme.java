@@ -16,22 +16,37 @@ import java.awt.Font;
  */
 public final class Theme {
 
+    /** Background color of the window. */
     public static final Color SNOW = new Color(0xF3F6F9);
+    /** Color of borders and separators. */
     public static final Color FROST = new Color(0xD5DEE7);
+    /** Background color of cards and tiles. */
     public static final Color PAPER = Color.WHITE;
+    /** Main text color. */
     public static final Color INK = new Color(0x1E2A3E);
+    /** Secondary text color. */
     public static final Color MUTED = new Color(0x5B6B80);
+    /** Green accent color. */
     public static final Color PINE = new Color(0x2E5E4E);
+    /** Red accent color. */
     public static final Color HOLLY = new Color(0xA8322D);
+    /** Gold accent color, used for pranksters. */
     public static final Color GOLD = new Color(0xC99A1E);
+    /** Brown accent color. */
     public static final Color BARK = new Color(0x8A6A4A);
 
+    /** Font of the window title. */
     public static final Font TITLE = new Font("Georgia", Font.BOLD, 22);
+    /** Font of the section headings. */
     public static final Font HEADING = new Font("Georgia", Font.BOLD, 16);
+    /** Font of the body text. */
     public static final Font BODY = new Font("Segoe UI", Font.PLAIN, 13);
+    /** Bold font of the body text. */
     public static final Font BODY_BOLD = new Font("Segoe UI", Font.BOLD, 13);
+    /** Font of the small labels. */
     public static final Font SMALL = new Font("Segoe UI", Font.PLAIN, 11);
 
+    /** Prevents instantiation of this utility class. */
     private Theme() {
     }
 
@@ -97,6 +112,12 @@ public final class Theme {
         return name;
     }
 
+    /**
+     * Returns a short French species name, used in the displayed names.
+     *
+     * @param c the character
+     * @return the short species name
+     */
     private static String shortSpeciesOf(Character c) {
         return switch (c.getClass().getSimpleName()) {
             case "Elf" -> "Elfe";

@@ -21,6 +21,8 @@ public class EatActivity implements Activity {
     private final List<Storehouse> storehouses;
 
     /**
+     * Creates an eat activity that takes food from the given storehouses.
+     *
      * @param storehouses the storehouses where the food is taken
      */
     public EatActivity(List<Storehouse> storehouses) {

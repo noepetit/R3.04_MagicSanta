@@ -12,6 +12,9 @@ import java.util.Random;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Tests the pack: hierarchy, alpha couple and reproduction.
+ */
 class PackTest {
     @Test
     void changesAlphaMaleAfterDomination() {

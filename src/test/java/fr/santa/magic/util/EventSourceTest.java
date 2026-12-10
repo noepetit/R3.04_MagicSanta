@@ -10,6 +10,9 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Tests the subscription and publication of events.
+ */
 public class EventSourceTest {
 
     private Sprite newSprite() {

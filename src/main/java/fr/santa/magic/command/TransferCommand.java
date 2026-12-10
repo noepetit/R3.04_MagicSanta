@@ -14,6 +14,14 @@ public class TransferCommand implements SantaCommand {
     private final Building from;
     private final Building to;
 
+    /**
+     * Creates a command that moves a character between two buildings.
+     *
+     * @param village the village where the move happens
+     * @param character the character to move
+     * @param from the building it leaves
+     * @param to the building it enters
+     */
     public TransferCommand(Village village, Character character, Building from, Building to) {
         this.village = village;
         this.character = character;

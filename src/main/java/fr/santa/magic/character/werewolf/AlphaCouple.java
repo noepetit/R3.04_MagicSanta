@@ -12,7 +12,7 @@ public class AlphaCouple {
     private final Werewolf female;
 
 
-/**
+    /**
      * Creates an alpha couple with the given male and female.
      *
      * @param male   the alpha male
@@ -23,10 +23,20 @@ public class AlphaCouple {
         this.female = female;
     }
 
+    /**
+     * Returns the alpha male.
+     *
+     * @return the alpha male, or null if there is none
+     */
     public Werewolf getMale() {
         return male;
     }
 
+    /**
+     * Returns the alpha female.
+     *
+     * @return the alpha female, or null if there is none
+     */
     public Werewolf getFemale() {
         return female;
     }

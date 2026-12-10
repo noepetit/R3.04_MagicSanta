@@ -4,6 +4,9 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Tests the victory and defeat conditions.
+ */
 public class GameOutcomeTest {
 
     private final GameOutcome outcome = new GameOutcome(100);

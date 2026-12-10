@@ -5,6 +5,8 @@ package fr.santa.magic.exception;
  */
 public class NoActionLeftException extends VillageException{
     /**
+     * Creates the exception with the given message.
+     *
      * @param message description of the error
      */
     public NoActionLeftException(String message){
