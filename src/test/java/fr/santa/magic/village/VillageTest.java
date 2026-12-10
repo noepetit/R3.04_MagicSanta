@@ -3,6 +3,7 @@ package fr.santa.magic.village;
 import fr.santa.magic.building.*;
 import fr.santa.magic.character.Sex;
 import fr.santa.magic.character.creature.Reindeer;
+import fr.santa.magic.character.creature.Snowman;
 import fr.santa.magic.character.humanoid.Elf;
 import fr.santa.magic.character.humanoid.Prank;
 import fr.santa.magic.character.humanoid.PranksterState;
@@ -219,5 +220,25 @@ public class VillageTest {
         village.playPrank(Prank.MAGIC_MILK, prankster);
 
         assertEquals(magicBefore + GameConfig.PRANK_MAGIC_EFFECT, elf.getChristmasMagic());
+    }
+
+    /**
+     * Checks that a melted snowman is removed from the village.
+     */
+    @Test
+    public void meltedSnowmanIsRemovedFromVillage() throws Exception {
+        Village village = newVillage();
+        Building building = new Building(50, 10) {
+        };
+        village.addBuilding(building);
+
+        Snowman snowman = new Snowman("olaf", Sex.MALE, 15);
+        village.register(snowman, building);
+
+        for (int i = 0; i < GameConfig.SNOWMAN_MAX_TURNS_INDOORS; i++) {
+            village.endOfTurn(snowman);
+        }
+        village.removeDeadCharacters();
+        assertNull(village.findBuildingOf(snowman));
     }
 }
