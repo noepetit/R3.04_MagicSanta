@@ -113,10 +113,6 @@ public class Sprite extends Humanoid implements Playful, Fantastic, Worker {
     }
 
     @Override
-    public void makeSound() {
-    }
-
-    @Override
     public boolean beFantastic() {
         return this.performActivity(GameConfig.FANTASTIC_MAGIC_GAIN, GameConfig.FANTASTIC_FATIGUE_COST);
     }

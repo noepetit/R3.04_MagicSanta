@@ -12,11 +12,6 @@ public class Fairy extends Humanoid implements Worker, Fantastic {
     }
 
     @Override
-    public void makeSound() {
-
-    }
-
-    @Override
     public boolean work() {
         return this.performActivity(GameConfig.WORK_MAGIC_GAIN, GameConfig.WORK_FATIGUE_COST);
     }

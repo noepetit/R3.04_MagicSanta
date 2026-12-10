@@ -12,6 +12,7 @@ public abstract sealed class Character permits Humanoid, Creature {
     private int foodBar; // 0 = affamé, 100 = rassasié
     private int fatigue; // 0 = en pleine forme, 100 = épuisé
     private boolean active;
+    private boolean madeSoundThisTurn;
     private int christmasMagic;
     private final EventSource<MagicChange> magicEvents;
 
@@ -26,7 +27,17 @@ public abstract sealed class Character permits Humanoid, Creature {
         this.magicEvents = new EventSource<>();
     }
 
-    public abstract void makeSound();
+    public void makeSound() {
+        madeSoundThisTurn = true;
+    }
+
+    public boolean hasMadeSoundThisTurn() {
+        return madeSoundThisTurn;
+    }
+
+    public void resetSound() {
+        madeSoundThisTurn = false;
+    }
 
     public String getName() {
         return name;

@@ -11,13 +11,7 @@ public class Spirit extends Creature implements Fantastic {
     }
 
     @Override
-    public void makeSound() {
-
-    }
-
-    @Override
     public boolean beFantastic() {
         return this.performActivity(GameConfig.FANTASTIC_MAGIC_GAIN, GameConfig.FANTASTIC_FATIGUE_COST);
     }
 }
-
