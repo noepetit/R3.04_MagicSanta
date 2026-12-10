@@ -22,7 +22,8 @@ public final class GameConfig {
 
     public static final int ADULT_AGE = 18;
     public static final int OLD_AGE = 65;
-    public static final int MAX_START_AGE = 100;
+    public static final int OLD_AGE_DEATH_STEP = 2;
+    public static final int MAX_START_AGE = 75;
 
     public static final int YOUNG_LEVEL_POINTS = 10;
     public static final int ADULT_LEVEL_POINTS = 20;
@@ -74,19 +75,20 @@ public final class GameConfig {
     public static final int DEVOUR_CHANCE_NOISY = 10;
     public static final int DEVOUR_CHANCE_OTHER = 2;
     public static final int WEREWOLF_DEVOUR_BONUS = 10;
-    public static final int WITNESS_MAGIC_LOSS = 25;
+    public static final int WITNESS_MAGIC_LOSS = 15;
     public static final int NIGHT_PASS_MIN_LEVEL = 60;
 
     public static final int DIRT_CHANCE = 10;
     public static final int PLAYGROUND_DIRT_CHANCE = 30;
 
-    public static final int MAX_TRANSFORMATION_CHANCE = 25;
+    public static final int MAX_TRANSFORMATION_CHANCE = 5;
     public static final int MIN_TRANSFORMATION_CHANCE = 1;
     public static final int LEVELS_PER_TRANSFORMATION_POINT = 5;
     public static final int OLD_DEAFNESS_CHANCE = 50;
 
-    public static final int WIN_PERCENT = 150;
+    public static final int WIN_PERCENT = 120;
     public static final int LOSE_PERCENT = 40;
+    public static final int CHRISTMAS_TURN = 48;
 
     public static final int RANDOM_EVENT_CHANCE = 20;
     public static final int STATE_CHANGE_AMPLITUDE = 10;

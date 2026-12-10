@@ -6,7 +6,9 @@ import fr.santa.magic.exception.BuildingFullException;
 import fr.santa.magic.character.humanoid.Visitor;
 
 import java.util.Iterator;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.ArrayList;
 
 /**
@@ -168,6 +170,10 @@ public abstract class Building {
      * Visiting children have fun everywhere they go, even where fun is not one of the activities.
      */
     public void performActivities() {
+        Map<Character, Integer> magicBefore = new HashMap<>();
+        for (Character c : getOccupants()) {
+            magicBefore.put(c, c.getChristmasMagic());
+        }
         boolean hasFun = false;
         for (Activity activity : this.activities) {
             activity.perform(this);
@@ -179,6 +185,14 @@ public abstract class Building {
             for (Character c : getOccupants()) {
                 if (c instanceof Visitor visitor) {
                     visitor.haveFun();
+                }
+            }
+        }
+        if (getCleanliness() == Cleanliness.BAD) {
+            for (Character c : getOccupants()) {
+                int gained = c.getChristmasMagic() - magicBefore.getOrDefault(c, c.getChristmasMagic());
+                if (gained > 1) {
+                    c.decreaseChristmasMagic(gained / 2);
                 }
             }
         }

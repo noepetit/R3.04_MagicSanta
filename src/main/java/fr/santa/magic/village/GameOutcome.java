@@ -19,6 +19,21 @@ public class GameOutcome {
     }
 
     /**
+     * Same as evaluate(int), but the game is lost when Christmas comes before the victory.
+     *
+     * @param currentMagic the total magic of the village now
+     * @param turn         the current turn
+     * @return WON, LOST or RUNNING
+     */
+    public GameStatus evaluate(int currentMagic, int turn) {
+        GameStatus status = evaluate(currentMagic);
+        if (status == GameStatus.RUNNING && turn >= GameConfig.CHRISTMAS_TURN) {
+            return GameStatus.LOST;
+        }
+        return status;
+    }
+
+    /**
      * Compares the current magic with the starting magic.
      *
      * @param currentMagic the total magic of the village now

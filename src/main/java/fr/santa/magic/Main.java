@@ -5,6 +5,7 @@ import fr.santa.magic.character.Character;
 import fr.santa.magic.character.CharacterFactory;
 import fr.santa.magic.character.Sex;
 import fr.santa.magic.character.werewolf.Colony;
+import fr.santa.magic.character.werewolf.Werewolf;
 import fr.santa.magic.exception.VillageException;
 import fr.santa.magic.food.FoodKind;
 import fr.santa.magic.ui.Menu;
@@ -34,14 +35,15 @@ public class Main {
         }
     }
 
-    private static void setUpStartingVillage(Village village, ClockTower clockTower, Random random) {
+    static void setUpStartingVillage(Village village, ClockTower clockTower, Random random) {
         try {
             Storehouse storehouse = new Storehouse(15, 1);
             for (FoodKind kind : FoodKind.values()) {
                 storehouse.store(kind, 5);
             }
             Confectionery confectionery = new Confectionery(50, 10, List.of(storehouse));
-            List<Building> homes = List.of(new Playground(60, 10), confectionery, new Workshop(40, 8), new MagicSchool(40, 8));
+            Playground playground = new Playground(60, 10);
+            List<Building> homes = List.of(playground, confectionery, new Workshop(40, 8), new MagicSchool(40, 8));
 
             village.addBuilding(new SantaHouse(20, 1));
             village.addBuilding(clockTower);
@@ -51,7 +53,10 @@ public class Main {
             }
             village.addBuilding(new Dormitory(30, 5, Sex.MALE));
             village.addBuilding(new Dormitory(30, 5, Sex.FEMALE));
-            village.addBuilding(new Enclosure(40, 5));
+            Enclosure enclosure = new Enclosure(40, 5);
+            village.addBuilding(enclosure);
+            village.register(new Werewolf("Alan", Sex.MALE, 30), enclosure);
+            village.register(new Werewolf("Lou", Sex.FEMALE, 30), enclosure);
 
             CharacterFactory factory = new CharacterFactory(random);
             for (int i = 0; i < 12; i++) {
