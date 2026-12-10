@@ -48,6 +48,7 @@ public final class GameConfig {
     public static final int MARSHMALLOW_NUTRITION = 5;
     public static final int BARLEY_SUGAR_NUTRITION = 3;
     public static final int CANDY_NUTRITION = 3;
+    public static final int STOREHOUSE_MAX_PER_FOOD = 20;
 
     public static final int SANTA_ACTIONS = 3;
     public static final int SANTA_TURN_SECONDS = 60;
