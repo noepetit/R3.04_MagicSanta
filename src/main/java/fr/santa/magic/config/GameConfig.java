@@ -11,6 +11,7 @@ public final class GameConfig {
     public static final int START_HUNGER = 80;
     public static final int START_FATIGUE = 20;
     public static final int START_MAGIC = 20;
+    public static final int START_CHARACTERS = 16;
     public static final int NEWBORN_MAGIC = 5;
 
     public static final int REST_THRESHOLD = 90;
